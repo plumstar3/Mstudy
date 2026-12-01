@@ -1,0 +1,43 @@
+A002(trial)  並列数 28
+  120件の年ごとの件数: 2016 79, 2017 34, 2018 7
+  2016年: 79 件(多収 39 / 低収 40)・18 集団・18 市町村
+  集団の件数 1〜6、両クラスがある集団 17
+  k = 5: テスト件数 8〜25、テストの市町村数 3〜5、片方のクラスだけの fold 0 / 100
+  使う k = 5
+  分割(2016年、k = 5、分割の乱数 0〜19): 100 fold、テスト件数 8〜25、テストの多収の割合 0.33〜0.58、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+
+[D_A_W3: D、W3(t = 35〜59)の外を0(段階41)]  79 件
+    特徴量(乱数0、fold 0 の 79 件 × 9996 列): 全件で同じ値の列 3、先頭10 fold の NaN 0・inf 0
+    確認 D_A_W3 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    D_A_W3 乱数0: 全体 AUC 0.651 bacc 0.599  W 0.661  B 0.643  X nan  alpha 上限 0.33(学習し直した組 0)
+    確認 D_A_W3 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    D_A_W3 乱数1: 全体 AUC 0.649 bacc 0.595  W 0.661  B 0.640  X nan  alpha 上限 0.32(学習し直した組 0)
+  D_A_W3 all_auc 0.650(q95 0.594, p=0.048)  all_bacc 0.597(q95 0.566, p=0.048)  W 0.661(q95 0.621, p=0.048)  B 0.641(q95 0.590, p=0.048)  X nan  [35s]
+  D_A_W3: AUC 0.6498(120件の主の評価 0.6145)、95%点 0.5936、p 0.0476 [Wilson 0.0082, 0.2328]、alpha 上限 0.33  [35s]
+
+[D_full: D(窓の操作なし、段階41)]  79 件
+    特徴量(乱数0、fold 0 の 79 件 × 9996 列): 全件で同じ値の列 1、先頭10 fold の NaN 0・inf 0
+    確認 D_full 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    D_full 乱数0: 全体 AUC 0.659 bacc 0.610  W 0.645  B 0.653  X nan  alpha 上限 0.07(学習し直した組 0)
+    確認 D_full 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    D_full 乱数1: 全体 AUC 0.666 bacc 0.610  W 0.646  B 0.661  X nan  alpha 上限 0.09(学習し直した組 0)
+  D_full all_auc 0.663(q95 0.615, p=0.048)  all_bacc 0.610(q95 0.553, p=0.048)  W 0.645(q95 0.640, p=0.095)  B 0.657(q95 0.598, p=0.048)  X nan  [10s]
+  D_full: AUC 0.6625(120件の主の評価 0.5904)、95%点 0.6154、p 0.0476 [Wilson 0.0082, 0.2328]、alpha 上限 0.08  [45s]
+
+[NP_full: NP(窓の操作なし、段階39・40)]  79 件
+    特徴量(乱数0、fold 0 の 79 件 × 9996 列): 全件で同じ値の列 2、先頭10 fold の NaN 0・inf 0
+    確認 NP_full 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_full 乱数0: 全体 AUC 0.655 bacc 0.637  W 0.595  B 0.660  X nan  alpha 上限 0.17(学習し直した組 0)
+    確認 NP_full 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_full 乱数1: 全体 AUC 0.659 bacc 0.640  W 0.598  B 0.661  X nan  alpha 上限 0.15(学習し直した組 0)
+  NP_full all_auc 0.657(q95 0.616, p=0.048)  all_bacc 0.639(q95 0.584, p=0.048)  W 0.596(q95 0.610, p=0.143)  B 0.660(q95 0.599, p=0.048)  X nan  [10s]
+  NP_full: AUC 0.6570(120件の主の評価 0.6522)、95%点 0.6160、p 0.0476 [Wilson 0.0082, 0.2328]、alpha 上限 0.16  [56s]
+
+[まとめ]
+role  config  year  n  k kernel_seeds  perm_base  n_perm    auc  seed_min  seed_max   bacc  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  p_lt_005  alpha_at_max      W    W_p      B    B_p  n_pairs_W  n_pairs_B  main_auc_120  main_p_120
+   主  D_A_W3  2016 79  5          0-1          2      20 0.6498    0.6485    0.6510 0.5974     0.4941        0.5936 0.0476     0.0082     0.2328      True         0.325 0.6614 0.0476 0.6414 0.0476       92.0     233.95        0.6145       0.023
+  参考  D_full  2016 79  5          0-1          2      20 0.6625    0.6589    0.6662 0.6097     0.5278        0.6154 0.0476     0.0082     0.2328      True         0.080 0.6454 0.0952 0.6568 0.0476       92.0     233.95        0.5904       0.039
+  参考 NP_full  2016 79  5          0-1          2      20 0.6570    0.6554    0.6587 0.6387     0.5178        0.6160 0.0476     0.0082     0.2328      True         0.160 0.5965 0.1429 0.6603 0.0476       92.0     233.95        0.6522       0.003
+
+全体 56 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A002\trial
