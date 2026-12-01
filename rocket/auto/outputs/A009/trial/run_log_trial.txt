@@ -1,0 +1,34 @@
+A009(trial)  並列数 28
+
+==== 評価(置換 20 回、ブートストラップ 100 回) ====
+  120 件(多収 61)・27 集団・21 市町村。field_summaries と meta の並びが一致 True、欠測 0
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  [記述] 特徴量と y の関係(Spearman 120件 / 層内の正規化順位の Pearson)
+    NP: -0.037 / -0.105  (多収の平均 -0.0175、低収 -0.0176)
+    rise_ev: +0.051 / +0.125  (多収の平均 +0.0595、低収 +0.0603)
+    NP と rise_ev の Spearman: -0.927
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+    確認 S_np: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  S_np: 全体 AUC 0.417(q95 0.566、p = 1.0000)  bacc 0.474  W 0.399 / B 0.430  [11s]
+    確認 S_rise: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  S_rise: 全体 AUC 0.424(q95 0.585、p = 1.0000)  bacc 0.476  W 0.398 / B 0.436  [2s]
+    確認 S_both: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  S_both: 全体 AUC 0.403(q95 0.561、p = 1.0000)  bacc 0.462  W 0.363 / B 0.421  [2s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値)
+             config    auc  auc_null_q95  p_auc  n_perm      W      B   features     n   bacc  bacc_null_q95  p_bacc  W_null_q95  p_W  B_null_q95    p_B  coef_NP  coef_rise_ev above_q95
+NP(段階39、MiniRocket) 0.6522        0.5888  0.005     200 0.6247 0.6672        NaN   NaN    NaN            NaN     NaN         NaN  NaN         NaN    NaN      NaN           NaN       NaN
+               S_np 0.4168        0.5658  1.000      20 0.3990 0.4297         NP 120.0 0.4744         0.5561  0.9048      0.6115  1.0      0.5632 1.0000   0.0126           NaN     False
+             S_rise 0.4237        0.5849  1.000      20 0.3983 0.4360    rise_ev 120.0 0.4764         0.5427  1.0000      0.6323  1.0      0.5741 1.0000      NaN       -0.0201     False
+             S_both 0.4027        0.5608  1.000      20 0.3632 0.4211 NP+rise_ev 120.0 0.4615         0.5400  0.9048      0.6072  1.0      0.5533 0.9048  -0.0125       -0.0302     False
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+     comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot note
+      S_np − NP          -0.2354             -0.2191    -0.3408    -0.1089           0.00     100    主
+    S_rise − NP          -0.2285             -0.2193    -0.3373    -0.1030           0.00     100    主
+    S_both − NP          -0.2495             -0.2321    -0.3305    -0.1373           0.00     100    主
+  S_both − S_np          -0.0141             -0.0130    -0.0360     0.0121           0.17     100   記述
+S_both − S_rise          -0.0210             -0.0128    -0.0467     0.0163           0.27     100   記述
+
+全体 26 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A009\trial
