@@ -1,0 +1,6 @@
+# 大きな生成物は Git に入れない(必要なら個別に除外を外す)
+outputs/**/*.npy
+data/**/*.npy
+outputs/**/*.pkl
+data/**/*.pkl
+logs/

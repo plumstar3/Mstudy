@@ -1,0 +1,62 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "Edit(auto/**)",
+      "Write(auto/**)",
+      "Bash(venv_rocket/Scripts/python *)",
+      "Bash(./venv_rocket/Scripts/python *)",
+      "Bash(venv_rocket/Scripts/python.exe *)",
+      "Bash(./venv_rocket/Scripts/python.exe *)",
+      "Bash(pdftotext *)",
+      "Bash(git status *)",
+      "Bash(git rev-parse *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(git add auto*)",
+      "Bash(git commit *)",
+      "Bash(mkdir *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(df *)",
+      "Bash(grep *)",
+      "Bash(sort *)",
+      "Bash(cut *)",
+      "Bash(tr *)",
+      "Bash(echo *)",
+      "Bash(cd *)",
+      "Bash(find auto*)",
+      "Bash(date *)",
+      "Bash(nproc *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git reset *)",
+      "Bash(git checkout *)",
+      "Bash(git switch *)",
+      "Bash(git stash *)",
+      "Bash(git rebase *)",
+      "Bash(git clean *)",
+      "Bash(rm *)",
+      "Bash(pip *)",
+      "Bash(*pip install*)",
+      "Edit(CLAUDE.md)",
+      "Edit(auto/AUTONOMOUS.md)",
+      "Edit(auto/reviews/**)",
+      "Edit(auto/run_nightly.ps1)",
+      "Edit(auto/claude_settings_auto.json)",
+      "Edit(auto/register_task.ps1)"
+    ]
+  },
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "3600000",
+    "BASH_MAX_TIMEOUT_MS": "21600000"
+  }
+}
