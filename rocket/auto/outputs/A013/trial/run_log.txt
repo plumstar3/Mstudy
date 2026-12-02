@@ -1,0 +1,114 @@
+A013(trial)  並列数 28
+  120件(多収 61 / 低収 59)、入力 (120, 1, 59)
+  CV 10 組 10s
+  確認: 特徴量は s19._feats と同じ: True
+  確認: 自前の再計算と sktime の特徴量が違う要素の割合(最大の fold)0.00e+00、Σ_t s(t) + 切片 と decision_function の差の最大(決定関数の SD 比)2.09e-07
+  確認: G_base の全体 AUC(sktime の決定関数)0.660026、分解の和 0.660026、参照(段階42)0.652229
+  dilation [1, 2, 3, 4, 5, 6, 7]、特徴量の数 [3444, 2268, 1260, 1260, 924, 588, 252](padding = 4d)
+  G_base で alpha が上限の fold の割合 0.500
+
+[テスト側 G_base] 件ごとに平均したスコアの AUC 0.5854(fold ごとの AUC の平均 0.6600)
+  total=+0.4914  W1_sum=+0.1185  W1_share=+0.2411  W1_perday=+0.0085  W2_sum=+0.1870  W2_share=+0.3805  W2_perday=+0.0093  W3_sum=+0.1859  W3_share=+0.3784  W3_perday=+0.0074  W3_minus_W2_perday=-0.0019  W1_minus_W2_perday=-0.0009  W3_minus_W1_perday=-0.0010
+
+[テスト側 CENT] 件ごとに平均したスコアの AUC 0.5457(fold ごとの AUC の平均 0.5994)
+  total=+0.3590  W1_sum=+0.0712  W1_share=+0.1982  W1_perday=+0.0051  W2_sum=+0.1295  W2_share=+0.3606  W2_perday=+0.0065  W3_sum=+0.1584  W3_share=+0.4412  W3_perday=+0.0063  W3_minus_W2_perday=-0.0001  W1_minus_W2_perday=-0.0014  W3_minus_W1_perday=+0.0013
+
+[学習側] 全120件で学習したときの alpha / n: [215.443, 215.443]
+[学習側 G_base] total=+1.2102  W1_sum=+0.2486  W1_share=+0.2054  W1_perday=+0.0178  W2_sum=+0.5288  W2_share=+0.4370  W2_perday=+0.0264  W3_sum=+0.4327  W3_share=+0.3576  W3_perday=+0.0173  W3_minus_W2_perday=-0.0091  W1_minus_W2_perday=-0.0087  W3_minus_W1_perday=-0.0005
+[学習側 CENT] total=+0.4920  W1_sum=+0.0851  W1_share=+0.1729  W1_perday=+0.0061  W2_sum=+0.2077  W2_share=+0.4221  W2_perday=+0.0104  W3_sum=+0.1993  W3_share=+0.4051  W3_perday=+0.0080  W3_minus_W2_perday=-0.0024  W1_minus_W2_perday=-0.0043  W3_minus_W1_perday=+0.0019
+
+[窓ごと](lo / hi = 市町村単位のクラスターブートストラップの95%区間)
+ side    clf               stat   value      lo     hi  n_boot
+ test G_base              total  0.4914  0.1123 0.8460    2000
+ test G_base             W1_sum  0.1185  0.0341 0.2098    2000
+ test G_base           W1_share  0.2411  0.0729 0.6982    2000
+ test G_base          W1_perday  0.0085  0.0024 0.0150    2000
+ test G_base             W2_sum  0.1870 -0.0749 0.4125    2000
+ test G_base           W2_share  0.3805 -0.5054 0.5820    2000
+ test G_base          W2_perday  0.0093 -0.0037 0.0206    2000
+ test G_base             W3_sum  0.1859  0.0562 0.3260    2000
+ test G_base           W3_share  0.3784  0.2191 0.8774    2000
+ test G_base          W3_perday  0.0074  0.0022 0.0130    2000
+ test G_base W3_minus_W2_perday -0.0019 -0.0115 0.0092    2000
+ test G_base W1_minus_W2_perday -0.0009 -0.0132 0.0122    2000
+ test G_base W3_minus_W1_perday -0.0010 -0.0087 0.0063    2000
+ test   CENT              total  0.3590 -0.0273 0.7217    2000
+ test   CENT             W1_sum  0.0712 -0.0206 0.1660    2000
+ test   CENT           W1_share  0.1982 -0.3090 0.9527    2000
+ test   CENT          W1_perday  0.0051 -0.0015 0.0119    2000
+ test   CENT             W2_sum  0.1295 -0.0917 0.3173    2000
+ test   CENT           W2_share  0.3606 -0.7571 1.1790    2000
+ test   CENT          W2_perday  0.0065 -0.0046 0.0159    2000
+ test   CENT             W3_sum  0.1584  0.0133 0.3180    2000
+ test   CENT           W3_share  0.4412 -0.0714 1.2532    2000
+ test   CENT          W3_perday  0.0063  0.0005 0.0127    2000
+ test   CENT W3_minus_W2_perday -0.0001 -0.0072 0.0080    2000
+ test   CENT W1_minus_W2_perday -0.0014 -0.0116 0.0092    2000
+ test   CENT W3_minus_W1_perday  0.0013 -0.0056 0.0090    2000
+train G_base              total  1.2102  0.8480 1.5483    2000
+train G_base             W1_sum  0.2486  0.1674 0.3366    2000
+train G_base           W1_share  0.2054  0.1498 0.2857    2000
+train G_base          W1_perday  0.0178  0.0120 0.0240    2000
+train G_base             W2_sum  0.5288  0.2938 0.7485    2000
+train G_base           W2_share  0.4370  0.3214 0.5137    2000
+train G_base          W2_perday  0.0264  0.0147 0.0374    2000
+train G_base             W3_sum  0.4327  0.3062 0.5654    2000
+train G_base           W3_share  0.3576  0.2967 0.4437    2000
+train G_base          W3_perday  0.0173  0.0122 0.0226    2000
+train G_base W3_minus_W2_perday -0.0091 -0.0181 0.0010    2000
+train G_base W1_minus_W2_perday -0.0087 -0.0198 0.0034    2000
+train G_base W3_minus_W1_perday -0.0005 -0.0078 0.0063    2000
+train   CENT              total  0.4920  0.2006 0.7649    2000
+train   CENT             W1_sum  0.0851  0.0012 0.1669    2000
+train   CENT           W1_share  0.1729  0.0010 0.3910    2000
+train   CENT          W1_perday  0.0061  0.0001 0.0119    2000
+train   CENT             W2_sum  0.2077  0.0202 0.3712    2000
+train   CENT           W2_share  0.4221  0.0944 0.5546    2000
+train   CENT          W2_perday  0.0104  0.0010 0.0186    2000
+train   CENT             W3_sum  0.1993  0.0832 0.3204    2000
+train   CENT           W3_share  0.4051  0.2612 0.6894    2000
+train   CENT          W3_perday  0.0080  0.0033 0.0128    2000
+train   CENT W3_minus_W2_perday -0.0024 -0.0090 0.0055    2000
+train   CENT W1_minus_W2_perday -0.0043 -0.0136 0.0057    2000
+train   CENT W3_minus_W1_perday  0.0019 -0.0057 0.0099    2000
+
+[dilation ごと]
+ side    clf  dilation  n_feat  delta  share  cv_auc  seed_min  seed_max
+ test G_base         1    3444 0.2492 0.5071  0.6350    0.6256    0.6445
+ test G_base         2    2268 0.1106 0.2251  0.6437    0.6332    0.6543
+ test G_base         3    1260 0.0095 0.0193  0.5356    0.5237    0.5475
+ test G_base         4    1260 0.0330 0.0671  0.5431    0.5425    0.5438
+ test G_base         5     924 0.0786 0.1599  0.6715    0.6698    0.6733
+ test G_base         6     588 0.0060 0.0122  0.4705    0.4680    0.4730
+ test G_base         7     252 0.0046 0.0094  0.6129    0.5746    0.6511
+ test   CENT         1    3444 0.2331 0.6491  0.6350    0.6256    0.6445
+ test   CENT         2    2268 0.0659 0.1834  0.6437    0.6332    0.6543
+ test   CENT         3    1260 0.0096 0.0268  0.5356    0.5237    0.5475
+ test   CENT         4    1260 0.0205 0.0572  0.5431    0.5425    0.5438
+ test   CENT         5     924 0.0219 0.0611  0.6715    0.6698    0.6733
+ test   CENT         6     588 0.0037 0.0104  0.4705    0.4680    0.4730
+ test   CENT         7     252 0.0043 0.0121  0.6129    0.5746    0.6511
+train G_base         1    3444 0.4560 0.3768  0.6350    0.6256    0.6445
+train G_base         2    2268 0.2767 0.2287  0.6437    0.6332    0.6543
+train G_base         3    1260 0.1161 0.0960  0.5356    0.5237    0.5475
+train G_base         4    1260 0.1039 0.0859  0.5431    0.5425    0.5438
+train G_base         5     924 0.1685 0.1392  0.6715    0.6698    0.6733
+train G_base         6     588 0.0525 0.0434  0.4705    0.4680    0.4730
+train G_base         7     252 0.0363 0.0300  0.6129    0.5746    0.6511
+train   CENT         1    3444 0.2252 0.4576  0.6350    0.6256    0.6445
+train   CENT         2    2268 0.1144 0.2325  0.6437    0.6332    0.6543
+train   CENT         3    1260 0.0451 0.0917  0.5356    0.5237    0.5475
+train   CENT         4    1260 0.0382 0.0777  0.5431    0.5425    0.5438
+train   CENT         5     924 0.0457 0.0930  0.6715    0.6698    0.6733
+train   CENT         6     588 0.0151 0.0308  0.4705    0.4680    0.4730
+train   CENT         7     252 0.0082 0.0167  0.6129    0.5746    0.6511
+
+[5日ごとの Δ の和(列 = 開始日)]
+bin               1       6       11      16      21      26      31      36      41      46      51      56
+side  clf                                                                                                   
+test  CENT    0.0173  0.0424  0.0135  0.0171  0.0258  0.0446  0.0530  0.0589  0.0334  0.0244  0.0176  0.0110
+      G_base  0.0388  0.0646  0.0172  0.0295  0.0426  0.0607  0.0716  0.0618  0.0118  0.0350  0.0385  0.0194
+train CENT    0.0201  0.0465  0.0226  0.0258  0.0455  0.0745  0.0751  0.0710  0.0494  0.0300  0.0193  0.0122
+      G_base  0.0709  0.1084  0.0856  0.0908  0.1208  0.1734  0.1716  0.1222  0.0889  0.0669  0.0713  0.0394
+
+全体 14 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A013\trial
