@@ -1,0 +1,7 @@
+A014(prep)  並列数 28
+
+==== 入力の作成と確認 ====
+  120 件(多収 61)。並べ替えの後も各圃場の値の集まりが同じ True、NP_sort が小さい順 True
+  0でない日の数(圃場ごと): 中央値 25、範囲 16〜31、多収 24.75 / 低収 24.76(記述)
+
+全体 0 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A014\

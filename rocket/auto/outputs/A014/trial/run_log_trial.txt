@@ -1,0 +1,45 @@
+A014(trial)  並列数 28
+
+==== 評価(乱数 [0, 1]、置換 20 回、ブートストラップ 100 回) ====
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 Pipeline と特徴量の使い回しの一致(M、乱数0、先頭10 fold): True
+  確認4 置換(市町村×年の中)5回分で分割が変わらない: True
+  確認3 置換20回分の帰無分布(全体・W・B): まとめて解いた結果 = sklearn で1回ずつ: True(学習し直した組 0、1.4s / 5.9s)
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+
+[NP_sort: NP を圃場ごとに小さい順に並べ替え(時間の順番なし)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 809、先頭10 fold の NaN 0・inf 0
+    確認 NP_sort 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_sort 乱数0: 全体 AUC 0.601 bacc 0.576  W 0.587  B 0.612  X 0.585  alpha 上限 0.74(学習し直した組 0)
+    確認 NP_sort 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_sort 乱数1: 全体 AUC 0.602 bacc 0.573  W 0.587  B 0.613  X 0.587  alpha 上限 0.70(学習し直した組 0)
+  NP_sort all_auc 0.602(q95 0.592, p=0.095)  all_bacc 0.574(q95 0.580, p=0.190)  W 0.587(q95 0.608, p=0.143)  B 0.613(q95 0.586, p=0.095)  X 0.586  [8s]
+
+[NP_shuf: NP の日を圃場ごとに無作為に並べ替え(1回、固定)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 0、先頭10 fold の NaN 0・inf 0
+    確認 NP_shuf 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_shuf 乱数0: 全体 AUC 0.607 bacc 0.591  W 0.589  B 0.606  X 0.617  alpha 上限 0.84(学習し直した組 0)
+    確認 NP_shuf 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_shuf 乱数1: 全体 AUC 0.607 bacc 0.586  W 0.590  B 0.606  X 0.619  alpha 上限 0.82(学習し直した組 0)
+  NP_shuf all_auc 0.607(q95 0.611, p=0.143)  all_bacc 0.589(q95 0.577, p=0.048)  W 0.590(q95 0.609, p=0.190)  B 0.606(q95 0.593, p=0.095)  X 0.618  [8s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値、置換200回)
+ config   n  n_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95  p_auc   bacc  bacc_null_q95  p_bacc  alpha_at_max  above_q95  frac_of_np_excess
+     NP 120       10     200 0.6522    0.6453    0.6568     0.4986        0.5888 0.0050 0.6089         0.5582  0.0050         0.549       True             1.0000
+NP_sort 120        2      20 0.6016    0.6011    0.6021     0.5075        0.5921 0.0952 0.5743         0.5801  0.1905         0.720       True             0.6676
+NP_shuf 120        2      20 0.6066    0.6066    0.6067     0.5119        0.6113 0.1429 0.5890         0.5775  0.0476         0.830      False             0.7005
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+   set        comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件      NP − NP_sort           0.0506              0.0513     0.0168     0.0895           0.99     100
+主 120件      NP − NP_shuf           0.0456              0.0390    -0.0301     0.1055           0.88     100
+主 120件 NP_sort − NP_shuf          -0.0050             -0.0123    -0.0814     0.0692           0.37     100
+
+[地域内 W・地域間 B(記述)]
+ config      W      B  q95_W  q95_B    p_W    p_B
+     NP 0.6247 0.6672 0.6133 0.5994 0.0299 0.0050
+NP_sort 0.5870 0.6126 0.6085 0.5857 0.1429 0.0952
+NP_shuf 0.5896 0.6056 0.6094 0.5933 0.1905 0.0952
+
+全体 36 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A014\trial
