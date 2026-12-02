@@ -1,0 +1,42 @@
+A012(main)  並列数 28
+
+==== 評価(置換 1000 回、ブートストラップ 2000 回) ====
+  120 件(多収 61)・27 集団・21 市町村。field_summaries と meta の並びが一致 True、欠測 0
+  集団の大きさ: 1〜8(中央値 4)。中心化後の集団平均の最大の絶対値 1.39e-17
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  [記述] 中心化した特徴量と y(学習なしの AUC / 多収・低収の平均 / 集団の間の分散の割合(中心化前))
+    NP_c: AUC 0.467(中心化前 0.479)  多収 -0.00003 / 低収 +0.00003  集団の間の割合 0.607
+    rise_ev_c: AUC 0.555(中心化前 0.530)  多収 +0.00036 / 低収 -0.00037  集団の間の割合 0.705
+    NP_c と rise_ev_c の Spearman: -0.883
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+    確認 C_np: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  C_np: 全体 AUC 0.396(q95 0.612、p = 0.9650)  bacc 0.457  W 0.402 / B 0.393  [12s]
+    C_np: 下側 p 0.0360、帰無の平均 0.498、5%点 0.400
+    確認 C_rise: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  C_rise: 全体 AUC 0.404(q95 0.611、p = 0.9341)  bacc 0.456  W 0.426 / B 0.383  [9s]
+    C_rise: 下側 p 0.0669、帰無の平均 0.499、5%点 0.399
+    確認 C_both: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  C_both: 全体 AUC 0.375(q95 0.613、p = 0.9650)  bacc 0.425  W 0.411 / B 0.358  [12s]
+    C_both: 下側 p 0.0360、帰無の平均 0.498、5%点 0.382
+  AEXP-009 の S_* のスコアを計算し直し、保存済みの AUC と一致を確認した
+
+[全体 AUC のまとめ]
+          config    auc  auc_null_q95  p_auc  p_auc_low  auc_null_mean  auc_null_q05   bacc      W    p_W      B   p_B  coef_NP_c  coef_rise_ev_c
+            C_np 0.3958        0.6117 0.9650     0.0360         0.4976        0.3997 0.4573 0.4017 0.9620 0.3926 0.973    -0.0117             NaN
+          C_rise 0.4041        0.6110 0.9341     0.0669         0.4989        0.3989 0.4562 0.4264 0.8801 0.3832 0.987        NaN          0.0432
+          C_both 0.3751        0.6126 0.9650     0.0360         0.4981        0.3821 0.4248 0.4115 0.8991 0.3585 0.983     0.0991          0.1294
+  S_np(AEXP-009) 0.4168        0.5811 0.9850     0.0160         0.4944        0.4255    NaN    NaN    NaN    NaN   NaN        NaN             NaN
+S_rise(AEXP-009) 0.4237        0.5725 0.9900     0.0110         0.4943        0.4351    NaN    NaN    NaN    NaN   NaN        NaN             NaN
+S_both(AEXP-009) 0.4027        0.5764 0.9830     0.0180         0.4927        0.4153    NaN    NaN    NaN    NaN   NaN        NaN             NaN
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+     comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+      C_np − NP          -0.2564             -0.2392    -0.3479    -0.1400         0.0000    2000
+    C_rise − NP          -0.2481             -0.2327    -0.3537    -0.1234         0.0000    2000
+    C_both − NP          -0.2772             -0.2478    -0.3885    -0.1309         0.0000    2000
+    C_np − S_np          -0.0209             -0.0201    -0.0519     0.0088         0.0940    2000
+C_rise − S_rise          -0.0196             -0.0134    -0.0762     0.0397         0.3250    2000
+C_both − S_both          -0.0276             -0.0157    -0.0939     0.0455         0.3195    2000
+
+全体 39 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A012\
