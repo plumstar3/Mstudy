@@ -4,7 +4,7 @@
 #
 # 止まる条件(どれか1つ):
 #   - 5時間枠の使用率が FiveHourStop 以上(使用率が取れた場合)
-#   - 週の枠の使用率が WeeklyStop 以上(金曜の夜 = 週のリセット前は WeeklyStopLastNight)
+#   - 週の枠の使用率が WeeklyStop 以上(土曜(14:00 から) = 週のリセット前は WeeklyStopLastNight)
 #   - 「session limit」「weekly limit」などの上限のメッセージが出た
 #   - 新しい実験を始めない時刻 NoNewAfter を過ぎた / MaxRuns 回に達した
 #   - claude が失敗した(終了コード 0 以外)が2回続いた
@@ -13,9 +13,11 @@ param(
     [double]$FiveHourStop = 0.90,          # 5時間枠のこの割合を超えたら、その実験で止める
     [double]$WeeklyStop = 0.90,            # 普段の夜: 週の枠のこの割合を超えたら止める(ユーザーの作業分を残す)
     [double]$WeeklyStopLastNight = 0.98,   # 週のリセット直前の夜はここまで使う
-    [string]$LastNightDay = "Friday",      # 週のリセット(土曜 4:00)の前の夜
+    [string]$LastNightDay = "Saturday",      # 週のリセット(日曜 4:00)の前の日。この日は 14:00 から起動する
+    [string]$LastNightNoNewAfter = "03:45",  # 土曜: この時刻(日曜の朝)を過ぎたら新しい実験を始めない
     [string]$NoNewAfter = "06:00",         # この時刻を過ぎたら新しい実験を始めない(翌朝)
-    [int]$MaxRuns = 8
+    [int]$MaxRuns = 8,
+    [int]$MaxRunsLastNight = 60
 )
 
 $ErrorActionPreference = "Stop"
@@ -36,16 +38,21 @@ function Log($msg) {
 }
 
 # 新しい実験を始めない時刻(22:00 起動なので翌日の時刻)
-$stopAt = [datetime]::ParseExact("$((Get-Date).AddDays(1).ToString('yyyy-MM-dd')) $NoNewAfter", "yyyy-MM-dd HH:mm", $null)
-$weeklyLimit = if ((Get-Date).DayOfWeek.ToString() -eq $LastNightDay) { $WeeklyStopLastNight } else { $WeeklyStop }
+$isLastNight = ((Get-Date).DayOfWeek.ToString() -eq $LastNightDay)
+$noNew = if ($isLastNight) { $LastNightNoNewAfter } else { $NoNewAfter }
+$stopAt = [datetime]::ParseExact("$((Get-Date).AddDays(1).ToString('yyyy-MM-dd')) $noNew", "yyyy-MM-dd HH:mm", $null)
+$weeklyLimit = if ($isLastNight) { $WeeklyStopLastNight } else { $WeeklyStop }
+$maxRunsTonight = if ($isLastNight) { $MaxRunsLastNight } else { $MaxRuns }
 
 $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
 if (-not $claude) { Log "STOP: claude コマンドが見つからない"; exit 1 }
-Log "START night=$Night claude=$claude FiveHourStop=$FiveHourStop WeeklyLimit=$weeklyLimit stopAt=$stopAt"
+Log "START night=$Night claude=$claude FiveHourStop=$FiveHourStop WeeklyLimit=$weeklyLimit stopAt=$stopAt isLastNight=$isLastNight maxRuns=$maxRunsTonight"
+Add-Type -Namespace Win32 -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
+[Win32.Power]::SetThreadExecutionState([uint32]2147483649) | Out-Null   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
 
 # claude の出力(stream-json)から、使用率と上限のメッセージを探す
 function Read-Usage($outFile, $errFile) {
-    $r = [ordered]@{ five_hour = $null; seven_day = $null; limit_hit = $false; raw = @() }
+    $r = [ordered]@{ five_hour = $null; seven_day = $null; five_hour_reset = $null; limit_hit = $false; raw = @() }
     $lines = @()
     if (Test-Path $outFile) { $lines += Get-Content $outFile -Encoding UTF8 }
     if (Test-Path $errFile) { $lines += Get-Content $errFile -Encoding UTF8 }
@@ -69,6 +76,7 @@ function Read-Usage($outFile, $errFile) {
             foreach ($win in @("five_hour", "seven_day")) {
                 $w = $info.unifiedWindows.$win
                 if ($w -and $null -ne $w.utilization) { $r[$win] = [double]$w.utilization }
+                if ($win -eq "five_hour" -and $w -and $w.resetsAt) { $r.five_hour_reset = [int64]$w.resetsAt }
             }
         }
         $type = $info.rateLimitType; $u = $info.utilization
@@ -85,7 +93,7 @@ You are running in autonomous experiment mode, unattended. Read and follow auto/
 "@
 
 $failures = 0
-for ($i = 1; $i -le $MaxRuns; $i++) {
+for ($i = 1; $i -le $maxRunsTonight; $i++) {
     if ((Get-Date) -gt $stopAt) { Log "STOP: 時刻 $NoNewAfter を過ぎた"; break }
     $out = Join-Path $LogDir ("run_{0:D2}.jsonl" -f $i)
     $err = Join-Path $LogDir ("run_{0:D2}.err.txt" -f $i)
@@ -101,9 +109,20 @@ for ($i = 1; $i -le $MaxRuns; $i++) {
     Log ("RUN $i end exit={0} five_hour={1} seven_day={2} limit_hit={3}" -f $p.ExitCode, $u.five_hour, $u.seven_day, $u.limit_hit)
     if ($u.raw.Count -gt 0) { $u.raw | Select-Object -Last 3 | ForEach-Object { Log "  rate_limit line: $_" } }
 
-    if ($u.limit_hit) { Log "STOP: 上限のメッセージを検知"; break }
-    if ($null -ne $u.five_hour -and $u.five_hour -ge $FiveHourStop) { Log "STOP: 5時間枠 $($u.five_hour) >= $FiveHourStop"; break }
     if ($null -ne $u.seven_day -and $u.seven_day -ge $weeklyLimit) { Log "STOP: 週の枠 $($u.seven_day) >= $weeklyLimit"; break }
+    if ($null -ne $u.five_hour -and $u.five_hour -ge $FiveHourStop) {
+        if ($isLastNight -and $u.five_hour_reset) {
+            $resume = [DateTimeOffset]::FromUnixTimeSeconds($u.five_hour_reset).LocalDateTime.AddMinutes(3)
+            if ($resume -lt $stopAt) {
+                Log "WAIT: 5時間枠 $($u.five_hour) >= $FiveHourStop、回復($resume)まで待って再開"
+                Start-Sleep -Seconds ([int][Math]::Max(0, ($resume - (Get-Date)).TotalSeconds))
+                $failures = 0
+                continue
+            }
+        }
+        Log "STOP: 5時間枠 $($u.five_hour) >= $FiveHourStop"; break
+    }
+    if ($u.limit_hit) { Log "STOP: 上限のメッセージを検知"; break }
     if ($p.ExitCode -ne 0) { $failures++ } else { $failures = 0 }
     if ($failures -ge 2) { Log "STOP: claude の失敗が2回続いた"; break }
 }
@@ -113,4 +132,5 @@ $memo = Join-Path $AutoDir "sessions\$Night.md"
 $reason = (Get-Content $OrchLog -Encoding UTF8 | Select-String "STOP:" | Select-Object -Last 1)
 $text = "`n## 起動スクリプトの記録`n- 終了: $(Get-Date -Format 'yyyy-MM-dd HH:mm')`n- 理由: $reason`n- ログ: auto/logs/$Night/`n"
 Add-Content -Path $memo -Value $text -Encoding UTF8
+[Win32.Power]::SetThreadExecutionState([uint32]2147483648) | Out-Null   # ES_CONTINUOUS
 Log "END"

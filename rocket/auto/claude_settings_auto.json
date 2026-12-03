@@ -52,7 +52,12 @@
       "Edit(auto/reviews/**)",
       "Edit(auto/run_nightly.ps1)",
       "Edit(auto/claude_settings_auto.json)",
-      "Edit(auto/register_task.ps1)"
+      "Edit(auto/register_task.ps1)",
+      "Write(auto/AUTONOMOUS.md)",
+      "Write(auto/reviews/**)",
+      "Write(auto/run_nightly.ps1)",
+      "Write(auto/claude_settings_auto.json)",
+      "Write(auto/register_task.ps1)"
     ]
   },
   "env": {
