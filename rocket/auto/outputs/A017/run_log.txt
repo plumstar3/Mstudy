@@ -1,0 +1,36 @@
+A017(main)  並列数 28
+  120 件(多収 61)・27 集団・21 市町村。field_summaries と meta の並びが一致 True、欠測 0
+  NP_sort: 形 (120, 59)、AEXP-014 の入力と一致
+  確認: 分割0〜19 の SortR の AUC 0.631222、AEXP-016 の保存値 0.631222、一致 True
+  分割(分割の乱数 20〜39): 100 fold、テスト件数 9〜53、テストの多収の割合 0.41〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  主の評価の分割とテストの件が同じ fold: 0 / 100
+    確認 SortR: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  ① SortR: AUC 0.6261(帰無の平均 0.500、95%点 0.5895、p 0.0110)  bacc 0.577(p 0.0150)  W 0.589(p 0.093) / B 0.619(p 0.017)  alpha 上限 0.09  学習し直し 0  [14s]
+  ② SortR テスト2016: AUC 0.3929(帰無の平均 0.501、95%点 0.5846、p 0.9750)  bacc 0.500  W 0.380(p 0.953、92組) / B 0.394(p 0.974)  alpha/n 1e+03  学習し直し 0
+  ② SortR テスト2017: AUC 0.5312(帰無の平均 0.498、95%点 0.6391、p 0.3556)  bacc 0.441  W 0.565(p 0.331、46組) / B 0.525(p 0.380)  alpha/n 0.1  学習し直し 0
+
+[探索(事後、置換なし)] SortR_t24(25位以降を0)
+  ① SortR_t24: AUC 0.5554  bacc 0.495  alpha 上限 0.38(置換なし)
+  参考 分割0〜19 の SortR_t24: AUC 0.5726
+  ② SortR_t24 テスト2016: AUC 0.4949  bacc 0.521  W 0.587 / B 0.489  alpha/n 0.0215(置換なし)
+  ② SortR_t24 テスト2017: AUC 0.4340  bacc 0.444  W 0.500 / B 0.421  alpha/n 0.0215(置換なし)
+
+[まとめ]
+          eval    config    auc   bacc  alpha_top_frac  auc_null_mean  auc_null_q95  p_auc  bacc_null_mean  bacc_null_q95  p_bacc  p_auc_low      W  W_null_q95    p_W      B  B_null_q95    p_B  n_perm  n_train  n_test  alpha_over_n  n_pairs_W  n_pairs_B  W_null_mean  B_null_mean
+  ① CV 分割20〜39     SortR 0.6261 0.5768            0.09         0.4995        0.5895 0.0110          0.4985         0.5419   0.015     0.9900 0.5892      0.6076 0.0929 0.6194      0.5844 0.0170  1000.0      NaN     NaN           NaN        NaN        NaN          NaN          NaN
+② LOYO テスト2016     SortR 0.3929 0.5000            1.00         0.5009        0.5846 0.9750             NaN            NaN     NaN     0.0260 0.3804      0.6087 0.9530 0.3937      0.5845 0.9740  1000.0     41.0    79.0     1000.0000       92.0     1468.0       0.5012       0.5009
+② LOYO テスト2017     SortR 0.5312 0.4410            0.00         0.4984        0.6391 0.3556             NaN            NaN     NaN     0.6573 0.5652      0.6957 0.3307 0.5248      0.6364 0.3796  1000.0     86.0    34.0        0.1000       46.0      242.0       0.5010       0.4979
+  ① CV 分割20〜39 SortR_t24 0.5554 0.4952            0.38            NaN           NaN    NaN             NaN            NaN     NaN        NaN    NaN         NaN    NaN    NaN         NaN    NaN     NaN      NaN     NaN           NaN        NaN        NaN          NaN          NaN
+  参考 CV 分割0〜19 SortR_t24 0.5726    NaN             NaN            NaN           NaN    NaN             NaN            NaN     NaN        NaN    NaN         NaN    NaN    NaN         NaN    NaN     NaN      NaN     NaN           NaN        NaN        NaN          NaN          NaN
+② LOYO テスト2016 SortR_t24 0.4949 0.5205            0.00            NaN           NaN    NaN             NaN            NaN     NaN        NaN 0.5870         NaN    NaN 0.4891         NaN    NaN     NaN     41.0    79.0        0.0215       92.0     1468.0          NaN          NaN
+② LOYO テスト2017 SortR_t24 0.4340 0.4444            0.00            NaN           NaN    NaN             NaN            NaN     NaN        NaN 0.5000         NaN    NaN 0.4215         NaN    NaN     NaN     86.0    34.0        0.0215       46.0      242.0          NaN          NaN
+
+[参考: AEXP-010 の NP_full(MiniRocket)の LOYO]
+  metric   mean  null_q95      p
+ALL_2016 0.6276    0.5900 0.0210
+ALL_2017 0.5993    0.6421 0.1289
+       W 0.6304    0.6297 0.0509
+       B 0.6226    0.5931 0.0240
+
+全体 16 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A017
