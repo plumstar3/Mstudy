@@ -1,0 +1,27 @@
+A025(trial)  並列数 28  設定は plan_queue.md の Q-040
+
+==== 評価(乱数 [0]、置換 20 回、ブートストラップ 100 回、['NP_aug']) ====
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 追加後の学習とテストで市町村が重ならない: True。学習件数 177〜214(平均 197.2)、うち追加の件 93〜105(平均 101.2、追加の全 105 件)
+
+[NP_aug]  学習 = 120件の学習側 + 追加、テスト = 120件の fold
+    NP_aug 乱数0: 全体 AUC 0.626 bacc 0.611  W 0.584  B 0.655  X 0.583  alpha 上限 0.99(学習し直した組 0、17 秒)
+  NP_aug: all_auc 0.626(q95 0.565, p=0.0476)  all_bacc 0.611(q95 0.549, p=0.0476)  W 0.584(q95 0.578, p=0.0952)  B 0.655(q95 0.553, p=0.0476)  [17s]
+
+[まとめ]
+config   metric   mean  seed_min  seed_max  null_mean  null_q95      p  n_perm  alpha_at_max
+NP_aug  all_auc 0.6265    0.6265    0.6265     0.4961    0.5645 0.0476      20          0.99
+NP_aug all_bacc 0.6114    0.6114    0.6114     0.5033    0.5487 0.0476      20          0.99
+NP_aug        W 0.5840    0.5840    0.5840     0.4887    0.5784 0.0952      20          0.99
+NP_aug        B 0.6545    0.6545    0.6545     0.4942    0.5528 0.0476      20          0.99
+
+[参照(保存済み、同じ乱数)]
+config  all_auc      W     B  alpha_at_max
+    NP   0.6519 0.6233 0.665          0.52
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+ comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+NP_aug − NP          -0.0254              -0.036    -0.0628    -0.0084           0.02     100
+
+全体 17 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A025\trial
