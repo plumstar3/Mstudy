@@ -1,0 +1,46 @@
+A048(trial)  並列数 28  設定は plan_queue.md の Q-068
+  確認1 段階39・41 の meta の順が同じ True、meta の irrigation が field_year_static.csv と同じ True
+  irrigation の値と件数(多収 y=1 / 低収 y=0):
+    y              0   1
+    irrigation          
+    無し            51  51
+    莢肥大期           0   1
+    開花期~直後         6   4
+    開花期~直後,莢肥大期    0   1
+    開花期以前          2   3
+    開花期以前,開花期~直後   0   1
+  灌水あり 18 件(多収 10 / 低収 8)・6 集団、灌水なし 102 件
+
+[記述] 段階39 の120件の NP(保存値、乱数0〜9)のペアの合算 AUC
+        pairs  pooled_auc  n_scored_pairs_per_seed
+          全ペア      0.6461                  15763.0
+      灌水なしどうし      0.6225                  11701.0
+      灌水ありを含む      0.7139                   4062.0
+灌水なしどうし・地域内 W      0.6009                   2460.0
+灌水ありを含む・地域内 W      0.7640                    420.0
+
+  対象 102 件(多収 51 / 低収 51)・24 集団・19 市町村
+  分割(灌水なし102件): 100 fold、テスト件数 6〜42、テストの多収の割合 0.41〜0.62、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 置換は市町村×年の中だけで並べ替える: True
+
+[NP_ni](主、形 (102, 1, 59))
+    NP_ni 乱数0: 全体 AUC 0.6024 bacc 0.5766  alpha 上限 0.68(置換 0.99)  sklearn との最大相対差 6.9e-12・学習し直し 0  [13s]
+  NP_ni: AUC 0.6024(乱数 0.6024〜0.6024)、帰無の平均 0.4866・95%点 0.5760、p 0.0476 [Wilson 0.0082, 0.2328]、bacc 0.5766(p 0.0476)、alpha 上限 0.68
+
+[D_ni](参考、形 (102, 1, 59))
+    D_ni 乱数0: 全体 AUC 0.5506 bacc 0.5359  alpha 上限 0.95(置換 1.00)  sklearn との最大相対差 6.7e-12・学習し直し 0  [3s]
+  D_ni: AUC 0.5506(乱数 0.5506〜0.5506)、帰無の平均 0.4776・95%点 0.5733、p 0.1429 [Wilson 0.0486, 0.3522]、bacc 0.5359(p 0.0952)、alpha 上限 0.95
+  NP_ni の地域内 W 0.5947・地域間 B 0.6267(記述)
+  D_ni の地域内 W 0.5419・地域間 B 0.5655(記述)
+
+[まとめ]
+config role   n kernel_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95      p  p_lower  wilson_lo  wilson_hi  p_lt_005   bacc  bacc_null_q95  p_bacc  alpha_at_max  alpha_at_max_perm  W_pooled  B_pooled
+ NP_ni    主 102          0-0      20 0.6024    0.6024    0.6024     0.4866        0.5760 0.0476   1.0000     0.0082     0.2328      True 0.5766         0.5502  0.0476          0.68             0.9895    0.5947    0.6267
+  D_ni   参考 102          0-0      20 0.5506    0.5506    0.5506     0.4776        0.5733 0.1429   0.9048     0.0486     0.3522     False 0.5359         0.5333  0.0952          0.95             0.9955    0.5419    0.5655
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+     set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+灌水なし102件 NP_ni − D_ni           0.0518              0.0531      0.016     0.0865           0.98     100
+
+全体 17 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A048\trial
