@@ -1,0 +1,39 @@
+A041(trial)  並列数 28  設定は plan_queue.md の Q-060
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  分割(主の評価): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+  乱数0: 特徴量 F = 3276(区間ごと 9828 列、学習側で定数の列 平均 517)。確認1 自前の全体 PPV と sktime の不一致の割合 0.0e+00、確認2 区間から全体への戻しの最大誤差 5.6e-17
+    NP_seg3 乱数0: 全体 AUC 0.6248  alpha 上限 0.22(置換 0.99)  sklearn との最大相対差 1.5e-12
+    NP_g3k 乱数0: 全体 AUC 0.6447  alpha 上限 0.25(置換 0.95)  sklearn との最大相対差 4.5e-12
+    記述 区間の列だけの AUC 乱数0: W1 0.5848  W2 0.5369  W3 0.6295  [21s]
+  NP_seg3: AUC 0.6248(乱数 0.6248〜0.6248)、帰無の平均 0.5345・95%点 0.5881、p 0.0476 [Wilson 0.0082, 0.2328]、alpha 上限 0.22
+  NP_g3k: AUC 0.6447(乱数 0.6447〜0.6447)、帰無の平均 0.5222・95%点 0.5943、p 0.0476 [Wilson 0.0082, 0.2328]、alpha 上限 0.25
+
+[まとめ]
+          role            config   n kernel_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95      p  mc_se  wilson_lo  wilson_hi p_lt_005  alpha_at_max  alpha_at_max_perm
+             主           NP_seg3 120          0-0    20.0 0.6248    0.6248    0.6248     0.5345        0.5881 0.0476 0.0476     0.0082     0.2328     True          0.22             0.9925
+            参考            NP_g3k 120          0-0    20.0 0.6447    0.6447    0.6447     0.5222        0.5943 0.0476 0.0476     0.0082     0.2328     True          0.25             0.9465
+参照(段階39 の保存済み)                NP 120          0-0     NaN 0.6519    0.6519    0.6519        NaN           NaN    NaN    NaN        NaN        NaN      NaN          0.52                NaN
+      記述(置換なし) NP_seg3 の W1 の列だけ 120          0-0     NaN 0.5848    0.5848    0.5848        NaN           NaN    NaN    NaN        NaN        NaN      NaN           NaN                NaN
+      記述(置換なし) NP_seg3 の W2 の列だけ 120          0-0     NaN 0.5369    0.5369    0.5369        NaN           NaN    NaN    NaN        NaN        NaN      NaN           NaN                NaN
+      記述(置換なし) NP_seg3 の W3 の列だけ 120          0-0     NaN 0.6295    0.6295    0.6295        NaN           NaN    NaN    NaN        NaN        NaN      NaN           NaN                NaN
+  地域内ペアの合算 AUC(記述): NP_seg3 0.6108  NP_g3k 0.6198  NP 0.6233
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+            set       comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9(全ペア)     NP_seg3 − NP          -0.0271             -0.0188    -0.0998     0.0268           0.24     100
+主の評価・乱数0〜9(全ペア) NP_seg3 − NP_g3k          -0.0198             -0.0121    -0.0876     0.0299           0.30     100
+主の評価・乱数0〜9(全ペア)      NP_g3k − NP          -0.0072             -0.0068    -0.0133     0.0001           0.03     100
+    地域内 W のペアだけ     NP_seg3 − NP              NaN             -0.0125    -0.0813     0.0449           0.33     100
+    地域内 W のペアだけ NP_seg3 − NP_g3k              NaN             -0.0090    -0.0743     0.0525           0.41     100
+
+[OOF スコアの Pearson 相関(記述)] NP_seg3~NP 0.739  NP_seg3~NP_g3k 0.725  NP_g3k~NP 0.958
+
+[乱数ごとの全体 AUC と alpha 上限の割合]
+       all_auc                alpha_at_max               
+config      NP NP_g3k NP_seg3           NP NP_g3k NP_seg3
+seed                                                     
+0        0.652  0.645   0.625         0.52   0.25    0.22
+
+全体 21 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A041\trial
