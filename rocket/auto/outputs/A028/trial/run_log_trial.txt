@@ -1,0 +1,41 @@
+A028(trial)  並列数 28  設定は plan_queue.md の Q-043
+
+==== 評価(乱数 [0]、置換 20 回、ブートストラップ 100 回) ====
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 Pipeline と特徴量の使い回しの一致(M、乱数0、先頭10 fold): True
+  確認4 置換(市町村×年の中)5回分で分割が変わらない: True
+  確認3 置換20回分の帰無分布(全体・W・B): まとめて解いた結果 = sklearn で1回ずつ: True(学習し直した組 0、1.1s / 5.9s)
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+
+[NC_Npost: 雨の直後の日の夜の減少 min(NC, 0)(1時間データ)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 1、先頭10 fold の NaN 0・inf 0
+    確認 NC_Npost 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数0: 全体 AUC 0.630 bacc 0.578  W 0.624  B 0.647  X 0.614  alpha 上限 0.97(学習し直した組 0)
+  NC_Npost all_auc 0.630(q95 0.584, p=0.048)  all_bacc 0.578(q95 0.537, p=0.048)  W 0.624(q95 0.602, p=0.048)  B 0.647(q95 0.579, p=0.048)  X 0.614  [4s]
+
+[DC_Npost: 雨の直後の日の昼の減少 min(DC, 0)(1時間データ)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 2、先頭10 fold の NaN 0・inf 0
+    確認 DC_Npost 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数0: 全体 AUC 0.564 bacc 0.512  W 0.539  B 0.578  X 0.563  alpha 上限 0.97(学習し直した組 0)
+  DC_Npost all_auc 0.564(q95 0.573, p=0.190)  all_bacc 0.512(q95 0.541, p=0.333)  W 0.539(q95 0.608, p=0.286)  B 0.578(q95 0.561, p=0.048)  X 0.563  [4s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値)
+  config   n  n_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95  p_auc   bacc  bacc_null_q95  p_bacc  alpha_at_max  above_q95
+      NP 120       10     200 0.6522    0.6453    0.6568     0.4986        0.5888 0.0050 0.6089         0.5582  0.0050         0.549       True
+NC_Npost 120        1      20 0.6299    0.6299    0.6299     0.4881        0.5837 0.0476 0.5782         0.5371  0.0476         0.970       True
+DC_Npost 120        1      20 0.5643    0.5643    0.5643     0.4807        0.5734 0.1905 0.5125         0.5406  0.3333         0.970      False
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+   set          comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件       NC_Npost − NP          -0.0223             -0.0176    -0.1053     0.0738           0.24     100
+主 120件 NC_Npost − DC_Npost           0.0656              0.0636    -0.0026     0.1418           0.96     100
+主 120件       DC_Npost − NP          -0.0879             -0.0812    -0.1471    -0.0151           0.01     100
+
+[地域内 W・地域間 B(記述)]
+  config      W      B  q95_W  q95_B    p_W    p_B
+      NP 0.6247 0.6672 0.6133 0.5994 0.0299 0.0050
+NC_Npost 0.6240 0.6472 0.6017 0.5787 0.0476 0.0476
+DC_Npost 0.5392 0.5784 0.6083 0.5605 0.2857 0.0476
+
+全体 28 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A028\trial

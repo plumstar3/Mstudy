@@ -1,0 +1,77 @@
+A028(main)  並列数 28  設定は plan_queue.md の Q-043
+
+==== 評価(乱数 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]、置換 1000 回、ブートストラップ 2000 回) ====
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 Pipeline と特徴量の使い回しの一致(M、乱数0、先頭10 fold): True
+  確認4 置換(市町村×年の中)5回分で分割が変わらない: True
+  確認3 置換20回分の帰無分布(全体・W・B): まとめて解いた結果 = sklearn で1回ずつ: True(学習し直した組 0、1.1s / 5.9s)
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+
+[NC_Npost: 雨の直後の日の夜の減少 min(NC, 0)(1時間データ)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 1、先頭10 fold の NaN 0・inf 0
+    確認 NC_Npost 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数0: 全体 AUC 0.630 bacc 0.578  W 0.624  B 0.647  X 0.614  alpha 上限 0.97(学習し直した組 0)
+    確認 NC_Npost 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数1: 全体 AUC 0.629 bacc 0.582  W 0.627  B 0.646  X 0.614  alpha 上限 0.97(学習し直した組 0)
+    確認 NC_Npost 乱数2: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数2: 全体 AUC 0.632 bacc 0.581  W 0.631  B 0.648  X 0.617  alpha 上限 0.97(学習し直した組 0)
+    確認 NC_Npost 乱数3: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数3: 全体 AUC 0.629 bacc 0.579  W 0.628  B 0.648  X 0.613  alpha 上限 0.98(学習し直した組 0)
+    確認 NC_Npost 乱数4: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数4: 全体 AUC 0.630 bacc 0.582  W 0.627  B 0.647  X 0.614  alpha 上限 0.99(学習し直した組 0)
+    確認 NC_Npost 乱数5: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数5: 全体 AUC 0.629 bacc 0.579  W 0.626  B 0.647  X 0.611  alpha 上限 0.96(学習し直した組 0)
+    確認 NC_Npost 乱数6: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数6: 全体 AUC 0.631 bacc 0.583  W 0.631  B 0.647  X 0.616  alpha 上限 0.97(学習し直した組 0)
+    確認 NC_Npost 乱数7: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数7: 全体 AUC 0.630 bacc 0.579  W 0.627  B 0.648  X 0.615  alpha 上限 0.97(学習し直した組 0)
+    確認 NC_Npost 乱数8: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数8: 全体 AUC 0.628 bacc 0.578  W 0.627  B 0.646  X 0.613  alpha 上限 0.97(学習し直した組 0)
+    確認 NC_Npost 乱数9: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NC_Npost 乱数9: 全体 AUC 0.628 bacc 0.579  W 0.629  B 0.645  X 0.612  alpha 上限 0.99(学習し直した組 0)
+  NC_Npost all_auc 0.630(q95 0.597, p=0.016)  all_bacc 0.580(q95 0.570, p=0.039)  W 0.628(q95 0.611, p=0.028)  B 0.647(q95 0.600, p=0.011)  X 0.614  [62s]
+
+[DC_Npost: 雨の直後の日の昼の減少 min(DC, 0)(1時間データ)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 2、先頭10 fold の NaN 0・inf 0
+    確認 DC_Npost 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数0: 全体 AUC 0.564 bacc 0.512  W 0.539  B 0.578  X 0.563  alpha 上限 0.97(学習し直した組 0)
+    確認 DC_Npost 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数1: 全体 AUC 0.564 bacc 0.508  W 0.540  B 0.577  X 0.560  alpha 上限 0.98(学習し直した組 0)
+    確認 DC_Npost 乱数2: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数2: 全体 AUC 0.565 bacc 0.508  W 0.537  B 0.579  X 0.559  alpha 上限 0.98(学習し直した組 0)
+    確認 DC_Npost 乱数3: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数3: 全体 AUC 0.564 bacc 0.507  W 0.537  B 0.576  X 0.557  alpha 上限 0.98(学習し直した組 0)
+    確認 DC_Npost 乱数4: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数4: 全体 AUC 0.565 bacc 0.511  W 0.538  B 0.579  X 0.556  alpha 上限 0.98(学習し直した組 0)
+    確認 DC_Npost 乱数5: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数5: 全体 AUC 0.565 bacc 0.508  W 0.535  B 0.579  X 0.560  alpha 上限 0.98(学習し直した組 0)
+    確認 DC_Npost 乱数6: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数6: 全体 AUC 0.567 bacc 0.517  W 0.537  B 0.580  X 0.562  alpha 上限 0.98(学習し直した組 0)
+    確認 DC_Npost 乱数7: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数7: 全体 AUC 0.563 bacc 0.509  W 0.541  B 0.577  X 0.558  alpha 上限 0.98(学習し直した組 0)
+    確認 DC_Npost 乱数8: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数8: 全体 AUC 0.567 bacc 0.508  W 0.543  B 0.580  X 0.558  alpha 上限 0.98(学習し直した組 0)
+    確認 DC_Npost 乱数9: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DC_Npost 乱数9: 全体 AUC 0.566 bacc 0.504  W 0.543  B 0.579  X 0.557  alpha 上限 0.98(学習し直した組 0)
+  DC_Npost all_auc 0.565(q95 0.593, p=0.132)  all_bacc 0.509(q95 0.563, p=0.377)  W 0.539(q95 0.616, p=0.289)  B 0.578(q95 0.587, p=0.072)  X 0.559  [62s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値)
+  config   n  n_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95  p_auc   bacc  bacc_null_q95  p_bacc  alpha_at_max  above_q95
+      NP 120       10     200 0.6522    0.6453    0.6568     0.4986        0.5888 0.0050 0.6089         0.5582  0.0050         0.549       True
+NC_Npost 120       10    1000 0.6297    0.6282    0.6320     0.4982        0.5974 0.0160 0.5800         0.5704  0.0390         0.974       True
+DC_Npost 120       10    1000 0.5650    0.5628    0.5667     0.4979        0.5935 0.1319 0.5094         0.5630  0.3766         0.979      False
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+   set          comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件       NC_Npost − NP          -0.0226             -0.0180    -0.1130     0.0770         0.3280    2000
+主 120件 NC_Npost − DC_Npost           0.0647              0.0662    -0.0032     0.1486         0.9685    2000
+主 120件       DC_Npost − NP          -0.0873             -0.0842    -0.1460    -0.0299         0.0020    2000
+
+[地域内 W・地域間 B(記述)]
+  config      W      B  q95_W  q95_B    p_W    p_B
+      NP 0.6247 0.6672 0.6133 0.5994 0.0299 0.0050
+NC_Npost 0.6278 0.6469 0.6110 0.5998 0.0280 0.0110
+DC_Npost 0.5390 0.5783 0.6157 0.5869 0.2887 0.0719
+
+全体 145 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A028\
