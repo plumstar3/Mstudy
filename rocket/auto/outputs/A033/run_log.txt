@@ -1,0 +1,49 @@
+A033(main)  並列数 28  設定は plan_queue.md の Q-049
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  分割(主の評価): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認1 NPD の特徴量 19992 列のうち左 9996 列が NP 単独と一致: True
+  確認2 NP の乱数0 の全体 AUC 0.651912 が保存値 0.651912 と一致: True
+  確認2 D_full の乱数0 の全体 AUC 0.589743 が保存値 0.589743 と一致: True
+
+[NPD: NP と D_full の MiniRocket 特徴量を横に並べたもの]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 19992 列): 全件で同じ値の列 0、先頭10 fold の NaN 0・inf 0
+    確認 NPD 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数0: 全体 AUC 0.622 bacc 0.590  W 0.586  B 0.651  X 0.613  alpha 上限 0.95(学習し直した組 1)
+    確認 NPD 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数1: 全体 AUC 0.623 bacc 0.594  W 0.588  B 0.652  X 0.612  alpha 上限 0.95(学習し直した組 0)
+    確認 NPD 乱数2: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数2: 全体 AUC 0.622 bacc 0.591  W 0.584  B 0.651  X 0.610  alpha 上限 0.93(学習し直した組 0)
+    確認 NPD 乱数3: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数3: 全体 AUC 0.624 bacc 0.591  W 0.590  B 0.652  X 0.612  alpha 上限 0.96(学習し直した組 0)
+    確認 NPD 乱数4: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数4: 全体 AUC 0.624 bacc 0.595  W 0.586  B 0.653  X 0.611  alpha 上限 0.94(学習し直した組 0)
+    確認 NPD 乱数5: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数5: 全体 AUC 0.624 bacc 0.595  W 0.586  B 0.653  X 0.612  alpha 上限 0.94(学習し直した組 0)
+    確認 NPD 乱数6: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数6: 全体 AUC 0.623 bacc 0.595  W 0.586  B 0.653  X 0.613  alpha 上限 0.93(学習し直した組 0)
+    確認 NPD 乱数7: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数7: 全体 AUC 0.622 bacc 0.594  W 0.586  B 0.653  X 0.610  alpha 上限 0.94(学習し直した組 0)
+    確認 NPD 乱数8: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数8: 全体 AUC 0.623 bacc 0.592  W 0.588  B 0.652  X 0.613  alpha 上限 0.95(学習し直した組 0)
+    確認 NPD 乱数9: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数9: 全体 AUC 0.623 bacc 0.595  W 0.583  B 0.654  X 0.613  alpha 上限 0.92(学習し直した組 0)
+  NPD all_auc 0.623(q95 0.589, p=0.010)  all_bacc 0.593(q95 0.561, p=0.010)  W 0.586(q95 0.606, p=0.100)  B 0.652(q95 0.591, p=0.004)  X 0.612  [105s]
+
+[まとめ]  [105s]
+       role  config   n kernel_seeds  n_perm    auc  seed_min  seed_max   bacc  p_bacc  null_mean  auc_null_q95    p  mc_se  wilson_lo  wilson_hi p_lt_005  alpha_at_max      W    p_W      B   p_B
+          主     NPD 120          0-9  1000.0 0.6230    0.6216    0.6240 0.5932    0.01     0.4978        0.5887 0.01 0.0031     0.0054     0.0183     True         0.941 0.5865 0.0999 0.6524 0.004
+   参照(保存済み)      NP 120          0-9     NaN 0.6522    0.6453    0.6568 0.6089     NaN        NaN           NaN  NaN    NaN        NaN        NaN      NaN         0.549 0.6247    NaN 0.6672   NaN
+   参照(保存済み)  D_full 120          0-9     NaN 0.5904    0.5888    0.5938 0.5597     NaN        NaN           NaN  NaN    NaN        NaN        NaN      NaN         0.888 0.5232    NaN 0.6273   NaN
+参考(記述、置換なし) LF_rank 120          0-9     NaN 0.6245    0.6221    0.6260    NaN     NaN        NaN           NaN  NaN    NaN        NaN        NaN      NaN           NaN    NaN    NaN    NaN   NaN
+  NPD: AUC 0.6230、95%点 0.5887、p 0.0100 [Wilson 0.0054, 0.0183]
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+       set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9     NPD − NP          -0.0292             -0.0243    -0.0468    -0.0052         0.0030    2000
+主の評価・乱数0〜9 NPD − D_full           0.0326              0.0319    -0.0005     0.0688         0.9715    2000
+主の評価・乱数0〜9  NP − D_full           0.0618              0.0561     0.0096     0.1060         0.9945    2000
+
+[OOF スコアの Pearson 相関(乱数・繰り返しの平均、記述)] NPD~NP 0.854  NPD~D_full 0.902  NP~D_full 0.675
+
+全体 124 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A033

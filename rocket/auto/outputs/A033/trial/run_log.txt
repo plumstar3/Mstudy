@@ -1,0 +1,31 @@
+A033(trial)  並列数 28  設定は plan_queue.md の Q-049
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  分割(主の評価): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認1 NPD の特徴量 19992 列のうち左 9996 列が NP 単独と一致: True
+  確認2 NP の乱数0 の全体 AUC 0.651912 が保存値 0.651912 と一致: True
+  確認2 D_full の乱数0 の全体 AUC 0.589743 が保存値 0.589743 と一致: True
+
+[NPD: NP と D_full の MiniRocket 特徴量を横に並べたもの]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 19992 列): 全件で同じ値の列 0、先頭10 fold の NaN 0・inf 0
+    確認 NPD 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPD 乱数0: 全体 AUC 0.622 bacc 0.590  W 0.586  B 0.651  X 0.613  alpha 上限 0.95(学習し直した組 0)
+  NPD all_auc 0.622(q95 0.569, p=0.048)  all_bacc 0.590(q95 0.534, p=0.048)  W 0.586(q95 0.602, p=0.143)  B 0.651(q95 0.595, p=0.048)  X 0.613  [8s]
+
+[まとめ]  [8s]
+       role  config   n kernel_seeds  n_perm    auc  seed_min  seed_max   bacc  p_bacc  null_mean  auc_null_q95      p  mc_se  wilson_lo  wilson_hi p_lt_005  alpha_at_max      W    p_W      B    p_B
+          主     NPD 120          0-0    20.0 0.6218    0.6218    0.6218 0.5897  0.0476      0.495        0.5686 0.0476 0.0476     0.0082     0.2328     True          0.95 0.5858 0.1429 0.6506 0.0476
+   参照(保存済み)      NP 120          0-0     NaN 0.6519    0.6519    0.6519 0.6095     NaN        NaN           NaN    NaN    NaN        NaN        NaN      NaN          0.52 0.6233    NaN 0.6650    NaN
+   参照(保存済み)  D_full 120          0-0     NaN 0.5897    0.5897    0.5897 0.5599     NaN        NaN           NaN    NaN    NaN        NaN        NaN      NaN          0.88 0.5243    NaN 0.6251    NaN
+参考(記述、置換なし) LF_rank 120          0-0     NaN 0.6237    0.6237    0.6237    NaN     NaN        NaN           NaN    NaN    NaN        NaN        NaN      NaN           NaN    NaN    NaN    NaN    NaN
+  NPD: AUC 0.6218、95%点 0.5686、p 0.0476 [Wilson 0.0082, 0.2328]
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+       set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9     NPD − NP          -0.0302             -0.0239    -0.0443    -0.0058           0.00     100
+主の評価・乱数0〜9 NPD − D_full           0.0320              0.0329    -0.0087     0.0703           0.95     100
+主の評価・乱数0〜9  NP − D_full           0.0622              0.0568     0.0016     0.1050           0.97     100
+
+[OOF スコアの Pearson 相関(乱数・繰り返しの平均、記述)] NPD~NP 0.854  NPD~D_full 0.900  NP~D_full 0.680
+
+全体 26 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A033\trial
