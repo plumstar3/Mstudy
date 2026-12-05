@@ -1,0 +1,41 @@
+A030(trial)  並列数 28  設定は plan_queue.md の Q-045
+
+==== 評価(乱数 [0]、置換 20 回、ブートストラップ 100 回) ====
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 Pipeline と特徴量の使い回しの一致(M、乱数0、先頭10 fold): True
+  確認4 置換(市町村×年の中)5回分で分割が変わらない: True
+  確認3 置換20回分の帰無分布(全体・W・B): まとめて解いた結果 = sklearn で1回ずつ: True(学習し直した組 0、1.2s / 5.9s)
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+
+[NP_apc1: 降水 ≥ 1 mm の雨の日の後1〜3日の min(Δθ, 0)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 1、先頭10 fold の NaN 0・inf 0
+    確認 NP_apc1 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_apc1 乱数0: 全体 AUC 0.597 bacc 0.581  W 0.615  B 0.597  X 0.578  alpha 上限 0.76(学習し直した組 0)
+  NP_apc1 all_auc 0.597(q95 0.560, p=0.048)  all_bacc 0.581(q95 0.541, p=0.048)  W 0.615(q95 0.573, p=0.048)  B 0.597(q95 0.556, p=0.095)  X 0.578  [4s]
+
+[NP_apc5: 降水 ≥ 5 mm の雨の日の後1〜3日の min(Δθ, 0)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 0、先頭10 fold の NaN 0・inf 0
+    確認 NP_apc5 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_apc5 乱数0: 全体 AUC 0.637 bacc 0.583  W 0.617  B 0.658  X 0.614  alpha 上限 0.65(学習し直した組 0)
+  NP_apc5 all_auc 0.637(q95 0.587, p=0.048)  all_bacc 0.583(q95 0.544, p=0.048)  W 0.617(q95 0.602, p=0.048)  B 0.658(q95 0.573, p=0.048)  X 0.614  [4s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値)
+ config   n  n_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95  p_auc   bacc  bacc_null_q95  p_bacc  alpha_at_max  above_q95
+     NP 120       10     200 0.6522    0.6453    0.6568     0.4986        0.5888 0.0050 0.6089         0.5582  0.0050         0.549       True
+NP_apc1 120        1      20 0.5971    0.5971    0.5971     0.5016        0.5598 0.0476 0.5812         0.5408  0.0476         0.760       True
+NP_apc5 120        1      20 0.6369    0.6369    0.6369     0.5061        0.5872 0.0476 0.5826         0.5439  0.0476         0.650       True
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+   set        comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件      NP_apc1 − NP          -0.0551             -0.0541    -0.1136     0.0114           0.08     100
+主 120件      NP_apc5 − NP          -0.0153             -0.0149    -0.0710     0.0403           0.30     100
+主 120件 NP_apc1 − NP_apc5          -0.0398             -0.0392    -0.0962     0.0060           0.07     100
+
+[地域内 W・地域間 B(記述)]
+ config      W      B  q95_W  q95_B    p_W    p_B
+     NP 0.6247 0.6672 0.6133 0.5994 0.0299 0.0050
+NP_apc1 0.6146 0.5972 0.5734 0.5557 0.0476 0.0952
+NP_apc5 0.6170 0.6580 0.6018 0.5733 0.0476 0.0476
+
+全体 28 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A030\trial

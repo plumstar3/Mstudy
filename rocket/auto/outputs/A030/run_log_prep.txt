@@ -1,0 +1,27 @@
+A030(prep)  並列数 28  設定は plan_queue.md の Q-045
+
+==== 入力の作成と確認 ====
+  確認 段階38 の theta_ext が一致 True、件の順が段階39 の meta と同じ True
+  確認 post_mask を VWC の雨の日に当てると段階39 の NP と一致 True、雨の直後の日が post_days.csv と一致 True
+  降水の欠け(件×日) 0 / 7560、全く無い件 0
+  [入力の記述(多収 / 低収の平均は記述、判定に使わない)]
+                              0        1        2
+input                   NP_apc1  NP_apc5       NP
+cut_mm                      1.0      5.0      NaN
+wet_days_per_case        28.825  17.9167      NaN
+post_days_per_case      23.1917    24.95     24.8
+post_days_hi             23.377     25.0  24.8033
+post_days_lo               23.0  24.8983  24.7966
+cases_no_post                 0        0        0
+jaccard_with_NP_mask      0.462    0.576      NaN
+frac_post_in_NP_mask      0.654   0.7288      NaN
+frac_nonzero             0.3439   0.3436   0.4196
+frac_post_dtheta_pos     0.1232   0.1854      NaN
+corr_sum_with_RISE_sum   -0.877  -0.8908  -0.9334
+corr_sum_with_NP_sum     0.9193   0.9648      NaN
+sum_mean_hi             -0.3262  -0.3696  -0.4377
+sum_mean_lo             -0.3389  -0.3778  -0.4339
+  t = 0〜59 の日: 降水 ≥ 1 mm の日のうち VWC が上がった日 0.525、VWC が上がった日のうち降水 ≥ 1 mm(当日) 0.833
+  t = 0〜59 の日: 降水 ≥ 5 mm の日のうち VWC が上がった日 0.710、VWC が上がった日のうち降水 ≥ 5 mm(当日) 0.699
+
+全体 2 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A030\
