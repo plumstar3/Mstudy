@@ -1,0 +1,41 @@
+A036(main)  並列数 28  設定は plan_queue.md の Q-054
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  確認 段階39 と段階41 の meta の並び(field_id・year・y)が一致: True
+  分割(主の評価(外側)): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認3 置換したラベル(20個)で内側の分割が変わらない(先頭3 fold): True
+  内側の分割: 外側の各 fold で 4〜4 分割、内側の学習件数 48〜96
+  確認4 双対の Ridge が RidgeNTrain と同じ alpha・決定関数(先頭 fold): True
+  乱数0: 入れ子 0.6327  NP 0.6519  N_full 0.6212  D_full 0.5897  R_full 0.4831  選択 NP 0.76 N_full 0.12 D_full 0.12 R_full 0.00  [23s]
+  乱数1: 入れ子 0.6389  NP 0.6530  N_full 0.6207  D_full 0.5915  R_full 0.4856  選択 NP 0.76 N_full 0.12 D_full 0.12 R_full 0.00  [37s]
+  乱数2: 入れ子 0.6377  NP 0.6568  N_full 0.6203  D_full 0.5891  R_full 0.4832  選択 NP 0.74 N_full 0.10 D_full 0.16 R_full 0.00  [51s]
+  乱数3: 入れ子 0.6346  NP 0.6526  N_full 0.6219  D_full 0.5895  R_full 0.4829  選択 NP 0.77 N_full 0.11 D_full 0.12 R_full 0.00  [64s]
+  乱数4: 入れ子 0.6401  NP 0.6527  N_full 0.6180  D_full 0.5938  R_full 0.4837  選択 NP 0.78 N_full 0.11 D_full 0.11 R_full 0.00  [78s]
+  乱数5: 入れ子 0.6306  NP 0.6453  N_full 0.6167  D_full 0.5917  R_full 0.4850  選択 NP 0.75 N_full 0.11 D_full 0.14 R_full 0.00  [92s]
+  乱数6: 入れ子 0.6334  NP 0.6520  N_full 0.6176  D_full 0.5906  R_full 0.4831  選択 NP 0.76 N_full 0.10 D_full 0.14 R_full 0.00  [106s]
+  乱数7: 入れ子 0.6321  NP 0.6536  N_full 0.6207  D_full 0.5897  R_full 0.4862  選択 NP 0.68 N_full 0.15 D_full 0.17 R_full 0.00  [120s]
+  乱数8: 入れ子 0.6428  NP 0.6539  N_full 0.6213  D_full 0.5894  R_full 0.4820  選択 NP 0.82 N_full 0.07 D_full 0.11 R_full 0.00  [134s]
+  乱数9: 入れ子 0.6348  NP 0.6504  N_full 0.6177  D_full 0.5888  R_full 0.4837  選択 NP 0.79 N_full 0.09 D_full 0.12 R_full 0.00  [148s]
+  確認1 4入力の観測の全体 AUC(全乱数)が段階39・41 の保存値と一致: True
+  確認2 NP: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 N_full: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 D_full: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 R_full: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+
+[まとめ]  [148s]
+            role                      config    auc  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  n_perm  seed_min  seed_max  sel_frac  inner_auc  alpha_at_max
+               主       NEST(内側の CV で4入力から選択) 0.6358     0.4969        0.5843 0.0050     0.0021     0.0116    1000    0.6306    0.6428       NaN        NaN           NaN
+              参考 MAXT(テストの AUC で4入力の最大 = NP) 0.6522     0.5313        0.6075 0.0030     0.0010     0.0088    1000       NaN       NaN       NaN        NaN           NaN
+記述(段階39・41 の再計算)                          NP 0.6522     0.4983        0.5913 0.0030        NaN        NaN    1000    0.6453    0.6568     0.761     0.6248         0.549
+記述(段階39・41 の再計算)                      N_full 0.6196     0.4967        0.5866 0.0130        NaN        NaN    1000    0.6167    0.6219     0.108     0.5872         0.504
+記述(段階39・41 の再計算)                      D_full 0.5904     0.4974        0.5854 0.0390        NaN        NaN    1000    0.5888    0.5938     0.131     0.5844         0.888
+記述(段階39・41 の再計算)                      R_full 0.4838     0.4963        0.5845 0.6054        NaN        NaN    1000    0.4820    0.4862     0.000     0.4711         0.971
+
+[帰無の入れ子の AUC と各入力の帰無 AUC の相関(記述)] NP 0.798  N_full 0.788  D_full 0.777  R_full 0.722
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+       set    comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9     NEST − NP          -0.0165             -0.0181    -0.0320    -0.0056         0.0005    2000
+主の評価・乱数0〜9 NEST − D_full           0.0454              0.0380     0.0018     0.0776         0.9795    2000
+
+全体 149 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A036

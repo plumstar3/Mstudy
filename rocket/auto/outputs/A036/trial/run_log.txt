@@ -1,0 +1,20 @@
+A036(trial)  並列数 28  設定は plan_queue.md の Q-054
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  確認 段階39 と段階41 の meta の並び(field_id・year・y)が一致: True
+  分割(主の評価(外側)): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認3 置換したラベル(20個)で内側の分割が変わらない(先頭3 fold): True
+  内側の分割: 外側の各 fold で 4〜4 分割、内側の学習件数 48〜96
+  確認4 双対の Ridge が RidgeNTrain と同じ alpha・決定関数(先頭 fold): True
+  乱数0: 入れ子 0.6183  NP 0.6295  N_full 0.6180  D_full 0.5641  R_full 0.4836  選択 NP 0.70 N_full 0.15 D_full 0.15 R_full 0.00  [10s]
+
+[まとめ]  [10s]
+            role                      config    auc  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  n_perm  seed_min  seed_max  sel_frac  inner_auc  alpha_at_max
+               主       NEST(内側の CV で4入力から選択) 0.6183     0.4917        0.5557 0.0476     0.0082     0.2328      20    0.6183    0.6183       NaN        NaN           NaN
+              参考 MAXT(テストの AUC で4入力の最大 = NP) 0.6295     0.5273        0.5765 0.0476     0.0082     0.2328      20       NaN       NaN       NaN        NaN           NaN
+記述(段階39・41 の再計算)                          NP 0.6295     0.4900        0.5574 0.0476        NaN        NaN      20    0.6295    0.6295      0.70     0.6327          0.55
+記述(段階39・41 の再計算)                      N_full 0.6180     0.4862        0.5587 0.0476        NaN        NaN      20    0.6180    0.6180      0.15     0.5942          0.45
+記述(段階39・41 の再計算)                      D_full 0.5641     0.5028        0.5653 0.0952        NaN        NaN      20    0.5641    0.5641      0.15     0.5953          0.85
+記述(段階39・41 の再計算)                      R_full 0.4836     0.5010        0.5484 0.6667        NaN        NaN      20    0.4836    0.4836      0.00     0.4756          1.00
+
+全体 11 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A036\trial
