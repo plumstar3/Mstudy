@@ -1,0 +1,18 @@
+A047(prep)  並列数 28  設定は plan_queue.md の Q-067
+
+==== 入力の作成と確認 ====
+  確認 NP の非0 は雨の直後の日だけ True(雨の直後の日 2976、うち NP = 0 の日 5)
+  ET0 の欠け(件×日) 0 / 7080、全く無い件 0
+  ET0(mm/日) 平均 3.48、範囲 0.98〜6.24(8〜10月の日本の目安 2〜5)
+  [入力の記述(多収 / 低収の平均は記述、判定に使わない)]
+    post_days_per_case: 24.8000
+    ET0_mean_all: 3.4752
+    ET0_post_mean_hi: 3.5476
+    ET0_post_mean_lo: 3.5145
+    corr_day_NP_vs_negET0: 0.0194
+    corr_case_meanNP_vs_meanET0: 0.0224
+    corr_case_sumNP_vs_sumETm: 0.1261
+    ET0_case_mean_sd_between_cases: 0.4671
+    ET0_case_mean_sd_within_group: 0.1165
+
+全体 16 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A047\

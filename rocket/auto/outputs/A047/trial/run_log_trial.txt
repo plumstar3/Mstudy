@@ -1,0 +1,41 @@
+A047(trial)  並列数 28  設定は plan_queue.md の Q-067
+
+==== 評価(乱数 [0]、置換 20 回、ブートストラップ 100 回) ====
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 Pipeline と特徴量の使い回しの一致(M、乱数0、先頭10 fold): True
+  確認4 置換(市町村×年の中)5回分で分割が変わらない: True
+  確認3 置換20回分の帰無分布(全体・W・B): まとめて解いた結果 = sklearn で1回ずつ: True(学習し直した組 360、2.1s / 5.9s)
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+
+[ETm: 雨の直後の日(NP と同じ)の −ET0(Hargreaves)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 0、先頭10 fold の NaN 0・inf 0
+    確認 ETm 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    ETm 乱数0: 全体 AUC 0.546 bacc 0.533  W 0.512  B 0.567  X 0.529  alpha 上限 0.98(学習し直した組 360)
+  ETm all_auc 0.546(q95 0.563, p=0.286)  all_bacc 0.533(q95 0.533, p=0.095)  W 0.512(q95 0.607, p=0.381)  B 0.567(q95 0.560, p=0.048)  X 0.529  [5s]
+
+[MSK: 雨の直後の日(NP と同じ)を −1]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 11、先頭10 fold の NaN 0・inf 0
+    確認 MSK 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    MSK 乱数0: 全体 AUC 0.577 bacc 0.558  W 0.562  B 0.604  X 0.566  alpha 上限 0.99(学習し直した組 400)
+  MSK all_auc 0.577(q95 0.577, p=0.095)  all_bacc 0.558(q95 0.553, p=0.048)  W 0.562(q95 0.594, p=0.238)  B 0.604(q95 0.559, p=0.048)  X 0.566  [5s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値)
+config   n  n_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95  p_auc   bacc  bacc_null_q95  p_bacc  alpha_at_max  above_q95
+    NP 120       10     200 0.6522    0.6453    0.6568     0.4986        0.5888 0.0050 0.6089         0.5582  0.0050         0.549       True
+   ETm 120        1      20 0.5458    0.5458    0.5458     0.4798        0.5631 0.2857 0.5331         0.5332  0.0952         0.980      False
+   MSK 120        1      20 0.5766    0.5766    0.5766     0.4824        0.5772 0.0952 0.5583         0.5533  0.0476         0.990      False
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+   set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件   NP − ETm           0.1064              0.1064    -0.0248     0.2377           0.95     100
+主 120件   NP − MSK           0.0757              0.0670    -0.0540     0.2066           0.85     100
+主 120件  ETm − MSK          -0.0307             -0.0394    -0.0924     0.0203           0.08     100
+
+[地域内 W・地域間 B(記述)]
+config      W      B  q95_W  q95_B    p_W    p_B
+    NP 0.6247 0.6672 0.6133 0.5994 0.0299 0.0050
+   ETm 0.5118 0.5670 0.6068 0.5601 0.3810 0.0476
+   MSK 0.5622 0.6042 0.5935 0.5589 0.2381 0.0476
+
+全体 31 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A047\trial
