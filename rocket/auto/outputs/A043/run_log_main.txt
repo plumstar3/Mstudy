@@ -1,0 +1,53 @@
+A043(main)  並列数 28  設定と判定は plan_queue.md の Q-062
+  確認1 段階39・41 の meta の順が同じ True、meta の label_muniyear が CSV と同じ True、75件のラベルが主ラベル y と同じ True
+  対象 75 件(多収 37 / 低収 38)・27 集団・21 市町村
+  分割(label_muniyear 75件(分割の乱数 20〜39)): 100 fold、テスト件数 4〜27、テストの多収の割合 0.20〜0.57、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認3 A042 の分割とテスト fold が同じ割合: 0.000(1 未満なら分割は変わっている)
+  確認2 置換は市町村×年の中だけで並べ替える: True
+
+[NP_lm](主・再確認、形 (75, 1, 59)、カーネルの乱数 10〜19)
+    NP_lm 乱数10: 全体 AUC 0.6492 bacc 0.6067  alpha 上限 0.85(置換 0.98)  sklearn との最大相対差 3.0e-12・学習し直し 0  [49s]
+    NP_lm 乱数11: 全体 AUC 0.6501 bacc 0.6069  alpha 上限 0.87(置換 0.98)  sklearn との最大相対差 5.9e-12・学習し直し 0  [40s]
+    NP_lm 乱数12: 全体 AUC 0.6486 bacc 0.5938  alpha 上限 0.87(置換 0.98)  sklearn との最大相対差 3.1e-12・学習し直し 0  [40s]
+    NP_lm 乱数13: 全体 AUC 0.6531 bacc 0.5985  alpha 上限 0.86(置換 0.98)  sklearn との最大相対差 2.2e-12・学習し直し 0  [39s]
+    NP_lm 乱数14: 全体 AUC 0.6489 bacc 0.5983  alpha 上限 0.86(置換 0.98)  sklearn との最大相対差 2.7e-12・学習し直し 0  [39s]
+    NP_lm 乱数15: 全体 AUC 0.6459 bacc 0.5889  alpha 上限 0.90(置換 0.98)  sklearn との最大相対差 2.2e-12・学習し直し 0  [40s]
+    NP_lm 乱数16: 全体 AUC 0.6534 bacc 0.5881  alpha 上限 0.85(置換 0.98)  sklearn との最大相対差 2.9e-12・学習し直し 0  [39s]
+    NP_lm 乱数17: 全体 AUC 0.6485 bacc 0.5984  alpha 上限 0.85(置換 0.98)  sklearn との最大相対差 2.5e-12・学習し直し 0  [40s]
+    NP_lm 乱数18: 全体 AUC 0.6499 bacc 0.6008  alpha 上限 0.85(置換 0.98)  sklearn との最大相対差 3.7e-12・学習し直し 0  [40s]
+    NP_lm 乱数19: 全体 AUC 0.6507 bacc 0.6015  alpha 上限 0.87(置換 0.98)  sklearn との最大相対差 2.0e-12・学習し直し 0  [40s]
+  NP_lm: AUC 0.6498(乱数 0.6459〜0.6534)、帰無の平均 0.4964・95%点 0.6103、p 0.0100 [Wilson 0.0054, 0.0183]、bacc 0.5982(p 0.0140)、alpha 上限 0.86
+  地域内 W 0.6662・地域間 B 0.6928(ペアの合算、記述)
+  A042(乱数0〜9・分割0〜19・置換 [42, i]): AUC 0.6473、p 0.0120 → 差 +0.0025(記述)
+
+[まとめ]
+                        0
+config              NP_lm
+role               主(再確認)
+n                      75
+kernel_seeds        10-19
+split_seed0            20
+perm_base              62
+n_perm               1000
+auc                0.6498
+seed_min           0.6459
+seed_max           0.6534
+null_mean          0.4964
+auc_null_q95       0.6103
+p                    0.01
+p_lower             0.991
+wilson_lo          0.0054
+wilson_hi          0.0183
+p_lt_005             True
+bacc               0.5982
+bacc_null_q95      0.5742
+p_bacc              0.014
+alpha_at_max        0.863
+alpha_at_max_perm  0.9783
+W_pooled           0.6662
+B_pooled           0.6928
+auc_A042           0.6473
+p_A042              0.012
+
+全体 406 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A043

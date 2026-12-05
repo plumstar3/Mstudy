@@ -1,0 +1,44 @@
+A043(trial)  並列数 28  設定と判定は plan_queue.md の Q-062
+  確認1 段階39・41 の meta の順が同じ True、meta の label_muniyear が CSV と同じ True、75件のラベルが主ラベル y と同じ True
+  対象 75 件(多収 37 / 低収 38)・27 集団・21 市町村
+  分割(label_muniyear 75件(分割の乱数 20〜39)): 100 fold、テスト件数 4〜27、テストの多収の割合 0.20〜0.57、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認3 A042 の分割とテスト fold が同じ割合: 0.000(1 未満なら分割は変わっている)
+  確認2 置換は市町村×年の中だけで並べ替える: True
+
+[NP_lm](主・再確認、形 (75, 1, 59)、カーネルの乱数 10〜10)
+    NP_lm 乱数10: 全体 AUC 0.6492 bacc 0.6067  alpha 上限 0.85(置換 0.98)  sklearn との最大相対差 3.0e-12・学習し直し 0  [13s]
+  NP_lm: AUC 0.6492(乱数 0.6492〜0.6492)、帰無の平均 0.5077・95%点 0.5991、p 0.0476 [Wilson 0.0082, 0.2328]、bacc 0.6067(p 0.0476)、alpha 上限 0.85
+  地域内 W 0.6608・地域間 B 0.6907(ペアの合算、記述)
+  A042(乱数0〜9・分割0〜19・置換 [42, i]): AUC 0.6473、p 0.0120 → 差 +0.0018(記述)
+
+[まとめ]
+                        0
+config              NP_lm
+role               主(再確認)
+n                      75
+kernel_seeds        10-10
+split_seed0            20
+perm_base              62
+n_perm                 20
+auc                0.6492
+seed_min           0.6492
+seed_max           0.6492
+null_mean          0.5077
+auc_null_q95       0.5991
+p                  0.0476
+p_lower               1.0
+wilson_lo          0.0082
+wilson_hi          0.2328
+p_lt_005             True
+bacc               0.6067
+bacc_null_q95      0.5691
+p_bacc             0.0476
+alpha_at_max         0.85
+alpha_at_max_perm   0.981
+W_pooled           0.6608
+B_pooled           0.6907
+auc_A042           0.6473
+p_A042              0.012
+
+全体 13 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A043\trial
