@@ -1,0 +1,31 @@
+A031(trial)  並列数 28  設定は plan_queue.md の Q-046
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  確認 主の評価・乱数0 の NP_apc5 の全体 AUC 0.636934 が AEXP-030 の保存値 0.636934 と一致: True
+  分割(分割の乱数 20〜39): 100 fold、テスト件数 9〜53、テストの多収の割合 0.41〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  主の評価の分割とテストの件が同じ fold: 0 / 100
+
+[NP_apc5: 降水 ≥ 5 mm の雨の日の後1〜3日の min(Δθ, 0)]  120 件
+    特徴量(乱数10、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 2、先頭10 fold の NaN 0・inf 0
+    確認 NP_apc5 乱数10: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_apc5 乱数10: 全体 AUC 0.628 bacc 0.587  W 0.608  B 0.654  X 0.609  alpha 上限 0.63(学習し直した組 0)
+  NP_apc5 all_auc 0.628(q95 0.579, p=0.048)  all_bacc 0.587(q95 0.562, p=0.048)  W 0.608(q95 0.583, p=0.048)  B 0.654(q95 0.577, p=0.048)  X 0.609  [4s]
+  NP_apc5: AUC 0.6283(乱数 0.6283〜0.6283、AEXP-030 0.6368)、帰無の平均 0.5149、95%点 0.5795、p 0.0476 [Wilson 0.0082, 0.2328]  bacc 0.587(p 0.0476)  W 0.608 / B 0.654  alpha 上限 0.63  [4s]
+
+[NP: N_post(基準、段階39 の保存済み、VWC の上昇で雨の日)]  120 件
+    特徴量(乱数10、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 2、先頭10 fold の NaN 0・inf 0
+    確認 NP 乱数10: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP 乱数10: 全体 AUC 0.650 bacc 0.619  W 0.614  B 0.659  X 0.626  alpha 上限 0.60(学習し直した組 0)
+  NP  all_auc 0.650(q95 0.581, p=0.048)  all_bacc 0.619(q95 0.562, p=0.048)  W 0.614(q95 0.575, p=0.048)  B 0.659(q95 0.561, p=0.048)  X 0.626  [4s]
+  NP: AUC 0.6495(乱数 0.6495〜0.6495、AEXP-030 0.6522)、帰無の平均 0.5074、95%点 0.5815、p 0.0476 [Wilson 0.0082, 0.2328]  bacc 0.619(p 0.0476)  W 0.614 / B 0.659  alpha 上限 0.60  [8s]
+
+[まとめ]
+role  config   n kernel_seeds  split_seed0  perm_base  n_perm    auc  seed_min  seed_max   bacc  p_bacc  null_mean  auc_null_q95      p  mc_se  wilson_lo  wilson_hi  p_lt_005  alpha_at_max      W    p_W      B    p_B  prev_auc  prev_q95  prev_p  prev_n_perm  auc_minus_prev
+   主 NP_apc5 120        10-10           20         31      20 0.6283    0.6283    0.6283 0.5867  0.0476     0.5149        0.5795 0.0476 0.0476     0.0082     0.2328      True          0.63 0.6083 0.0476 0.6535 0.0476    0.6368    0.5914   0.004         1000         -0.0085
+  参考      NP 120        10-10           20         31      20 0.6495    0.6495    0.6495 0.6186  0.0476     0.5074        0.5815 0.0476 0.0476     0.0082     0.2328      True          0.60 0.6142 0.0476 0.6587 0.0476    0.6522    0.5888   0.005          200         -0.0027
+
+[差(市町村単位のクラスターブートストラップ 100 回、記述)]
+            set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+分割20〜39・乱数10〜19 NP_apc5 − NP          -0.0212             -0.0106    -0.0679     0.0553           0.32     100
+
+全体 20 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A031\trial
