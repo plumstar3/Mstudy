@@ -1,0 +1,27 @@
+A038(trial)  並列数 28  設定は plan_queue.md の Q-056
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  確認 meta の並び(field_id・year・y)が一致 data\processed\stage41\meta.csv: True
+  確認 meta の並び(field_id・year・y)が一致 auto\data\A030\meta.csv: True
+  分割(主の評価(外側)): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認3 置換したラベル(20個)で内側の分割が変わらない(先頭3 fold): True
+  確認4 双対の Ridge が RidgeNTrain と同じ alpha・決定関数(先頭 fold): True
+  乱数0: NEST9 0.5867  NEST4 0.6183  NP 0.629 N_full 0.618 D_full 0.564 R_full 0.484 NP_apc5 0.631 NP_apc1 0.594 NP_rise_robust 0.580 NP_resid 0.547 RISE 0.531  [13s]
+          選択(9) NP 0.40 N_full 0.10 D_full 0.05 R_full 0.00 NP_apc5 0.25 NP_apc1 0.05 NP_rise_robust 0.10 NP_resid 0.05 RISE 0.00
+
+[まとめ]  [13s]
+        role                            config    auc  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  n_perm  seed_min  seed_max  sel_frac  sel_frac_null  inner_auc  alpha_at_max
+           主            NEST9(内側の CV で9入力から選択) 0.5867     0.4908        0.5544 0.0476     0.0082     0.2328      20    0.5867    0.5867       NaN            NaN        NaN           NaN
+記述(A036 の再現)                  NEST4(先頭4入力から選択) 0.6183     0.4917        0.5557 0.0476     0.0082     0.2328      20    0.6183    0.6183       NaN            NaN        NaN           NaN
+          参考 MAXT9(テストの AUC で9入力の最大 = NP_apc5) 0.6309     0.5493        0.6124 0.0476     0.0082     0.2328      20       NaN       NaN       NaN            NaN        NaN           NaN
+ 記述(保存値の再計算)                                NP 0.6295     0.4900        0.5574 0.0476        NaN        NaN      20    0.6295    0.6295      0.40         0.0625     0.6327          0.55
+ 記述(保存値の再計算)                            N_full 0.6180     0.4862        0.5587 0.0476        NaN        NaN      20    0.6180    0.6180      0.10         0.0350     0.5942          0.45
+ 記述(保存値の再計算)                            D_full 0.5641     0.5028        0.5653 0.0952        NaN        NaN      20    0.5641    0.5641      0.05         0.0900     0.5953          0.85
+ 記述(保存値の再計算)                            R_full 0.4836     0.5010        0.5484 0.6667        NaN        NaN      20    0.4836    0.4836      0.00         0.1300     0.4756          1.00
+ 記述(保存値の再計算)                           NP_apc5 0.6309     0.5069        0.5873 0.0476        NaN        NaN      20    0.6309    0.6309      0.25         0.1200     0.6221          0.55
+ 記述(保存値の再計算)                           NP_apc1 0.5944     0.4984        0.5528 0.0476        NaN        NaN      20    0.5944    0.5944      0.05         0.1175     0.5840          0.80
+ 記述(保存値の再計算)                    NP_rise_robust 0.5798     0.4889        0.5855 0.1429        NaN        NaN      20    0.5798    0.5798      0.10         0.2150     0.5753          1.00
+ 記述(保存値の再計算)                          NP_resid 0.5468     0.4865        0.5491 0.0952        NaN        NaN      20    0.5468    0.5468      0.05         0.1300     0.5559          0.80
+ 記述(保存値の再計算)                              RISE 0.5309     0.4865        0.5538 0.2857        NaN        NaN      20    0.5309    0.5309      0.00         0.1000     0.5379          1.00
+
+全体 14 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A038\trial

@@ -1,0 +1,62 @@
+A038(main)  並列数 28  設定は plan_queue.md の Q-056
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  確認 meta の並び(field_id・year・y)が一致 data\processed\stage41\meta.csv: True
+  確認 meta の並び(field_id・year・y)が一致 auto\data\A030\meta.csv: True
+  分割(主の評価(外側)): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認3 置換したラベル(20個)で内側の分割が変わらない(先頭3 fold): True
+  確認4 双対の Ridge が RidgeNTrain と同じ alpha・決定関数(先頭 fold): True
+  乱数0: NEST9 0.6057  NEST4 0.6327  NP 0.652 N_full 0.621 D_full 0.590 R_full 0.483 NP_apc5 0.637 NP_apc1 0.597 NP_rise_robust 0.580 NP_resid 0.564 RISE 0.548  [40s]
+          選択(9) NP 0.45 N_full 0.04 D_full 0.05 R_full 0.00 NP_apc5 0.27 NP_apc1 0.05 NP_rise_robust 0.12 NP_resid 0.01 RISE 0.01
+  乱数1: NEST9 0.5980  NEST4 0.6389  NP 0.653 N_full 0.621 D_full 0.592 R_full 0.486 NP_apc5 0.638 NP_apc1 0.594 NP_rise_robust 0.581 NP_resid 0.563 RISE 0.546  [70s]
+          選択(9) NP 0.37 N_full 0.06 D_full 0.07 R_full 0.00 NP_apc5 0.29 NP_apc1 0.06 NP_rise_robust 0.13 NP_resid 0.01 RISE 0.01
+  乱数2: NEST9 0.6020  NEST4 0.6377  NP 0.657 N_full 0.620 D_full 0.589 R_full 0.483 NP_apc5 0.634 NP_apc1 0.597 NP_rise_robust 0.580 NP_resid 0.562 RISE 0.546  [101s]
+          選択(9) NP 0.38 N_full 0.06 D_full 0.07 R_full 0.00 NP_apc5 0.28 NP_apc1 0.06 NP_rise_robust 0.14 NP_resid 0.00 RISE 0.01
+  乱数3: NEST9 0.6044  NEST4 0.6346  NP 0.653 N_full 0.622 D_full 0.590 R_full 0.483 NP_apc5 0.640 NP_apc1 0.595 NP_rise_robust 0.581 NP_resid 0.563 RISE 0.548  [131s]
+          選択(9) NP 0.38 N_full 0.04 D_full 0.06 R_full 0.00 NP_apc5 0.31 NP_apc1 0.06 NP_rise_robust 0.13 NP_resid 0.01 RISE 0.01
+  乱数4: NEST9 0.6012  NEST4 0.6401  NP 0.653 N_full 0.618 D_full 0.594 R_full 0.484 NP_apc5 0.639 NP_apc1 0.592 NP_rise_robust 0.582 NP_resid 0.561 RISE 0.546  [162s]
+          選択(9) NP 0.35 N_full 0.06 D_full 0.04 R_full 0.00 NP_apc5 0.33 NP_apc1 0.06 NP_rise_robust 0.13 NP_resid 0.02 RISE 0.01
+  乱数5: NEST9 0.5941  NEST4 0.6306  NP 0.645 N_full 0.617 D_full 0.592 R_full 0.485 NP_apc5 0.635 NP_apc1 0.593 NP_rise_robust 0.582 NP_resid 0.561 RISE 0.547  [193s]
+          選択(9) NP 0.40 N_full 0.04 D_full 0.05 R_full 0.00 NP_apc5 0.31 NP_apc1 0.05 NP_rise_robust 0.13 NP_resid 0.01 RISE 0.01
+  乱数6: NEST9 0.6021  NEST4 0.6334  NP 0.652 N_full 0.618 D_full 0.591 R_full 0.483 NP_apc5 0.635 NP_apc1 0.597 NP_rise_robust 0.579 NP_resid 0.562 RISE 0.548  [223s]
+          選択(9) NP 0.41 N_full 0.05 D_full 0.06 R_full 0.00 NP_apc5 0.28 NP_apc1 0.06 NP_rise_robust 0.12 NP_resid 0.01 RISE 0.01
+  乱数7: NEST9 0.5975  NEST4 0.6321  NP 0.654 N_full 0.621 D_full 0.590 R_full 0.486 NP_apc5 0.639 NP_apc1 0.594 NP_rise_robust 0.580 NP_resid 0.559 RISE 0.548  [254s]
+          選択(9) NP 0.32 N_full 0.07 D_full 0.09 R_full 0.00 NP_apc5 0.30 NP_apc1 0.06 NP_rise_robust 0.13 NP_resid 0.02 RISE 0.01
+  乱数8: NEST9 0.6036  NEST4 0.6428  NP 0.654 N_full 0.621 D_full 0.589 R_full 0.482 NP_apc5 0.636 NP_apc1 0.594 NP_rise_robust 0.581 NP_resid 0.561 RISE 0.546  [285s]
+          選択(9) NP 0.46 N_full 0.03 D_full 0.04 R_full 0.00 NP_apc5 0.27 NP_apc1 0.05 NP_rise_robust 0.13 NP_resid 0.01 RISE 0.01
+  乱数9: NEST9 0.5952  NEST4 0.6348  NP 0.650 N_full 0.618 D_full 0.589 R_full 0.484 NP_apc5 0.634 NP_apc1 0.589 NP_rise_robust 0.583 NP_resid 0.556 RISE 0.543  [315s]
+          選択(9) NP 0.38 N_full 0.05 D_full 0.06 R_full 0.00 NP_apc5 0.29 NP_apc1 0.06 NP_rise_robust 0.13 NP_resid 0.02 RISE 0.01
+  確認1 9入力の観測の全体 AUC(全乱数)が保存値と一致: True
+  確認2 NP: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 N_full: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 D_full: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 R_full: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 NP_apc5: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 1000 個)
+  確認2 NP_apc1: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 1000 個)
+  確認2 NP_rise_robust: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 NP_resid: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認2 RISE: 置換の全体 AUC と保存値の差の最大 0.00e+00(置換 200 個)
+  確認5 NEST4 の乱数ごとの AUC と帰無が A036 と一致: True
+
+[まとめ]  [315s]
+        role                       config    auc  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  n_perm  seed_min  seed_max  sel_frac  sel_frac_null  inner_auc  alpha_at_max
+           主       NEST9(内側の CV で9入力から選択) 0.6004     0.4970        0.5840 0.0270     0.0186     0.0390    1000    0.5941    0.6057       NaN            NaN        NaN           NaN
+記述(A036 の再現)             NEST4(先頭4入力から選択) 0.6358     0.4969        0.5843 0.0050     0.0021     0.0116    1000    0.6306    0.6428       NaN            NaN        NaN           NaN
+          参考 MAXT9(テストの AUC で9入力の最大 = NP) 0.6522     0.5561        0.6249 0.0090     0.0047     0.0170    1000       NaN       NaN       NaN            NaN        NaN           NaN
+ 記述(保存値の再計算)                           NP 0.6522     0.4983        0.5913 0.0030        NaN        NaN    1000    0.6453    0.6568     0.390         0.0724     0.6248         0.549
+ 記述(保存値の再計算)                       N_full 0.6196     0.4967        0.5866 0.0130        NaN        NaN    1000    0.6167    0.6219     0.050         0.0702     0.5872         0.504
+ 記述(保存値の再計算)                       D_full 0.5904     0.4974        0.5854 0.0390        NaN        NaN    1000    0.5888    0.5938     0.059         0.0706     0.5844         0.888
+ 記述(保存値の再計算)                       R_full 0.4838     0.4963        0.5845 0.6054        NaN        NaN    1000    0.4820    0.4862     0.000         0.1211     0.4711         0.971
+ 記述(保存値の再計算)                      NP_apc5 0.6368     0.5020        0.5914 0.0040        NaN        NaN    1000    0.6343    0.6400     0.293         0.0970     0.6145         0.656
+ 記述(保存値の再計算)                      NP_apc1 0.5942     0.4979        0.5931 0.0500        NaN        NaN    1000    0.5894    0.5974     0.057         0.1142     0.5764         0.776
+ 記述(保存値の再計算)               NP_rise_robust 0.5808     0.4977        0.5919 0.0709        NaN        NaN    1000    0.5786    0.5832     0.129         0.2181     0.5681         0.985
+ 記述(保存値の再計算)                     NP_resid 0.5612     0.5004        0.5876 0.1279        NaN        NaN    1000    0.5558    0.5639     0.012         0.1361     0.5402         0.827
+ 記述(保存値の再計算)                         RISE 0.5466     0.4960        0.5834 0.1758        NaN        NaN    1000    0.5430    0.5480     0.010         0.1002     0.5312         1.000
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+       set    comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9 NEST9 − NEST4          -0.0354             -0.0444    -0.0745    -0.0114         0.0035    2000
+主の評価・乱数0〜9    NEST9 − NP          -0.0519             -0.0625    -0.0945    -0.0256         0.0000    2000
+主の評価・乱数0〜9    NEST4 − NP          -0.0165             -0.0181    -0.0320    -0.0056         0.0005    2000
+
+全体 317 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A038
