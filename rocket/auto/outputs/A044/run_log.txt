@@ -1,0 +1,73 @@
+A044(main)  並列数 28  設定は plan_queue.md の Q-064
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  分割(主の評価): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認0 y_rank > 0.5 と y = 1 が全件で一致: True。集団の圃場数 4〜8
+    y_rel: 平均 -0.030・SD 0.267・範囲 -0.995〜+0.680(多収 +0.158 / 低収 -0.223)
+  確認1 置換の並べ方が段階13 の perm_sets のラベルと一致: True
+  確認1b 並べた y_rank > 0.5 が並べたラベルと一致: True
+
+[NP_reg](主、目的変数 y_rel)
+    NP_reg 乱数0: 全体 AUC 0.6067 bacc 0.5289  alpha 上限 0.90(置換 0.99)  sklearn との最大相対差 6.2e-14・学習し直し 0  [53s]
+    NP_reg 乱数1: 全体 AUC 0.6141 bacc 0.5228  alpha 上限 0.91(置換 0.99)  sklearn との最大相対差 2.6e-14・学習し直し 0  [39s]
+    NP_reg 乱数2: 全体 AUC 0.6127 bacc 0.5287  alpha 上限 0.90(置換 0.99)  sklearn との最大相対差 4.3e-14・学習し直し 0  [39s]
+    NP_reg 乱数3: 全体 AUC 0.6127 bacc 0.5257  alpha 上限 0.91(置換 0.99)  sklearn との最大相対差 3.2e-14・学習し直し 0  [39s]
+    NP_reg 乱数4: 全体 AUC 0.6081 bacc 0.5275  alpha 上限 0.86(置換 0.99)  sklearn との最大相対差 4.2e-14・学習し直し 0  [39s]
+    NP_reg 乱数5: 全体 AUC 0.6138 bacc 0.5261  alpha 上限 0.95(置換 0.99)  sklearn との最大相対差 3.1e-14・学習し直し 0  [39s]
+    NP_reg 乱数6: 全体 AUC 0.6114 bacc 0.5267  alpha 上限 0.88(置換 0.99)  sklearn との最大相対差 1.3e-13・学習し直し 0  [39s]
+    NP_reg 乱数7: 全体 AUC 0.6130 bacc 0.5249  alpha 上限 0.94(置換 0.99)  sklearn との最大相対差 1.8e-14・学習し直し 0  [39s]
+    NP_reg 乱数8: 全体 AUC 0.6138 bacc 0.5273  alpha 上限 0.91(置換 0.99)  sklearn との最大相対差 2.5e-14・学習し直し 0  [39s]
+    NP_reg 乱数9: 全体 AUC 0.6143 bacc 0.5271  alpha 上限 0.90(置換 0.99)  sklearn との最大相対差 4.9e-14・学習し直し 0  [39s]
+  NP_reg: AUC 0.6121(乱数 0.6067〜0.6143)、95%点 0.5811、p 0.0110 [Wilson 0.0061, 0.0196]
+
+[NP_rk](参考、目的変数 y_rank)
+    NP_rk 乱数0: 全体 AUC 0.6554 bacc 0.6177  alpha 上限 0.23(置換 0.99)  sklearn との最大相対差 2.6e-14・学習し直し 0  [39s]
+    NP_rk 乱数1: 全体 AUC 0.6597 bacc 0.6170  alpha 上限 0.23(置換 0.99)  sklearn との最大相対差 1.1e-14・学習し直し 0  [39s]
+    NP_rk 乱数2: 全体 AUC 0.6548 bacc 0.6169  alpha 上限 0.28(置換 0.99)  sklearn との最大相対差 1.5e-14・学習し直し 2  [39s]
+    NP_rk 乱数3: 全体 AUC 0.6596 bacc 0.6166  alpha 上限 0.26(置換 0.99)  sklearn との最大相対差 1.6e-14・学習し直し 2  [39s]
+    NP_rk 乱数4: 全体 AUC 0.6591 bacc 0.6143  alpha 上限 0.23(置換 0.99)  sklearn との最大相対差 1.8e-14・学習し直し 1  [39s]
+    NP_rk 乱数5: 全体 AUC 0.6588 bacc 0.6213  alpha 上限 0.27(置換 0.99)  sklearn との最大相対差 1.2e-14・学習し直し 0  [39s]
+    NP_rk 乱数6: 全体 AUC 0.6624 bacc 0.6184  alpha 上限 0.23(置換 0.99)  sklearn との最大相対差 1.4e-14・学習し直し 0  [39s]
+    NP_rk 乱数7: 全体 AUC 0.6546 bacc 0.6042  alpha 上限 0.36(置換 0.99)  sklearn との最大相対差 1.4e-14・学習し直し 0  [39s]
+    NP_rk 乱数8: 全体 AUC 0.6581 bacc 0.6196  alpha 上限 0.25(置換 0.99)  sklearn との最大相対差 1.9e-14・学習し直し 0  [39s]
+    NP_rk 乱数9: 全体 AUC 0.6605 bacc 0.6198  alpha 上限 0.24(置換 0.99)  sklearn との最大相対差 2.0e-14・学習し直し 0  [39s]
+  NP_rk: AUC 0.6583(乱数 0.6546〜0.6624)、95%点 0.5884、p 0.0020 [Wilson 0.0005, 0.0073]
+
+[まとめ]  [793s]
+          role config target   n kernel_seeds  n_perm    auc  seed_min  seed_max  bacc_thr   bacc  p_bacc  null_mean  auc_null_q95     p  mc_se  wilson_lo  wilson_hi p_lt_005  alpha_at_max  alpha_at_max_perm
+             主 NP_reg  y_rel 120          0-9  1000.0 0.6121    0.6067    0.6143       0.0 0.5266  0.0809     0.4979        0.5811 0.011 0.0033     0.0061     0.0196     True         0.906             0.9877
+            参考  NP_rk y_rank 120          0-9  1000.0 0.6583    0.6546    0.6624       0.5 0.6166  0.0030     0.4989        0.5884 0.002 0.0014     0.0005     0.0073     True         0.258             0.9858
+参照(段階39 の保存済み)     NP  y(分類) 120          0-9     NaN 0.6522    0.6453    0.6568       NaN 0.6089     NaN        NaN           NaN   NaN    NaN        NaN        NaN      NaN         0.549                NaN
+  地域内ペアの合算 AUC(記述): NP_reg 0.6041  NP_rk 0.6361  NP 0.6247
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+            set     comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9(全ペア)    NP_reg − NP          -0.0402             -0.0293    -0.0732     0.0079         0.0610    2000
+主の評価・乱数0〜9(全ペア)     NP_rk − NP           0.0061              0.0066    -0.0210     0.0356         0.6740    2000
+主の評価・乱数0〜9(全ペア) NP_reg − NP_rk          -0.0462             -0.0359    -0.0837     0.0044         0.0390    2000
+    地域内 W のペアだけ    NP_reg − NP              NaN             -0.0205    -0.0664     0.0185         0.1510    2000
+    地域内 W のペアだけ     NP_rk − NP              NaN              0.0114    -0.0209     0.0438         0.7515    2000
+
+[OOF スコア(乱数・繰り返しの平均)と y_rel の集団の中の Spearman、3件以上の集団、件数重み(記述)]
+config  within_spearman_wmean  n_groups
+NP_reg                 0.2361        25
+ NP_rk                 0.2682        25
+    NP                 0.2245        25
+[OOF スコアの Pearson 相関(記述)] NP_reg~NP 0.665  NP_rk~NP 0.809
+
+[乱数ごとの全体 AUC と alpha 上限の割合]
+       all_auc               alpha_at_max             
+config      NP NP_reg  NP_rk           NP NP_reg NP_rk
+seed                                                  
+0        0.652  0.607  0.655         0.52   0.90  0.23
+1        0.653  0.614  0.660         0.57   0.91  0.23
+2        0.657  0.613  0.655         0.55   0.90  0.28
+3        0.653  0.613  0.660         0.49   0.91  0.26
+4        0.653  0.608  0.659         0.57   0.86  0.23
+5        0.645  0.614  0.659         0.58   0.95  0.27
+6        0.652  0.611  0.662         0.52   0.88  0.23
+7        0.654  0.613  0.655         0.62   0.94  0.36
+8        0.654  0.614  0.658         0.55   0.91  0.25
+9        0.650  0.614  0.660         0.52   0.90  0.24
+
+全体 793 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A044
