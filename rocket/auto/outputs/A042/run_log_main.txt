@@ -1,0 +1,47 @@
+A042(main)  並列数 28  設定は plan_queue.md の Q-061
+  確認1 段階39・41 の meta の順が同じ True、meta の label_muniyear が CSV と同じ True、75件のラベルが主ラベル y と同じ True
+  対象 75 件(多収 37 / 低収 38)・27 集団・21 市町村
+  分割(label_muniyear 75件): 100 fold、テスト件数 4〜26、テストの多収の割合 0.25〜0.57、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 置換は市町村×年の中だけで並べ替える: True
+
+[NP_lm](主、形 (75, 1, 59))
+    NP_lm 乱数0: 全体 AUC 0.6481 bacc 0.5974  alpha 上限 0.86(置換 0.98)  sklearn との最大相対差 6.4e-12・学習し直し 0  [50s]
+    NP_lm 乱数1: 全体 AUC 0.6479 bacc 0.6040  alpha 上限 0.89(置換 0.98)  sklearn との最大相対差 2.6e-12・学習し直し 0  [40s]
+    NP_lm 乱数2: 全体 AUC 0.6518 bacc 0.5997  alpha 上限 0.89(置換 0.98)  sklearn との最大相対差 3.7e-12・学習し直し 0  [40s]
+    NP_lm 乱数3: 全体 AUC 0.6451 bacc 0.6001  alpha 上限 0.89(置換 0.98)  sklearn との最大相対差 4.9e-12・学習し直し 0  [40s]
+    NP_lm 乱数4: 全体 AUC 0.6465 bacc 0.5980  alpha 上限 0.88(置換 0.98)  sklearn との最大相対差 2.5e-12・学習し直し 0  [40s]
+    NP_lm 乱数5: 全体 AUC 0.6457 bacc 0.5948  alpha 上限 0.87(置換 0.98)  sklearn との最大相対差 5.2e-12・学習し直し 0  [40s]
+    NP_lm 乱数6: 全体 AUC 0.6403 bacc 0.6007  alpha 上限 0.90(置換 0.98)  sklearn との最大相対差 2.3e-12・学習し直し 0  [40s]
+    NP_lm 乱数7: 全体 AUC 0.6523 bacc 0.5963  alpha 上限 0.92(置換 0.98)  sklearn との最大相対差 1.4e-12・学習し直し 0  [40s]
+    NP_lm 乱数8: 全体 AUC 0.6457 bacc 0.5965  alpha 上限 0.90(置換 0.98)  sklearn との最大相対差 3.9e-12・学習し直し 0  [40s]
+    NP_lm 乱数9: 全体 AUC 0.6500 bacc 0.6009  alpha 上限 0.88(置換 0.98)  sklearn との最大相対差 6.1e-12・学習し直し 0  [40s]
+  NP_lm: AUC 0.6473(乱数 0.6403〜0.6523)、帰無の平均 0.5020・95%点 0.6101、p 0.0120 [Wilson 0.0069, 0.0208]、bacc 0.5988(p 0.0220)、alpha 上限 0.89
+
+[D_lm](参考、形 (75, 1, 59))
+    D_lm 乱数0: 全体 AUC 0.5701 bacc 0.5432  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 4.9e-12・学習し直し 0  [40s]
+    D_lm 乱数1: 全体 AUC 0.5713 bacc 0.5480  alpha 上限 0.99(置換 0.99)  sklearn との最大相対差 2.3e-12・学習し直し 0  [40s]
+    D_lm 乱数2: 全体 AUC 0.5697 bacc 0.5431  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 2.5e-12・学習し直し 0  [40s]
+    D_lm 乱数3: 全体 AUC 0.5695 bacc 0.5451  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 2.7e-12・学習し直し 0  [40s]
+    D_lm 乱数4: 全体 AUC 0.5714 bacc 0.5471  alpha 上限 0.99(置換 0.99)  sklearn との最大相対差 1.7e-12・学習し直し 0  [40s]
+    D_lm 乱数5: 全体 AUC 0.5737 bacc 0.5503  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 2.0e-12・学習し直し 0  [39s]
+    D_lm 乱数6: 全体 AUC 0.5724 bacc 0.5423  alpha 上限 0.99(置換 0.99)  sklearn との最大相対差 2.2e-12・学習し直し 1  [40s]
+    D_lm 乱数7: 全体 AUC 0.5678 bacc 0.5450  alpha 上限 0.99(置換 0.99)  sklearn との最大相対差 2.9e-12・学習し直し 0  [40s]
+    D_lm 乱数8: 全体 AUC 0.5706 bacc 0.5432  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 2.0e-12・学習し直し 0  [40s]
+    D_lm 乱数9: 全体 AUC 0.5686 bacc 0.5430  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 2.4e-12・学習し直し 1  [40s]
+  D_lm: AUC 0.5705(乱数 0.5678〜0.5737)、帰無の平均 0.4925・95%点 0.5948、p 0.1119 [Wilson 0.0938, 0.1329]、bacc 0.5450(p 0.1169)、alpha 上限 1.00
+  地域内 W のペアの合算 AUC(記述): NP_lm 0.6667  D_lm 0.5508
+  地域間 B のペアの合算 AUC(記述): NP_lm 0.6717  D_lm 0.5966
+  OOF スコアの Pearson 相関 NP_lm~D_lm(記述): 0.664
+
+[まとめ]
+config role  n kernel_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95      p  p_lower  wilson_lo  wilson_hi  p_lt_005   bacc  bacc_null_q95  p_bacc  alpha_at_max  alpha_at_max_perm  W_pooled  B_pooled
+ NP_lm    主 75          0-9    1000 0.6473    0.6403    0.6523     0.5020        0.6101 0.0120   0.9890     0.0069     0.0208      True 0.5988         0.5807  0.0220         0.888             0.9815    0.6667    0.6717
+  D_lm   参考 75          0-9    1000 0.5705    0.5678    0.5737     0.4925        0.5948 0.1119   0.8891     0.0938     0.1329     False 0.5450         0.5642  0.1169         0.996             0.9947    0.5508    0.5966
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+               set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+label_muniyear 75件 NP_lm − D_lm           0.0768              0.0816     0.0149     0.1409         0.9925    2000
+       地域内 W のペアだけ NP_lm − D_lm              NaN              0.1158     0.0390     0.1904         0.9985    2000
+
+全体 807 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A042

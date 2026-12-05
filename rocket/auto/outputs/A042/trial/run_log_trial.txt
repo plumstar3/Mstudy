@@ -1,0 +1,29 @@
+A042(trial)  並列数 28  設定は plan_queue.md の Q-061
+  確認1 段階39・41 の meta の順が同じ True、meta の label_muniyear が CSV と同じ True、75件のラベルが主ラベル y と同じ True
+  対象 75 件(多収 37 / 低収 38)・27 集団・21 市町村
+  分割(label_muniyear 75件): 100 fold、テスト件数 4〜26、テストの多収の割合 0.25〜0.57、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 置換は市町村×年の中だけで並べ替える: True
+
+[NP_lm](主、形 (75, 1, 59))
+    NP_lm 乱数0: 全体 AUC 0.6481 bacc 0.5974  alpha 上限 0.86(置換 0.98)  sklearn との最大相対差 6.4e-12・学習し直し 0  [12s]
+  NP_lm: AUC 0.6481(乱数 0.6481〜0.6481)、帰無の平均 0.5160・95%点 0.6039、p 0.0476 [Wilson 0.0082, 0.2328]、bacc 0.5974(p 0.0476)、alpha 上限 0.86
+
+[D_lm](参考、形 (75, 1, 59))
+    D_lm 乱数0: 全体 AUC 0.5701 bacc 0.5432  alpha 上限 1.00(置換 1.00)  sklearn との最大相対差 4.9e-12・学習し直し 0  [3s]
+  D_lm: AUC 0.5701(乱数 0.5701〜0.5701)、帰無の平均 0.5155・95%点 0.5943、p 0.1905 [Wilson 0.0750, 0.4057]、bacc 0.5432(p 0.1429)、alpha 上限 1.00
+  地域内 W のペアの合算 AUC(記述): NP_lm 0.6642  D_lm 0.5467
+  地域間 B のペアの合算 AUC(記述): NP_lm 0.6743  D_lm 0.5927
+  OOF スコアの Pearson 相関 NP_lm~D_lm(記述): 0.642
+
+[まとめ]
+config role  n kernel_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95      p  p_lower  wilson_lo  wilson_hi  p_lt_005   bacc  bacc_null_q95  p_bacc  alpha_at_max  alpha_at_max_perm  W_pooled  B_pooled
+ NP_lm    主 75          0-0      20 0.6481    0.6481    0.6481     0.5160        0.6039 0.0476   1.0000     0.0082     0.2328      True 0.5974         0.5718  0.0476          0.86              0.984    0.6642    0.6743
+  D_lm   参考 75          0-0      20 0.5701    0.5701    0.5701     0.5155        0.5943 0.1905   0.8571     0.0750     0.4057     False 0.5432         0.5445  0.1429          1.00              0.998    0.5467    0.5927
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+               set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+label_muniyear 75件 NP_lm − D_lm            0.078              0.0846     0.0133     0.1425            1.0     100
+       地域内 W のペアだけ NP_lm − D_lm              NaN              0.1175     0.0453     0.1737            1.0     100
+
+全体 15 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A042\trial
