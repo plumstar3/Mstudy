@@ -1,0 +1,22 @@
+A037(trial)  並列数 28  設定は plan_queue.md の Q-055
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  確認 段階39 と段階41 の meta の並び(field_id・year・y)が一致: True
+  分割(外側(分割の乱数 20〜39)): 100 fold、テスト件数 9〜53、テストの多収の割合 0.41〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  A036 の外側の分割とテストの件が同じ fold: 0 / 100
+  置換(先頭 20 個)のうち A036 の置換(先頭 20 個)と同じもの: 0
+  確認3 置換したラベル(20個)で内側の分割が変わらない(先頭3 fold): True
+  内側の分割: 外側の各 fold で 4〜4 分割、内側の学習件数 43〜97
+  確認4 双対の Ridge が RidgeNTrain と同じ alpha・決定関数(先頭 fold): True
+  乱数10: 入れ子 0.6409  NP 0.6458  N_full 0.6029  D_full 0.5923  R_full 0.4695  選択 NP 0.95 N_full 0.05 D_full 0.00 R_full 0.00  [10s]
+
+[まとめ]  [10s]
+             role                      config    auc  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  n_perm  seed_min  seed_max  sel_frac  inner_auc  alpha_at_max
+                主       NEST(内側の CV で4入力から選択) 0.6409     0.5131        0.5832 0.0476     0.0082     0.2328      20    0.6409    0.6409       NaN        NaN           NaN
+               参考 MAXT(テストの AUC で4入力の最大 = NP) 0.6458     0.5529        0.6127 0.0476     0.0082     0.2328      20       NaN       NaN       NaN        NaN           NaN
+記述(新しい乱数・分割での各入力)                          NP 0.6458     0.5310        0.6094 0.0476        NaN        NaN      20    0.6458    0.6458      0.95     0.6413          0.65
+記述(新しい乱数・分割での各入力)                      N_full 0.6029     0.5224        0.6127 0.1429        NaN        NaN      20    0.6029    0.6029      0.05     0.6077          0.45
+記述(新しい乱数・分割での各入力)                      D_full 0.5923     0.5223        0.5978 0.1429        NaN        NaN      20    0.5923    0.5923      0.00     0.5908          0.90
+記述(新しい乱数・分割での各入力)                      R_full 0.4695     0.5105        0.5768 0.7143        NaN        NaN      20    0.4695    0.4695      0.00     0.4986          0.90
+
+全体 11 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A037\trial
