@@ -2,5 +2,6 @@
 outputs/**/*.npy
 data/**/*.npy
 outputs/**/*.pkl
+outputs/**/*.npz
 data/**/*.pkl
 logs/
