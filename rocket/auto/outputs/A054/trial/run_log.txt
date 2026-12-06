@@ -1,0 +1,46 @@
+A054(trial)  並列数 28  設定は plan_queue.md の Q-074
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  NP_rms: 全日0で割らなかった系列 0 件、RMS の範囲 0.00291〜0.03521(中央値 0.01532)
+  NP_riseF: 雨の日が無く割らなかった系列 0 件、上昇量の平均の範囲 0.00855〜0.10758
+  記述: NP の圃場平均と RMS の Pearson -0.954、上昇量の平均との Pearson -0.825、RMS と上昇量の平均 +0.834
+  分割(主の評価): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認1 置換の並べ方が段階13 の perm_sets のラベルと一致: True
+    乱数0: sklearn との最大相対差 1.1e-11・学習し直し 0  [12s]
+  確認2 NP 乱数0 の全体 AUC 0.651912(段階39 の保存値 0.651912)、OOF スコアも一致: True
+
+[NP_rms(主)、乱数 0〜1、観測 + 置換 20 回]
+    乱数0: sklearn との最大相対差 3.5e-12・学習し直し 0  [3s]
+    NP_rms 乱数0: 全体 AUC 0.6203  alpha 上限 0.91
+    乱数1: sklearn との最大相対差 4.2e-12・学習し直し 0  [3s]
+    NP_rms 乱数1: 全体 AUC 0.6206  alpha 上限 0.91
+  NP_rms(主): AUC 0.6204(乱数 0.6203〜0.6206)、帰無の平均 0.4841・95%点 0.5507、p 0.0476 [Wilson 0.0082, 0.2328]、bacc 0.5538(p 0.0476)  [6s]
+
+[NP_riseF(参考)、乱数 0〜1、観測 + 置換 20 回]
+    乱数0: sklearn との最大相対差 5.9e-12・学習し直し 0  [3s]
+    NP_riseF 乱数0: 全体 AUC 0.6061  alpha 上限 0.85
+    乱数1: sklearn との最大相対差 7.0e-12・学習し直し 0  [2s]
+    NP_riseF 乱数1: 全体 AUC 0.6066  alpha 上限 0.85
+  NP_riseF(参考): AUC 0.6064(乱数 0.6061〜0.6066)、帰無の平均 0.4655・95%点 0.5410、p 0.0476 [Wilson 0.0082, 0.2328]、bacc 0.5519(p 0.0476)  [5s]
+
+[まとめ]
+role   config   n kernel_seeds  n_perm    auc  auc_seed_min  auc_seed_max   bacc  p_bacc  null_mean  auc_null_q95  null_sd      p  mc_se  wilson_lo  wilson_hi  p_lt_005  alpha_at_max  alpha_at_max_perm
+   主   NP_rms 120          0-1      20 0.6204        0.6203        0.6206 0.5538  0.0476     0.4841        0.5507   0.0569 0.0476 0.0476     0.0082     0.2328      True          0.91             0.9940
+  参考 NP_riseF 120          0-1      20 0.6064        0.6061        0.6066 0.5519  0.0476     0.4655        0.5410   0.0466 0.0476 0.0476     0.0082     0.2328      True          0.85             0.9988
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+            set        comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9(全ペア)       NP_rms − NP          -0.0320             -0.0387    -0.1022     0.0410           0.17     100
+主の評価・乱数0〜9(全ペア)     NP_riseF − NP          -0.0461             -0.0498    -0.1105     0.0232           0.10     100
+主の評価・乱数0〜9(全ペア) NP_rms − NP_riseF           0.0141              0.0111    -0.0240     0.0483           0.71     100
+    地域内 W のペアだけ       NP_rms − NP              NaN             -0.0536    -0.1415     0.0712           0.16     100
+  地域内ペアの合算 AUC(記述): NP_rms 0.5717  NP_riseF 0.5682  NP 0.6253
+  NP_rms と NP の OOF スコアの Pearson 相関(記述): 平均 0.595
+  NP_riseF と NP の OOF スコアの Pearson 相関(記述): 平均 0.690
+
+[NP_rms 乱数 10〜10、観測だけ(記述)]
+    乱数10: sklearn との最大相対差 2.4e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数10: 全体 AUC 0.6156  alpha 上限 0.91
+  NP_rms 乱数10〜10 の AUC の平均 0.6156(乱数 0.6156〜0.6156)
+
+全体 26 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A054\trial

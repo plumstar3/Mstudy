@@ -1,0 +1,96 @@
+A054(main)  並列数 28  設定は plan_queue.md の Q-074
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  NP_rms: 全日0で割らなかった系列 0 件、RMS の範囲 0.00291〜0.03521(中央値 0.01532)
+  NP_riseF: 雨の日が無く割らなかった系列 0 件、上昇量の平均の範囲 0.00855〜0.10758
+  記述: NP の圃場平均と RMS の Pearson -0.954、上昇量の平均との Pearson -0.825、RMS と上昇量の平均 +0.834
+  分割(主の評価): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認1 置換の並べ方が段階13 の perm_sets のラベルと一致: True
+    乱数0: sklearn との最大相対差 1.1e-11・学習し直し 0  [12s]
+  確認2 NP 乱数0 の全体 AUC 0.651912(段階39 の保存値 0.651912)、OOF スコアも一致: True
+
+[NP_rms(主)、乱数 0〜9、観測 + 置換 1000 回]
+    乱数0: sklearn との最大相対差 3.5e-12・学習し直し 0  [3s]
+    NP_rms 乱数0: 全体 AUC 0.6203  alpha 上限 0.91
+    乱数1: sklearn との最大相対差 4.2e-12・学習し直し 0  [3s]
+    NP_rms 乱数1: 全体 AUC 0.6206  alpha 上限 0.91
+    乱数2: sklearn との最大相対差 2.3e-12・学習し直し 0  [3s]
+    NP_rms 乱数2: 全体 AUC 0.6182  alpha 上限 0.89
+    乱数3: sklearn との最大相対差 2.7e-12・学習し直し 0  [3s]
+    NP_rms 乱数3: 全体 AUC 0.6197  alpha 上限 0.92
+    乱数4: sklearn との最大相対差 3.9e-12・学習し直し 0  [3s]
+    NP_rms 乱数4: 全体 AUC 0.6171  alpha 上限 0.88
+    乱数5: sklearn との最大相対差 3.5e-12・学習し直し 0  [3s]
+    NP_rms 乱数5: 全体 AUC 0.6168  alpha 上限 0.90
+    乱数6: sklearn との最大相対差 3.7e-12・学習し直し 0  [3s]
+    NP_rms 乱数6: 全体 AUC 0.6165  alpha 上限 0.88
+    乱数7: sklearn との最大相対差 2.4e-12・学習し直し 0  [3s]
+    NP_rms 乱数7: 全体 AUC 0.6192  alpha 上限 0.90
+    乱数8: sklearn との最大相対差 3.7e-12・学習し直し 0  [3s]
+    NP_rms 乱数8: 全体 AUC 0.6171  alpha 上限 0.91
+    乱数9: sklearn との最大相対差 2.3e-12・学習し直し 0  [3s]
+    NP_rms 乱数9: 全体 AUC 0.6182  alpha 上限 0.90
+  NP_rms(主): AUC 0.6184(乱数 0.6165〜0.6206)、帰無の平均 0.5031・95%点 0.5992、p 0.0170 [Wilson 0.0106, 0.0270]、bacc 0.5523(p 0.1209)  [29s]
+
+[NP_riseF(参考)、乱数 0〜9、観測 + 置換 1000 回]
+    乱数0: sklearn との最大相対差 5.9e-12・学習し直し 0  [3s]
+    NP_riseF 乱数0: 全体 AUC 0.6061  alpha 上限 0.85
+    乱数1: sklearn との最大相対差 7.0e-12・学習し直し 0  [3s]
+    NP_riseF 乱数1: 全体 AUC 0.6066  alpha 上限 0.85
+    乱数2: sklearn との最大相対差 3.7e-12・学習し直し 0  [3s]
+    NP_riseF 乱数2: 全体 AUC 0.6053  alpha 上限 0.81
+    乱数3: sklearn との最大相対差 3.7e-12・学習し直し 0  [3s]
+    NP_riseF 乱数3: 全体 AUC 0.6055  alpha 上限 0.84
+    乱数4: sklearn との最大相対差 5.5e-12・学習し直し 0  [3s]
+    NP_riseF 乱数4: 全体 AUC 0.6041  alpha 上限 0.84
+    乱数5: sklearn との最大相対差 4.3e-12・学習し直し 0  [3s]
+    NP_riseF 乱数5: 全体 AUC 0.6038  alpha 上限 0.83
+    乱数6: sklearn との最大相対差 4.0e-12・学習し直し 0  [3s]
+    NP_riseF 乱数6: 全体 AUC 0.6063  alpha 上限 0.84
+    乱数7: sklearn との最大相対差 4.1e-12・学習し直し 0  [3s]
+    NP_riseF 乱数7: 全体 AUC 0.6063  alpha 上限 0.84
+    乱数8: sklearn との最大相対差 4.3e-12・学習し直し 0  [3s]
+    NP_riseF 乱数8: 全体 AUC 0.6067  alpha 上限 0.84
+    乱数9: sklearn との最大相対差 5.7e-12・学習し直し 0  [3s]
+    NP_riseF 乱数9: 全体 AUC 0.6060  alpha 上限 0.83
+  NP_riseF(参考): AUC 0.6057(乱数 0.6038〜0.6067)、帰無の平均 0.5005・95%点 0.5971、p 0.0380 [Wilson 0.0278, 0.0517]、bacc 0.5517(p 0.1129)  [30s]
+
+[まとめ]
+role   config   n kernel_seeds  n_perm    auc  auc_seed_min  auc_seed_max   bacc  p_bacc  null_mean  auc_null_q95  null_sd     p  mc_se  wilson_lo  wilson_hi  p_lt_005  alpha_at_max  alpha_at_max_perm
+   主   NP_rms 120          0-9    1000 0.6184        0.6165        0.6206 0.5523  0.1209     0.5031        0.5992   0.0608 0.017 0.0041     0.0106     0.0270      True         0.900             0.9923
+  参考 NP_riseF 120          0-9    1000 0.6057        0.6038        0.6067 0.5517  0.1129     0.5005        0.5971   0.0596 0.038 0.0060     0.0278     0.0517      True         0.837             0.9928
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+            set        comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9(全ペア)       NP_rms − NP          -0.0338             -0.0393    -0.1119     0.0425         0.1720    2000
+主の評価・乱数0〜9(全ペア)     NP_riseF − NP          -0.0466             -0.0502    -0.1202     0.0260         0.0845    2000
+主の評価・乱数0〜9(全ペア) NP_rms − NP_riseF           0.0127              0.0109    -0.0304     0.0545         0.6945    2000
+    地域内 W のペアだけ       NP_rms − NP              NaN             -0.0545    -0.1678     0.0604         0.1780    2000
+  地域内ペアの合算 AUC(記述): NP_rms 0.5702  NP_riseF 0.5673  NP 0.6247
+  NP_rms と NP の OOF スコアの Pearson 相関(記述): 平均 0.601
+  NP_riseF と NP の OOF スコアの Pearson 相関(記述): 平均 0.689
+
+[NP_rms 乱数 10〜19、観測だけ(記述)]
+    乱数10: sklearn との最大相対差 2.4e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数10: 全体 AUC 0.6156  alpha 上限 0.91
+    乱数11: sklearn との最大相対差 2.3e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数11: 全体 AUC 0.6153  alpha 上限 0.90
+    乱数12: sklearn との最大相対差 2.1e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数12: 全体 AUC 0.6197  alpha 上限 0.88
+    乱数13: sklearn との最大相対差 2.9e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数13: 全体 AUC 0.6178  alpha 上限 0.90
+    乱数14: sklearn との最大相対差 3.3e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数14: 全体 AUC 0.6183  alpha 上限 0.89
+    乱数15: sklearn との最大相対差 2.8e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数15: 全体 AUC 0.6178  alpha 上限 0.90
+    乱数16: sklearn との最大相対差 1.8e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数16: 全体 AUC 0.6165  alpha 上限 0.92
+    乱数17: sklearn との最大相対差 4.7e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数17: 全体 AUC 0.6172  alpha 上限 0.92
+    乱数18: sklearn との最大相対差 3.4e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数18: 全体 AUC 0.6184  alpha 上限 0.90
+    乱数19: sklearn との最大相対差 3.1e-12・学習し直し 0  [3s]
+    NP_rms_b 乱数19: 全体 AUC 0.6134  alpha 上限 0.88
+  NP_rms 乱数10〜19 の AUC の平均 0.6170(乱数 0.6134〜0.6197)
+
+全体 98 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A054
