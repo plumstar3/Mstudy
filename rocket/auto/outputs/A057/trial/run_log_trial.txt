@@ -1,0 +1,66 @@
+A057(trial)  並列数 28  設定は plan_queue.md の Q-077
+  確認1 段階39・41 の meta の順が同じ True、meta の irrigation が field_year_static.csv と同じ True
+  irrigation の値と件数(多収 y=1 / 低収 y=0):
+    y              0   1
+    irrigation          
+    無し            51  51
+    莢肥大期           0   1
+    開花期~直後         6   4
+    開花期~直後,莢肥大期    0   1
+    開花期以前          2   3
+    開花期以前,開花期~直後   0   1
+  灌水あり 18 件(多収 10 / 低収 8)・6 集団、灌水なし 102 件
+
+[記述 a] 全件120件のモデル(保存スコア、乱数0〜9)のペアの合算 AUC
+model_120      NP(段階39)  NP_apc5(A030)
+pairs                                 
+全ペア              0.6461         0.6312
+灌水ありを含む          0.7139         0.6937
+灌水ありを含む・地域内 W    0.7640         0.7214
+灌水なしどうし          0.6225         0.6095
+灌水なしどうし・地域内 W    0.6009         0.5975
+
+[記述 b] 開花後0〜59日で VWC が上がった日のうち、当日・前日とも降水 < 1 mm の日の割合
+ rise_threshold    group   n  rise_days_per_case  frac_rise_days_without_rain_mean  frac_rise_days_without_rain_median  frac_rise_amount_without_rain_mean
+           0.00  灌水あり18件  18             16.8889                            0.1160                              0.1144                              0.1400
+           0.00 灌水なし102件 102             18.6373                            0.0175                              0.0000                              0.0042
+           0.01  灌水あり18件  18             11.8333                            0.1042                              0.0333                              0.1408
+           0.01 灌水なし102件 102             11.5784                            0.0044                              0.0000                              0.0031
+  灌水ありを含む集団の中での比較(Δθ > 0)
+  muniyear   irr  size   mean
+15100_2016 False     3 0.0000
+15100_2016  True     1 0.1667
+17210_2016  True     4 0.2785
+20202_2018  True     3 0.0196
+23212_2016 False     2 0.0312
+23212_2016  True     4 0.0646
+24207_2016 False     1 0.0435
+24207_2016  True     2 0.0000
+28210_2016  True     4 0.1223
+
+  対象 102 件(多収 51 / 低収 51)・24 集団・19 市町村
+  分割(灌水なし102件): 100 fold、テスト件数 6〜42、テストの多収の割合 0.41〜0.62、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認2 置換は市町村×年の中だけで並べ替える: True
+
+[NP_apc5_ni](主、形 (102, 1, 59)、0でない値の割合 0.346)
+    NP_apc5_ni 乱数0: 全体 AUC 0.5874 bacc 0.5434  alpha 上限 0.78(置換 0.98)  sklearn との最大相対差 3.8e-12・学習し直し 0  [32s]
+  NP_apc5_ni: AUC 0.5874(乱数 0.5874〜0.5874)、帰無の平均 0.5004・95%点 0.5790、p 0.0952 [Wilson 0.0258, 0.2951]、bacc 0.5434(p 0.2381)、alpha 上限 0.78
+
+[NP_ni](参考、形 (102, 1, 59)、0でない値の割合 0.423)
+    NP_ni 乱数0: 全体 AUC 0.6024 bacc 0.5766  alpha 上限 0.68(置換 0.95)  sklearn との最大相対差 6.9e-12・学習し直し 0  [8s]
+  NP_ni: AUC 0.6024(乱数 0.6024〜0.6024)、帰無の平均 0.4895・95%点 0.5917、p 0.0952 [Wilson 0.0258, 0.2951]、bacc 0.5766(p 0.0476)、alpha 上限 0.68
+  NP_apc5_ni の地域内 W 0.5959・地域間 B 0.6162(記述)
+  NP_ni の地域内 W 0.5947・地域間 B 0.6267(記述)
+  NP_apc5_ni と NP_ni の OOF スコア(繰り返しの平均)の相関、乱数の平均 0.813(記述)
+
+[まとめ]
+    config role   n kernel_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  p_lt_005   bacc  bacc_null_q95  p_bacc  alpha_at_max  alpha_at_max_perm  W_pooled  B_pooled
+NP_apc5_ni    主 102          0-0      20 0.5874    0.5874    0.5874     0.5004        0.5790 0.0952     0.0258     0.2951     False 0.5434         0.5588  0.2381          0.78             0.9760    0.5959    0.6162
+     NP_ni   参考 102          0-0      20 0.6024    0.6024    0.6024     0.4895        0.5917 0.0952     0.0258     0.2951     False 0.5766         0.5614  0.0476          0.68             0.9545    0.5947    0.6267
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+     set         comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+灌水なし102件 NP_apc5_ni − NP_ni           -0.015             -0.0192    -0.0757     0.0296           0.16     100
+
+全体 41 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A057\trial
