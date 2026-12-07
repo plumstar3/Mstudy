@@ -1,0 +1,33 @@
+A059(main)  並列数 28  設定は plan_queue.md の Q-030
+
+==== 評価(置換 1000 回、ブートストラップ 2000 回) ====
+  120 件(多収 61)・27 集団・21 市町村。field_summaries と meta の並びが一致 True、欠測 0
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  埋めた件: DD 7、TAU 8
+  [記述] 特徴量と y(Spearman 120件 / 層内の正規化順位の Pearson / 多収・低収の平均)と、rise・NP の圃場平均との Spearman
+    r1: y -0.035 / 層内 -0.080(多収 0.3643、低収 0.3828)  rise_ev +0.06  NP -0.20
+    r2: y +0.056 / 層内 +0.047(多収 0.3556、低収 0.3162)  rise_ev -0.01  NP -0.06
+    r3: y +0.041 / 層内 +0.073(多収 0.2220、低収 0.2138)  rise_ev -0.14  NP +0.18
+    log_tau: y -0.028 / 層内 +0.020(多収 1.7440、低収 1.7602)  rise_ev -0.13  NP +0.28
+    n_ev: y +0.091 / 層内 +0.083(多収 3.8689、低収 3.7458)  rise_ev +0.12  NP -0.08
+    rise_med: y -0.031 / 層内 -0.066(多収 0.0624、低収 0.0731)  rise_ev +0.73  NP -0.71
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+    確認 DD: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  DD: 全体 AUC 0.538(q95 0.592、p = 0.2747)  bacc 0.537  W 0.561 / B 0.507  [12s]
+    確認 TAU: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  TAU: 全体 AUC 0.413(q95 0.593、p = 0.9471)  bacc 0.462  W 0.400 / B 0.439  [9s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値)
+             config    auc  auc_null_q95  p_auc  n_perm      W      B features     n   bacc  bacc_null_q95  p_bacc  W_null_q95    p_W  B_null_q95    p_B  coef_r1  coef_r2  coef_r3  coef_log_tau above_q95
+NP(段階39、MiniRocket) 0.6522        0.5888 0.0050     200 0.6247 0.6672      NaN   NaN    NaN            NaN     NaN         NaN    NaN         NaN    NaN      NaN      NaN      NaN           NaN       NaN
+                 DD 0.5380        0.5917 0.2747    1000 0.5608 0.5074 r1+r2+r3 120.0 0.5371         0.5656  0.1948      0.6069 0.1918      0.5921 0.4286  -0.1866   0.3602  -0.1412           NaN     False
+                TAU 0.4132        0.5934 0.9471    1000 0.3998 0.4389  log_tau 120.0 0.4618         0.5737  0.8711      0.6085 0.9760      0.6021 0.8262      NaN      NaN      NaN       -0.0236     False
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+   DD − NP          -0.1142             -0.1109    -0.2494     0.0192         0.0535    2000
+  TAU − NP          -0.2390             -0.2166    -0.3232    -0.1278         0.0000    2000
+  DD − TAU           0.1248              0.1057     0.0354     0.1888         0.9980    2000
+
+全体 27 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A059\
