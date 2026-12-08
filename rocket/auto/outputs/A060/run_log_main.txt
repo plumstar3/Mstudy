@@ -1,0 +1,77 @@
+A060(main)  並列数 28  設定は plan_queue.md の Q-080
+  確認1 段階39・41 の meta の順が同じ True、meta の irrigation が field_year_static.csv と同じ True
+  irrigation の値と件数(多収 y=1 / 低収 y=0):
+    y              0   1
+    irrigation          
+    無し            51  51
+    莢肥大期           0   1
+    開花期~直後         6   4
+    開花期~直後,莢肥大期    0   1
+    開花期以前          2   3
+    開花期以前,開花期~直後   0   1
+  灌水あり 18 件(多収 10 / 低収 8)・6 集団、灌水なし 102 件
+    NP_ni 乱数0: 全体 AUC 0.6024 bacc 0.5766  alpha 上限 0.68(置換 nan)  sklearn との最大相対差 7.2e-12・学習し直し 0  [12s]
+    NP_ni 乱数1: 全体 AUC 0.5994 bacc 0.5802  alpha 上限 0.69(置換 nan)  sklearn との最大相対差 5.9e-12・学習し直し 0  [2s]
+    NP_ni 乱数2: 全体 AUC 0.5927 bacc 0.5778  alpha 上限 0.70(置換 nan)  sklearn との最大相対差 7.4e-12・学習し直し 0  [2s]
+
+[NP_ni] AUC 0.5981(乱数 0.6024, 0.5994, 0.5927)、構成 {'n_groups_touched': 6, 'n_groups_removed_full': 3, 'n_groups_left': 24, 'n_muni_left': 19}  [16s]
+  確認1 A057 の NP_ni(乱数 [0, 1, 2])との最大の差 0.00e+00
+  120件の NP(段階39 の保存値、同じ乱数): 0.6539、NP_ni の低下 -0.0558
+  無作為 10/200 通り  AUC の平均 0.6451  [76s、残り約 1450s]
+  無作為 20/200 通り  AUC の平均 0.6419  [145s、残り約 1308s]
+  無作為 30/200 通り  AUC の平均 0.6382  [214s、残り約 1215s]
+  無作為 40/200 通り  AUC の平均 0.6414  [284s、残り約 1135s]
+  無作為 50/200 通り  AUC の平均 0.6370  [353s、残り約 1058s]
+  無作為 60/200 通り  AUC の平均 0.6376  [422s、残り約 984s]
+  無作為 70/200 通り  AUC の平均 0.6385  [490s、残り約 911s]
+  無作為 80/200 通り  AUC の平均 0.6386  [559s、残り約 839s]
+  無作為 90/200 通り  AUC の平均 0.6395  [628s、残り約 767s]
+  無作為 100/200 通り  AUC の平均 0.6388  [697s、残り約 697s]
+  無作為 110/200 通り  AUC の平均 0.6373  [766s、残り約 627s]
+  無作為 120/200 通り  AUC の平均 0.6366  [835s、残り約 556s]
+  無作為 130/200 通り  AUC の平均 0.6365  [904s、残り約 487s]
+  無作為 140/200 通り  AUC の平均 0.6373  [973s、残り約 417s]
+  無作為 150/200 通り  AUC の平均 0.6380  [1042s、残り約 347s]
+  無作為 160/200 通り  AUC の平均 0.6389  [1111s、残り約 278s]
+  無作為 170/200 通り  AUC の平均 0.6392  [1180s、残り約 208s]
+  無作為 180/200 通り  AUC の平均 0.6389  [1248s、残り約 139s]
+  無作為 190/200 通り  AUC の平均 0.6386  [1317s、残り約 69s]
+  無作為 200/200 通り  AUC の平均 0.6383  [1385s、残り約 0s]
+
+[まとめ]
+n_random                            200
+kernel_seeds                        0-2
+auc_NP120                      0.653902
+auc_NP_ni                      0.598139
+drop_NP_ni                    -0.055763
+rand_mean                      0.638344
+rand_sd                        0.033811
+rand_q05                       0.586634
+rand_q50                       0.638485
+rand_min                       0.557749
+rand_max                       0.760982
+rand_mean_drop                -0.015559
+p_rand                         0.124378
+wilson_lo                      0.085604
+wilson_hi                       0.17731
+percentile_NP_ni                   12.0
+NP_ni_n_groups_touched                6
+NP_ni_n_groups_removed_full           3
+NP_ni_n_groups_left                  24
+NP_ni_n_muni_left                    19
+
+[記述] 無作為の部分集合の構成と AUC_b(Spearman、判定に使わない)
+                  var  rand_mean  rand_min  rand_max  NP_ni_value  spearman_with_auc
+     n_groups_touched     13.675        11        17            6            -0.0426
+n_groups_removed_full      0.195         0         2            3            -0.1339
+        n_groups_left     26.805        25        27           24             0.1339
+          n_muni_left     20.815        19        21           19             0.1527
+        n_irr_dropped      2.665         0         6           18            -0.1557
+  丸ごと消えた集団の数ごとの AUC_b
+                       size    mean     min     max
+n_groups_removed_full                              
+0                       164  0.6402  0.5577  0.7610
+1                        33  0.6319  0.5719  0.6971
+2                         3  0.6068  0.5966  0.6266
+
+全体 1402 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A060

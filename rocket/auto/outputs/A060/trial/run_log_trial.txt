@@ -1,0 +1,54 @@
+A060(trial)  並列数 28  設定は plan_queue.md の Q-080
+  確認1 段階39・41 の meta の順が同じ True、meta の irrigation が field_year_static.csv と同じ True
+  irrigation の値と件数(多収 y=1 / 低収 y=0):
+    y              0   1
+    irrigation          
+    無し            51  51
+    莢肥大期           0   1
+    開花期~直後         6   4
+    開花期~直後,莢肥大期    0   1
+    開花期以前          2   3
+    開花期以前,開花期~直後   0   1
+  灌水あり 18 件(多収 10 / 低収 8)・6 集団、灌水なし 102 件
+    NP_ni 乱数0: 全体 AUC 0.6024 bacc 0.5766  alpha 上限 0.68(置換 nan)  sklearn との最大相対差 7.2e-12・学習し直し 0  [13s]
+
+[NP_ni] AUC 0.6024(乱数 0.6024)、構成 {'n_groups_touched': 6, 'n_groups_removed_full': 3, 'n_groups_left': 24, 'n_muni_left': 19}  [13s]
+  確認1 A057 の NP_ni(乱数 [0])との最大の差 0.00e+00
+  120件の NP(段階39 の保存値、同じ乱数): 0.6519、NP_ni の低下 -0.0496
+  無作為 3/3 通り  AUC の平均 0.6431  [7s、残り約 0s]
+
+[まとめ]
+n_random                              3
+kernel_seeds                        0-0
+auc_NP120                      0.651912
+auc_NP_ni                      0.602351
+drop_NP_ni                    -0.049562
+rand_mean                      0.643071
+rand_sd                        0.030853
+rand_q05                       0.612645
+rand_q50                        0.65672
+rand_min                       0.607748
+rand_max                       0.664746
+rand_mean_drop                -0.008841
+p_rand                             0.25
+wilson_lo                      0.036841
+wilson_hi                      0.743907
+percentile_NP_ni                    0.0
+NP_ni_n_groups_touched                6
+NP_ni_n_groups_removed_full           3
+NP_ni_n_groups_left                  24
+NP_ni_n_muni_left                    19
+
+[記述] 無作為の部分集合の構成と AUC_b(Spearman、判定に使わない)
+                  var  rand_mean  rand_min  rand_max  NP_ni_value  spearman_with_auc
+     n_groups_touched    12.3333        12        13            6             -0.866
+n_groups_removed_full     0.0000         0         0            3                NaN
+        n_groups_left    27.0000        27        27           24                NaN
+          n_muni_left    21.0000        21        21           19                NaN
+        n_irr_dropped     3.0000         2         5           18             -0.866
+  丸ごと消えた集団の数ごとの AUC_b
+                       size    mean     min     max
+n_groups_removed_full                              
+0                         3  0.6431  0.6077  0.6647
+
+全体 21 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A060\trial
