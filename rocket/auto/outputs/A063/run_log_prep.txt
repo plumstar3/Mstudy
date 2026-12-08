@@ -1,0 +1,24 @@
+A063(prep)  並列数 28  設定は plan_queue.md の Q-079
+
+==== 入力の作成と重なりの記述(ラベルは見ない) ====
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 NP_L + NP_S = NP: True
+  NP のイベント 1257 個: 長い L 790(うち窓の終わりで打ち切り 36)、短い S 467
+  [NP の日の内訳]
+kind  n_days  days_j1  days_j2  days_j3  mean_d  median_d  mean_rise  frac_d_zero
+   L    2285      769      762      754 -0.0179   -0.0107     0.0628       0.0022
+   S     691      461      230        0 -0.0164   -0.0089     0.0502       0.0000
+  [件ごとの0でない日の数] 平均 / 最小 / 0の件
+         mean  min  n_zero_cases
+NP_L    19.00    5             0
+NP_S     5.76    0             3
+NP_L12  12.74    4             0
+NP      24.76   16             0
+  [A059 の採用 drydown の日(k = 1〜3)との重なり]
+mask  n_days  n_dd_days  overlap  frac_of_mask_in_dd  frac_of_dd_in_mask  jaccard
+  NP    2976       1028      981               0.330               0.954    0.325
+   L    2285       1028      955               0.418               0.929    0.405
+   S     691       1028       26               0.038               0.025    0.015
+
+全体 0 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A063
