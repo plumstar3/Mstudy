@@ -1,0 +1,87 @@
+A064(trial)  並列数 28  設定は plan_queue.md の Q-085
+  確認1 段階39・41 の meta の順が同じ True、meta の irrigation が field_year_static.csv と同じ True
+  irrigation の値と件数(多収 y=1 / 低収 y=0):
+    y              0   1
+    irrigation          
+    無し            51  51
+    莢肥大期           0   1
+    開花期~直後         6   4
+    開花期~直後,莢肥大期    0   1
+    開花期以前          2   3
+    開花期以前,開花期~直後   0   1
+  灌水あり 18 件(多収 10 / 低収 8)・6 集団、灌水なし 102 件
+
+[記述 a] 件ごとの S / L イベントと「次の上昇」の日の降水(当日・前日とも < 1 mm を降水なし)
+                                    0         1
+group                         灌水あり18件  灌水なし102件
+n                                  18       102
+n_S_mean                       2.5556    4.1275
+n_S_median                        3.0       4.0
+n_L_mean                       6.9444    6.5196
+frac_S_mean                    0.2574    0.3696
+S_days_mean                    3.4444    6.1667
+S_sum_mean                    -0.0763   -0.0979
+n_S_events                         46       421
+frac_S_next_rise_norain        0.0217    0.0024
+frac_all_events_start_norain    0.117    0.0166
+frac_S_events_start_norain     0.0435    0.0095
+frac_L_events_start_norain      0.144    0.0211
+  灌水ありを含む集団の中での比較
+                  n_S        S_days       
+                 size   mean   size   mean
+muniyear   irr                            
+15100_2016 False    3  2.000      3  4.000
+           True     1  4.000      1  6.000
+17210_2016 True     4  1.000      4  1.750
+20202_2018 True     3  3.333      3  4.333
+23212_2016 False    2  1.500      2  1.500
+           True     4  2.250      4  2.750
+24207_2016 False    1  4.000      1  4.000
+           True     2  3.500      2  4.500
+28210_2016 True     4  3.000      4  4.000
+  確認 NP_S(A063 の保存値)の120件の AUC 0.6699(A063 の report 0.67)
+
+[記述 b] 全件120件のモデル(保存スコア、乱数0〜9)のペアの合算 AUC
+model_120      NP(段階39)  NP_S(A063)
+pairs                              
+全ペア              0.6461      0.6524
+灌水ありを含む          0.7139      0.6962
+灌水ありを含む・地域内 W    0.7640      0.7845
+灌水なしどうし          0.6225      0.6372
+灌水なしどうし・地域内 W    0.6009      0.6459
+  事前の基準「灌水ありを含むペアに集中」: 灌水なしどうし NP_S 0.6372 vs NP 0.6225(差 +0.0146)、灌水ありを含む − 灌水なしどうし +0.0591 → False
+
+  対象 102 件(多収 51 / 低収 51)・24 集団・19 市町村
+  NP_S_ni: 形 (102, 1, 59)、0でない値の割合 0.105、すべて0の件 1
+  分割(灌水なし102件): 100 fold、テスト件数 6〜42、テストの多収の割合 0.41〜0.62、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[NP_S_ni](主)
+    NP_S_ni 乱数0: 全体 AUC 0.6022 bacc 0.5930  alpha 上限 0.30(置換 0.97)  sklearn との最大相対差 7.6e-12・学習し直し 0  [18s]
+  NP_S_ni: AUC 0.6022(乱数 0.6022〜0.6022)、帰無の平均 0.4933・95%点 0.5528、p 0.0476 [Wilson 0.0082, 0.2328]、bacc 0.5930(p 0.0476)、alpha 上限 0.30、W 0.6077・B 0.6239(記述)
+
+[まとめ]
+                                     0
+config                         NP_S_ni
+role                                 主
+n                                  102
+kernel_seeds                       0-0
+n_perm                              20
+auc                             0.6022
+seed_min                        0.6022
+seed_max                        0.6022
+null_mean                       0.4933
+auc_null_q95                    0.5528
+p                               0.0476
+wilson_lo                       0.0082
+wilson_hi                       0.2328
+p_lt_005                          True
+bacc                             0.593
+p_bacc                          0.0476
+alpha_at_max                       0.3
+W_pooled                        0.6077
+B_pooled                        0.6239
+concentrated_on_irr_pairs_120    False
+
+全体 19 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A064\trial
