@@ -1,0 +1,34 @@
+A070(main)  設定は plan_queue.md の Q-091
+  帯の厚さ int(0.1 × 59) = 5、帯の中のセル 619 / 3481
+  確認 段階43 の分割と make_splits(…, 0) の一致: True
+  確認 DTW・N: 書き写し AUC 0.596595 / 段階44 0.596595、スコアの最大相対差 7.11e-16 → 一致
+
+  件数 120(多収 61 / 低収 59)・27 集団
+  NP_S: 形 (120, 59)、0でない値の割合 0.098、全部0の件 3
+  確認 置換は市町村×年の中だけで並べ替える: True
+  確認 A065 の置換の数 1000(この段階 1000)
+  距離: DTW の0のペア 3(全部0の件どうしなど)  [0.0s]
+  1-NN の評価  [36.2s]
+
+[まとめ]
+    config      role  split_seed0  n_perm    auc  null_mean  auc_null_q95     p  wilson_lo  wilson_hi p_lt_005   bacc  p_bacc  W_pooled  B_pooled
+     DTW_S         主           20    1000 0.6113     0.5013        0.5892 0.017     0.0106      0.027     True 0.5976   0.019    0.5931    0.5872
+     EUC_S  参考(置換なし)           20       0 0.5205        NaN           NaN   NaN        NaN        NaN      NaN 0.4845     NaN    0.5444    0.5287
+NP_S(A065) 参考(保存スコア)           20    1000 0.6551        NaN           NaN   NaN        NaN        NaN      NaN    NaN     NaN    0.6642    0.6534
+
+[差(市町村単位のクラスターブートストラップ 2000 回、DTW_S − NP_S 以外は参考)]
+   set    comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件  DTW_S − NP_S          -0.0438             -0.0559    -0.1465     0.0390         0.1245    2000
+主 120件  EUC_S − NP_S          -0.1346             -0.1294    -0.2304    -0.0462         0.0005    2000
+主 120件 DTW_S − EUC_S           0.0908              0.0735    -0.0321     0.1874         0.9010    2000
+
+[OOF スコア(繰り返しの平均)の Spearman 相関(記述)]
+       DTW_S  EUC_S   NP_S
+DTW_S  1.000  0.394  0.160
+EUC_S  0.394  1.000 -0.077
+NP_S   0.160 -0.077  1.000
+
+[記述] 多収・低収の NP_S の0でない日の数の平均: 5.61 / 5.92
+[記述] DTW の fold の AUC: 平均 0.6113、SD 0.1377、0.5 未満の fold 22 / 100
+
+全体 37 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A070
