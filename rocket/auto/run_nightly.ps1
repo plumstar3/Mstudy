@@ -10,13 +10,13 @@
 #   - claude が失敗した(終了コード 0 以外)が2回続いた
 
 param(
-    [double]$FiveHourStop = 0.90,          # 5時間枠のこの割合を超えたら、その実験で止める
+    [double]$FiveHourStop = 0.85,          # 5時間枠のこの割合を超えたら、その実験で止める
     [double]$WeeklyStop = 0.90,            # 普段の夜: 週の枠のこの割合を超えたら止める(ユーザーの作業分を残す)
     [double]$WeeklyStopLastNight = 0.98,   # 週のリセット直前の夜はここまで使う
     [string]$LastNightDay = "Saturday",      # 週のリセット(日曜 4:00)の前の日。この日は 14:00 から起動する
     [string]$LastNightNoNewAfter = "03:45",  # 土曜: この時刻(日曜の朝)を過ぎたら新しい実験を始めない
     [string]$NoNewAfter = "06:00",         # この時刻を過ぎたら新しい実験を始めない(翌朝)
-    [int]$MaxRuns = 8,
+    [int]$MaxRuns = 4,
     [int]$MaxRunsLastNight = 60
 )
 
@@ -93,8 +93,9 @@ You are running in autonomous experiment mode, unattended. Read and follow auto/
 "@
 
 $failures = 0
+$waits = 0
 for ($i = 1; $i -le $maxRunsTonight; $i++) {
-    if ((Get-Date) -gt $stopAt) { Log "STOP: 時刻 $NoNewAfter を過ぎた"; break }
+    if ((Get-Date) -gt $stopAt) { Log "STOP: 時刻 $noNew を過ぎた"; break }
     $out = Join-Path $LogDir ("run_{0:D2}.jsonl" -f $i)
     $err = Join-Path $LogDir ("run_{0:D2}.err.txt" -f $i)
     Log "RUN $i start"
@@ -113,6 +114,9 @@ for ($i = 1; $i -le $maxRunsTonight; $i++) {
     if ($null -ne $u.five_hour -and $u.five_hour -ge $FiveHourStop) {
         if ($isLastNight -and $u.five_hour_reset) {
             $resume = [DateTimeOffset]::FromUnixTimeSeconds($u.five_hour_reset).LocalDateTime.AddMinutes(3)
+            if ($resume -le (Get-Date)) { $resume = (Get-Date).AddMinutes(15) }
+            $waits++
+            if ($waits -gt 6) { Log "STOP: 回復待ちが6回を超えた"; break }
             if ($resume -lt $stopAt) {
                 Log "WAIT: 5時間枠 $($u.five_hour) >= $FiveHourStop、回復($resume)まで待って再開"
                 Start-Sleep -Seconds ([int][Math]::Max(0, ($resume - (Get-Date)).TotalSeconds))

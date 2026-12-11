@@ -17,6 +17,8 @@
 | 2026-12-01 | 条件付きロジスティック回帰(層 = 市町村×年)で単独効果と調整後効果を並べる | 特徴量どうしの重なりの切り分け、地域差の除去 | statsmodels ConditionalLogit。資料A・C | 二次 | — |
 | 2026-12-01 | 相対的な土壌水分(PAW・偏差・FTSW の代用値)、過湿の積算(stress-day index の考え方) | 絶対値より相対値が収量と結びつく、転換畑の湿害 | Luo 2026、Sinclair & Ludlow 1986。資料C・D | 二次 | — |
 | 2026-12-01 | 時間分解デコーディング(幅10〜15日の窓をずらす)+ max / cluster-mass 置換 | 時期の曲線と多重性の扱い | King & Dehaene 2014。資料A | 二次 | — |
+| 2026-12-07 | 現地センサーの drydown の乾燥速度(差分、指数を当てはめない)を上昇量で割った圃場ごとの要約 | NP の「反応の大きさ」と切り離した乾きやすさの指標。雨の後1〜3日の短い窓でも安定(推測) | Shellito et al. 2018 HESS、Shellito et al. 2016 GRL | 本文 | Q-030(未実施) |
+| 2026-12-07 | イベントごとの指数の当てはめ θ = A·exp(−t/τ) + θ_res(θ_res の制約・R² や τ の区間での採否) | τ の圃場ごとの中央値。ただし1〜3日では τ と θ_res を分けにくい(推測) | Dong et al. 2026 Remote Sensing、Shellito et al. 2016 | 本文 | Q-030(未実施) |
 
 ## 文献
 
@@ -27,6 +29,63 @@
 - このデータへの当てはめ(推測):
 - 追加日・追加した役:
 -->
+
+### Shellito, P.J., Small, E.E., Colliander, A., Bindlish, R., Cosh, M.H., et al. (2016). SMAP soil moisture drying more rapid than observed in situ following rainfall events. Geophysical Research Letters 43(15), 8068–8075. https://doi.org/10.1002/2016GL069946
+- 確認の度合い: 本文(著者最終稿 core.ac.uk/download/484079228.pdf)
+- 論文の主張: 現地センサー(5 cm)17地点の τ の中央値 7.33日、SMAP 4.08日。降雨後1〜6日の SMAP の乾燥速度は現地の約2倍
+- 方法(実装の根拠に使える): イベントは直前24時間の降雨 ≥ 5 mm で開始、その後の累積降雨 > 2 mm で終了、4日以上。開始・終了は土壌水分のピークの直後・次の上昇の直前に手で調整。θ(t) = A·exp(−t/τ) + θf を trust-region の最小二乗、θf は観測の範囲に制約。τ の68%区間が0を含まないイベントだけ採用(193 中 63)。現地は日値化、乾燥速度は差分で降雨後の日ごとの中央値
+- このデータへの当てはめ(推測): 当てはめの採否で多くのイベントが落ちるので、1圃場16〜31日の雨の後の日では、τ を圃場ごとに安定して出せない可能性
+- 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
+
+### Shellito, P.J., Small, E.E., Livneh, B. (2018). Controls on surface soil drying rates observed by SMAP and simulated by the Noah land surface model. Hydrology and Earth System Sciences 22, 1649–1663. https://doi.org/10.5194/hess-22-1649-2018
+- 確認の度合い: 本文(HTML 版)
+- 論文の主張: 降雨からの時間が経つほど乾燥は遅く、乾燥速度は土壌水分と潜在蒸発量とともに増える
+- 方法: 指数は当てはめず、差分で乾燥速度を求める。イベントは24時間 > 5 mm の降雨の後に始まり、次の ≥ 2 mm の降雨の前日に終わる、3日以上。負の値(上昇)はノイズとして残す。不確かさはブートストラップ
+- このデータへの当てはめ(推測): NP(雨の後1〜3日の減少)を上昇量で割った「差分の乾燥速度」は、この方法に近い。τ の当てはめより安定
+- 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
+
+### McColl, K.A., Wang, W., Peng, B., Akbar, R., Short Gianotti, D.J., Lu, H., Pan, M., Entekhabi, D. (2017). Global characterization of surface soil moisture drydowns. Geophysical Research Letters. https://doi.org/10.1002/2017GL072819
+- 確認の度合い: 二次(開けたのは著者の GitHub https://github.com/kaighin/tau だけ。出版社のページ・本文は開けていない)
+- 方法(未確認、Dong et al. 2026 の引用による): 年のレンジの5%未満の上昇を無視、3回以上の観測、直前の上昇 ≥ 0.05、総減少が年のレンジの30%未満のイベントを除く
+- 実装の根拠にはしない
+- 追加日・追加した役: 2026-12-07、朝のレビュー役
+
+### Dong, S., Zhu, Z., Zhang, J., Liu, Z., Wu, Q. (2026). Surface Soil Moisture Drydown over the Tibetan Plateau from SMAP: Consistency with In Situ Observations, Spatial Patterns and Controls. Remote Sensing 18(5), 814. https://doi.org/10.3390/rs18050814
+- 確認の度合い: 本文(約8割)
+- 論文の主張: τ の中央値は現地(5 cm)10.17日、SMAP 4.41日。現地の τ は深いほど長い
+- 方法: 現地のイベントは年のレンジの1%未満の上昇を無視、3日以上連続の減少(最長40日)、総減少が年のレンジの10%以上(Bai et al. 2026 の引用、原典は未確認)。θ = A·exp(−t/τ) + θw を lmfit の Levenberg–Marquardt で、A ≥ 0、τ は 0〜50日、R² ≥ 0.7 で採用、3イベント未満の地点は除く、τ は中央値で要約
+- 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
+
+### Akbar, R., Short Gianotti, D.J., McColl, K.A., Haghighi, E., Salvucci, G.D., Entekhabi, D. (2018). Estimation of Landscape Soil Water Losses from Satellite Observations of Soil Moisture. Journal of Hydrometeorology 19(5), 871–889. https://doi.org/10.1175/JHM-D-17-0200.1
+- 確認の度合い: 要旨(MIT DSpace のメタデータ。本文は取得できなかった)
+- 論文の主張: SMAP の drydown から損失関数(−dθ/dt と θ の関係)を推定し、水分制限型とエネルギー制限型に分ける
+- 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
+
+### Bajgain, R., Kawasaki, Y., Akamatsu, Y., Tanaka, Y., Kawamura, H., Katsura, K., Shiraiwa, T. (2015). Biomass production and yield of soybean grown under converted paddy fields with excess water during the early growth stage. Field Crops Research 180, 221–227. https://doi.org/10.1016/j.fcr.2015.06.010
+- 確認の度合い: 要旨
+- 論文の主張: 転換畑で生育初期に過湿があると、その後を適湿に保っても25〜31%減収。葉面積の発達の制限で受光量と RUE が低下
+- このデータへの当てはめ(推測): 開花後の窓だけを見る今の設計では、生育初期の過湿は入っていない(AEXP-056 の開花前20日は68件で結論が出ていない)
+- 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
+
+### Kubota, S., Nishida, K., Yoshida, S. (2023). Plant hydraulic resistance controls transpiration of soybean in rotational paddy fields under humid climates. Paddy and Water Environment 21(2), 219–230. https://doi.org/10.1007/s10333-022-00923-5
+- 確認の度合い: 本文(約85%)
+- 論文の主張: 石川県の転換畑で、降雨後に作土層に宙水が長く残り、その後に植物の通水抵抗が上がって蒸散が抑えられた。収量は測っていない
+- このデータへの当てはめ(推測): 雨の後の減少が遅い(排水が悪い)圃場で生理的なストレスが出る、という NP の解釈の仮説の根拠になりうる
+- 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
+
+### Zukemura, Miyamoto, Osari (2023). Spatial Sensitivity and Calibration of 10HS Soil Moisture Sensors in Converted Paddy Fields for Practical Use. JARQ 57(4), 299–310.(DOI はページに記載なし)
+- 確認の度合い: 本文
+- 論文の主張: 転換畑8圃場の大豆作で、10HS の飽和に近い範囲の校正の誤差が大きく、校正式で VWC の最大値が約 0.44〜0.61 と変わる
+- このデータへの当てはめ(推測): 上昇量や τ を圃場の間で比べると、センサーの校正の違いが混ざる。しきい値は圃場ごとの相対値が安全
+- 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
+
+### Roberts, D.R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40, 913–929. https://doi.org/10.1111/ecog.02881
+- 確認の度合い: 本文
+- 論文の主張: 構造のあるデータでランダムな CV は楽観的になり、ブロック(グループ)の CV を勧める
+- このデータへの当てはめ: 今の `muniCd` の GroupKFold の根拠として引用できる
+- 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
+
+- 2026-12-07 の調査で、現地の土壌水分センサーの動きと大豆の収量を圃場単位で直接結びつけた研究は見つからなかった(網羅的ではない)
 
 ## 既存の調査資料(すべて AI が作った二次資料。根拠にする前に一次文献を確認する)
 
