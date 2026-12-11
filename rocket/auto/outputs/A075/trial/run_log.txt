@@ -1,0 +1,32 @@
+A075(trial)  並列数 28  設定は plan_queue.md の Q-051
+  件数 120(多収 61 / 低収 59)・27 集団・21 市町村
+  分割(主の評価): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認1 差し替えた経路(num_kernels=9996)の乱数0 の全体 AUC 0.651912 が段階39 の保存値 0.651912 と一致: True
+  確認2 NP_k19992: 変換後の列数 19992(想定 19992)
+
+[NP_k19992: NP に MiniRocket(num_kernels=19992)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 19992 列): 全件で同じ値の列 2、先頭10 fold の NaN 0・inf 0
+    確認 NP_k19992 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NP_k19992 乱数0: 全体 AUC 0.656 bacc 0.617  W 0.636  B 0.671  X 0.644  alpha 上限 0.77(学習し直した組 0)
+  NP_k19992 all_auc 0.656(q95 0.579, p=0.048)  all_bacc 0.617(q95 0.532, p=0.048)  W 0.636(q95 0.580, p=0.048)  B 0.671(q95 0.577, p=0.048)  X 0.644  [8s]
+  NP_k19992: AUC 0.6564、95%点 0.5791、p 0.0476 [Wilson 0.0082, 0.2328]
+
+[まとめ]  [8s]
+          role    config  n_features   n kernel_seeds  n_perm    auc  seed_min  seed_max   bacc  p_bacc  null_mean  auc_null_q95      p  mc_se  wilson_lo  wilson_hi p_lt_005  alpha_at_max      W    p_W      B    p_B
+             主 NP_k19992       19992 120          0-0    20.0 0.6564    0.6564    0.6564 0.6168  0.0476     0.4915        0.5791 0.0476 0.0476     0.0082     0.2328     True          0.77 0.6358 0.0476 0.6705 0.0476
+参照(段階39 の保存済み)        NP        9996 120          0-0     NaN 0.6519    0.6519    0.6519 0.6095     NaN        NaN           NaN    NaN    NaN        NaN        NaN      NaN          0.52 0.6233    NaN 0.6650    NaN
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+       set     comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主の評価・乱数0〜9 NP_k19992 − NP           0.0045              0.0062    -0.0008     0.0131           0.96     100
+
+[OOF スコアの Pearson 相関(乱数・繰り返しの平均、記述)] NP_k19992~NP 0.979
+
+[乱数ごとの全体 AUC と alpha 上限の割合]
+       all_auc           alpha_at_max          
+config      NP NP_k19992           NP NP_k19992
+seed                                           
+0        0.652     0.656         0.52      0.77
+
+全体 20 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A075\trial
