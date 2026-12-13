@@ -1,0 +1,35 @@
+A077(trial)  並列数 28  設定は plan_queue.md の Q-097
+  件数 120(多収 61 / 低収 59)・27 集団
+  分割(主 120件(分割の乱数0〜19)): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+  FDOY: 全体 AUC 0.4450  bacc 0.4945  alpha 上限 1.00
+  乱数0: WX 0.5498  bacc 0.5390  alpha 上限 1.00(置換 1.00)  特徴量 29988  学習し直し 0  [13s]
+  WX: AUC 0.5498(乱数 0.5498〜0.5498)、帰無の平均 0.4957・95%点 0.5663、p 0.1905 [Wilson 0.0750, 0.4057]、bacc 0.5390、alpha 上限 1.00、W 0.5521・B 0.5543
+  FDOY: AUC 0.4450(乱数 0.4450〜0.4450)、帰無の平均 0.5009・95%点 0.5389、p 0.9524 [Wilson 0.7672, 0.9918]、bacc 0.4945、alpha 上限 1.00、W 0.4198・B 0.4637
+  NP: AUC 0.6519(乱数 0.6519〜0.6519)、bacc 0.6095、alpha 上限 0.52、W 0.6233・B 0.6642
+
+[まとめ]
+config          role    auc  seed_min  seed_max   bacc  alpha_at_max  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005
+    WX             主 0.5498    0.5498    0.5498 0.5390          1.00    0.5521    0.5543    20.0     0.4957        0.5663 0.1905     0.0750     0.4057    False
+  FDOY            参考 0.4450    0.4450    0.4450 0.4945          1.00    0.4198    0.4637    20.0     0.5009        0.5389 0.9524     0.7672     0.9918    False
+    NP 基準(段階39 の保存値) 0.6519    0.6519    0.6519 0.6095          0.52    0.6233    0.6642     NaN        NaN           NaN    NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+   set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件    NP − WX           0.1022              0.1085     0.0069     0.2641           0.99     100
+主 120件  NP − FDOY           0.2069              0.2080     0.1426     0.2928           1.00     100
+主 120件  WX − FDOY           0.1048              0.0995     0.0230     0.1665           0.99     100
+
+[OOF スコア(乱数・繰り返しの平均)の相関(記述)] Pearson
+         NP     WX   FDOY
+NP    1.000  0.077 -0.014
+WX    0.077  1.000  0.164
+FDOY -0.014  0.164  1.000
+Spearman
+         NP     WX   FDOY
+NP    1.000  0.097 -0.026
+WX    0.097  1.000  0.151
+FDOY -0.026  0.151  1.000
+
+全体 21 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A077\trial

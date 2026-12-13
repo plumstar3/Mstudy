@@ -1,0 +1,15 @@
+A077(prep)  並列数 28  設定は plan_queue.md の Q-097
+
+==== 入力の作成と記述(ラベルを使わない) ====
+  weather_data の列: ['date', 'place', 'lat', 'lon', 'GSR', 'TMP_mea', 'TMP_min', 'SSD', 'TMP_max', 'OPR', 'SFW', 'SD', 'SWE', 'APCP', 'APCPRA', 'RH', 'WIND', 'DLR', 'field_id']
+  APCPRA: 欠け(件×日) 0 / 7080、全く無い件 0、平均 7.662、範囲 0.000〜287.000
+  TMP_mea: 欠け(件×日) 0 / 7080、全く無い件 0、平均 22.898、範囲 9.500〜31.300
+  GSR: 欠け(件×日) 0 / 7080、全く無い件 0、平均 13.834、範囲 0.510〜32.920
+  [同じ市町村×年の中の気象の違い(ラベルなし)]
+channel  case_mean_var_total  within_group_share  within_group_pair_corr_mean  within_group_pair_corr_min  n_within_pairs  n_identical_series_pairs
+ APCPRA               5.5068              0.0979                       0.2816                     -0.1946             234                        32
+TMP_mea               2.7648              0.1687                       0.7331                      0.1425             234                        33
+    GSR               3.9565              0.1206                       0.4162                     -0.1715             234                        33
+  開花日の通日: 集団の中の SD の平均 2.82 日(最大 13.25)、SD = 0 の集団 6 / 27
+
+全体 21 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A077
