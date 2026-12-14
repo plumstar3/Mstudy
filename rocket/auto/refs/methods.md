@@ -19,6 +19,9 @@
 | 2026-12-01 | 時間分解デコーディング(幅10〜15日の窓をずらす)+ max / cluster-mass 置換 | 時期の曲線と多重性の扱い | King & Dehaene 2014。資料A | 二次 | — |
 | 2026-12-07 | 現地センサーの drydown の乾燥速度(差分、指数を当てはめない)を上昇量で割った圃場ごとの要約 | NP の「反応の大きさ」と切り離した乾きやすさの指標。雨の後1〜3日の短い窓でも安定(推測) | Shellito et al. 2018 HESS、Shellito et al. 2016 GRL | 本文 | Q-030(未実施) |
 | 2026-12-07 | イベントごとの指数の当てはめ θ = A·exp(−t/τ) + θ_res(θ_res の制約・R² や τ の区間での採否) | τ の圃場ごとの中央値。ただし1〜3日では τ と θ_res を分けにくい(推測) | Dong et al. 2026 Remote Sensing、Shellito et al. 2016 | 本文 | Q-030(未実施) |
+| 2026-12-14 | 選択込みの評価(入れ子の CV・max-T)と、評価した設定の数の報告 | 120件で多くの設定から選んだ AUC の楽観の大きさを示す。外での弱まり(EXP-056)の説明 | Varma & Simon 2006、Cawley & Talbot 2010、Ioannidis 2008 | 本文 / 本文(要約ツール経由)/ 要旨 | AEXP-036〜038・072(入れ子・max-T) |
+| 2026-12-14 | 二値化しない目的変数(層の中の相対収量・収量差で重み付け)、または収量差の小さい層を除いた確認 | 2〜3圃場の層の中央値のラベルのノイズを減らす(推測) | MacCallum et al. 2002 | 要旨 | — (ユーザーの段階47 の次のステップ。自律側では回さない) |
+| 2026-12-14 | AUC は fold ごとに計算して平均する(プールしない)。LOOCV を使う場合は rebalanced LOOCV | 小標本の CV の AUC の系統的な偏りを避ける。今の評価はすでに fold ごとの平均 | Parker et al. 2007、Austin et al. 2025 | 要旨 / 本文(要約ツール経由) | — (確認のみ) |
 
 ## 文献
 
@@ -86,6 +89,50 @@
 - 追加日・追加した役: 2026-12-07、朝のレビュー役(下位の調査で確認)
 
 - 2026-12-07 の調査で、現地の土壌水分センサーの動きと大豆の収量を圃場単位で直接結びつけた研究は見つからなかった(網羅的ではない)
+
+### Varma, S., Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics 7:91. https://doi.org/10.1186/1471-2105-7-91
+- 確認の度合い: 本文(PMC 版 https://pmc.ncbi.nlm.nih.gov/articles/PMC1397873 、要約ツール経由)
+- 論文の主張: 40件(各クラス20)・6000特徴の帰無データで、CV の誤り率を最小にするようにパラメータを選んだ分類器の CV 誤り率は、真の 50% に対し平均 37.8%(Shrunken Centroids)・41.7%(SVM)。入れ子の CV はほぼ不偏(帰無で 54.2%)
+- このデータへの当てはめ(推測): 120件で多くの NP の変形・設定を見てから報告した AUC は、外では下がると見込むべき。EXP-056 の 0.652 → 0.522 の考察に使える
+- 追加日・追加した役: 2026-12-14、朝のレビュー役
+
+### Cawley, G.C., Talbot, N.L.C. (2010). On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. Journal of Machine Learning Research 11(70):2079–2107. https://www.jmlr.org/papers/v11/cawley10a.html
+- 確認の度合い: 本文(JMLR の PDF、要約ツール経由)
+- 論文の主張: 選択の基準の分散が大きいと、選択そのものが過学習する。その大きさは学習手法の差と同程度で、小さいデータで最も深刻。選択は当てはめの一部として各外側の fold の中で行う(入れ子)。ごく小さいデータでは選択をなくす(ベイズ的に積分する)方がよい
+- このデータへの当てはめ(推測): 自律側の入れ子・max-T(A036〜A038・A072)はこの勧めに当たる。ただし候補の集合を結果を見て広げた分は補正できない
+- 追加日・追加した役: 2026-12-14、朝のレビュー役
+
+### Ioannidis, J.P.A. (2008). Why most discovered true associations are inflated. Epidemiology 19(5):640–648. https://doi.org/10.1097/EDE.0b013e31818131e7
+- 確認の度合い: 要旨(PubMed https://pubmed.ncbi.nlm.nih.gov/18633328/ )
+- 論文の主張: 検出力の低い研究で有意を基準に発見した効果は膨らむ。柔軟な解析と選択的な報告も膨らませる。対策は事前に決めた解析、全報告、再現の重視
+- このデータへの当てはめ(推測): ユーザーの段階46 の OR 0.60・1.56 が105件で 0.92・1.02 に縮んだ形は、この型と矛盾しない
+- 追加日・追加した役: 2026-12-14、朝のレビュー役
+
+### MacCallum, R.C., Zhang, S., Preacher, K.J., Rucker, D.D. (2002). On the practice of dichotomization of quantitative variables. Psychological Methods 7(1):19–40. https://kuscholarworks.ku.edu/entities/publication/0ddcdfd4-332c-49ec-b81d-054383ee6331
+- 確認の度合い: 要旨(DOI はページに無く、二次の書誌で 10.1037/1082-989X.7.1.19、未確認)
+- 論文の主張: 量的変数を中央値などで二値化すると個人差の情報を失い、統計的な結論を誤らせやすい。二値化はほとんど正当化できない
+- このデータへの当てはめ(推測): 2〜3圃場の層の中央値のラベルは、わずかな収量差で多収/低収が決まりノイズが大きい。ラベルのノイズは AUC を 0.5 に近づけるので、105件での不再現の一部を説明しうる(区別はできない)
+- 追加日・追加した役: 2026-12-14、朝のレビュー役
+
+### Parker, B.J., Günter, S., Bedo, J. (2007). Stratification bias in low signal microarray studies. BMC Bioinformatics 8:326. https://doi.org/10.1186/1471-2105-8-326
+- 確認の度合い: 要旨(DOAJ https://doaj.org/article/f6d6d4215a4c494398c07867d8f9169c )
+- 論文の主張: 学習とテストのクラスの割合のずれが負に相関し、信号の弱いデータで性能の推定が悲観的になる。AUC で特に大きく、10分割 CV で帰無でも 0.3 未満が出る。fold ごとの AUC を平均すると避けられる
+- このデータへの当てはめ: 今の評価(fold の AUC の平均)はこの偏りを避けている
+- 追加日・追加した役: 2026-12-14、朝のレビュー役
+
+### Austin, G.I., Pe'er, I., Korem, T. (2025). Distributional bias compromises leave-one-out cross-validation. Science Advances 11(48):eadx6976. https://doi.org/10.1126/sciadv.adx6976
+- 確認の度合い: 本文(PMC 版 https://pmc.ncbi.nlm.nih.gov/articles/PMC12662204/ 、要約ツール経由)
+- 論文の主張: LOOCV では学習のラベルの平均が抜いた件のラベルと完全に逆相関し、学習の平均に寄る強く正則化したモデルで AUC が下に偏る(帰無で LR 平均 0.23)。leave-P-out でも P が大きいと弱まるが残る。対策は反対のラベルの1件も学習から除く rebalanced LOOCV(RebalancedCV パッケージ)
+- このデータへの当てはめ(推測): fold の中では学習の平均は定数なので、fold ごとの AUC には影響しない。プールした AUC や LOOCV を使う場合に注意
+- 追加日・追加した役: 2026-12-14、朝のレビュー役
+
+### Gasch, C.K., Brown, D.J., Campbell, C.S., Cobos, D.R., Brooks, E.S., Chahal, M., Poggio, M. (2017). A Field-Scale Sensor Network Data Set for Monitoring and Modeling the Spatial and Temporal Variation of Soil Water Content in a Dryland Agricultural Field. Water Resources Research 53(12):10878–10887. https://doi.org/10.1002/2017WR021307
+- 確認の度合い: 要旨(AGRIS https://agris.fao.org/search/en/records/65dff98f90674e46e6542b70 )
+- 論文の主張: Cook Agronomy Farm(米国ワシントン州、37 ha の不耕起農場)の42地点×5深さ(30〜150 cm)の土壌水分・地温の公開データと補助データ(作付けの履歴、DEM など)
+- このデータへの当てはめ(推測): 収量のデータは要旨に無く、深さ・気候・作物が違うので、外部の確認には使えない見込み
+- 追加日・追加した役: 2026-12-14、朝のレビュー役
+
+- 2026-12-14 の調査でも、多数の農家圃場の現地センサーの土壌水分と大豆の圃場収量を一緒に公開したデータは見つからなかった(英語中心の検索、網羅的ではない)
 
 ## 既存の調査資料(すべて AI が作った二次資料。根拠にする前に一次文献を確認する)
 
