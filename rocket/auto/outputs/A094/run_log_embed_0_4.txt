@@ -1,0 +1,8 @@
+A094(embed_0_4)  設定は plan_queue.md の Q-113
+  torch 2.16.0+cpu、ts2vec は C:\Users\amilu\Projects\vsCodeFile\Mstudy\ts2vec から import
+  fold 0: 符号化器の学習 213 件、損失 最初 43.154 → 最後10回の平均 2.163  [19s]
+  fold 1: 符号化器の学習 220 件、損失 最初 47.537 → 最後10回の平均 2.132  [19s]
+  fold 2: 符号化器の学習 201 件、損失 最初 56.927 → 最後10回の平均 2.178  [19s]
+  fold 3: 符号化器の学習 208 件、損失 最初 53.777 → 最後10回の平均 2.183  [19s]
+
+全体 23 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A094

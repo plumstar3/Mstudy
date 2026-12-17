@@ -1,0 +1,24 @@
+A094(trial)  設定は plan_queue.md の Q-113
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 保存した分割・入力が venv_rocket の make_splits・段階39 の NP と一致
+  符号化器: 学習件数 188〜226、損失 最初 43.263 → 最後10回 2.172(中央値)、1 fold 46 秒(中央値)、埋め込み 320 次元
+  確認 置換は市町村×年の中だけで並べ替える: True
+  TS_NP: 全体 AUC 0.5789  bacc 0.5101  alpha 上限 0.63・下限 0.00(置換の上限 0.88)  sklearn との最大相対差 1.1e-13  [8s]
+
+[まとめ]
+config    auc   bacc  alpha_at_max  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005
+ TS_NP 0.5789 0.5101         0.630    0.5556    0.5923    20.0     0.5069        0.5851 0.1429     0.0486     0.3522    False
+    NP 0.6522 0.6089         0.549    0.6247    0.6663     NaN        NaN           NaN    NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+   set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 TS_NP − NP          -0.0733             -0.0829    -0.1176     -0.032            0.0     100
+
+[OOF スコアの相関(記述、Spearman)]
+       TS_NP     NP  MT_NP
+TS_NP  1.000  0.777  0.604
+NP     0.777  1.000  0.614
+MT_NP  0.604  0.614  1.000
+
+全体 10 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A094\trial

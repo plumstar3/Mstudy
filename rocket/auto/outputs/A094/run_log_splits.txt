@@ -1,0 +1,4 @@
+A094(splits)  設定は plan_queue.md の Q-113
+  分割 100 fold、プール 118 件、fold ごとに使うプール 105〜118(平均 112.8)
+
+全体 1 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A094

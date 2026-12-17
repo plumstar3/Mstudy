@@ -4,5 +4,6 @@ data/**/*.npy
 outputs/**/*.pkl
 outputs/**/*.npz
 data/**/*.pkl
+data/**/*.npz
 logs/
 venv_auto/
