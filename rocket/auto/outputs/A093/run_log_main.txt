@@ -1,0 +1,39 @@
+A093(main)  設定は plan_queue.md の Q-115
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[MT_NP](埋め込み (120, 512))
+  MT_NP: 全体 AUC 0.5941  bacc 0.5323  alpha 上限 0.48・下限 0.00(置換の上限 0.91)  sklearn との最大相対差 1.3e-14  [50s]
+
+[MT_D](埋め込み (120, 512))
+  MT_D: 全体 AUC 0.5590  bacc 0.5212  alpha 上限 0.70・下限 0.00(置換の上限 0.95)  sklearn との最大相対差 2.1e-14  [43s]
+
+[MT_R](埋め込み (120, 512))
+  MT_R: 全体 AUC 0.5630  bacc 0.5123  alpha 上限 0.78・下限 0.00(置換の上限 0.97)  sklearn との最大相対差 1.8e-14  [43s]
+
+[まとめ]
+config    auc   bacc  alpha_at_max  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005
+ MT_NP 0.5941 0.5323         0.480    0.5712    0.6062  1000.0     0.4996        0.5931 0.0470     0.0355     0.0619     True
+  MT_D 0.5590 0.5212         0.700    0.5233    0.5720  1000.0     0.4982        0.5857 0.1399     0.1197     0.1627    False
+  MT_R 0.5630 0.5123         0.780    0.5354    0.5831  1000.0     0.5012        0.5933 0.1459     0.1253     0.1691    False
+    NP 0.6522 0.6089         0.549    0.6247    0.6663     NaN        NaN           NaN    NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+   set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 MT_NP − NP          -0.0581             -0.0583    -0.1273     0.0065         0.0425    2000
+主 120件  MT_D − NP          -0.0932             -0.0924    -0.1641    -0.0264         0.0030    2000
+主 120件  MT_R − NP          -0.0892             -0.0855    -0.1690    -0.0098         0.0125    2000
+
+[OOF スコアの相関(記述、Spearman)]
+       MT_NP   MT_D   MT_R     NP
+MT_NP  1.000  0.657  0.566  0.614
+MT_D   0.657  1.000  0.835  0.504
+MT_R   0.566  0.835  1.000  0.458
+NP     0.614  0.504  0.458  1.000
+
+[拡張の評価 MT_NP_ext(225件、記述、置換なし。比べる相手 NP_ext 0.557)]
+   config  auc_ext_all  auc_ext_main120  auc_ext_hold105  alpha_at_max
+MT_NP_ext       0.5308           0.5817           0.4799          0.83
+
+全体 138 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A093
