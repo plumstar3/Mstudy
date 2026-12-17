@@ -1,0 +1,26 @@
+A091(trial)  並列数 28  設定は plan_queue.md の Q-110
+
+==== 評価(置換 20 回、ブートストラップ 100 回) ====
+  120 件(多収 61)・27 集団・21 市町村。field_summaries と meta の並びが一致 True、欠測 0
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  [記述] 特徴量と y(Spearman 120件 / 層内の正規化順位の Pearson / 多収・低収の平均)、NP・rise_ev(A008)との Spearman
+    k: y +0.093 / 層内 +0.063(多収 0.3109、低収 0.2941)  NP -0.36  rise_ev +0.28
+    a0: y -0.000 / 層内 +0.044(多収 0.2310、低収 0.2384)  NP -0.09  rise_ev -0.04
+    a1: y +0.072 / 層内 -0.006(多収 0.1814、低収 0.1735)  NP +0.05  rise_ev -0.11
+    c: y +0.119 / 層内 +0.087(多収 0.0334、低収 0.0184)  NP +0.01  rise_ev -0.00
+    R2: y -0.003 / 層内 -0.059(多収 0.5828、低収 0.5892)  NP +0.03  rise_ev -0.08
+  段階39 の NP: 保存済みの結果を使う。乱数0の先頭10 fold の計算し直しが一致 True
+    確認 BK: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+  BK: 全体 AUC 0.442(q95 0.568、p = 0.8095)  bacc 0.490  W 0.455 / B 0.484  [4s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値)
+             config    auc  auc_null_q95  p_auc  n_perm      W      B     features     n   bacc  bacc_null_q95  p_bacc  W_null_q95    p_W  B_null_q95    p_B  coef_k  coef_a0  coef_a1  coef_c  coef_R2 above_q95
+NP(段階39、MiniRocket) 0.6522        0.5888 0.0050     200 0.6247 0.6672          NaN   NaN    NaN            NaN     NaN         NaN    NaN         NaN    NaN     NaN      NaN      NaN     NaN      NaN       NaN
+                 BK 0.4422        0.5680 0.8095      20 0.4545 0.4845 k+a0+a1+c+R2 120.0 0.4905         0.5446   0.619      0.6163 0.7619      0.5626 0.6667    0.04   0.1248   0.1552  0.2477  -0.1783     False
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+   BK − NP            -0.21             -0.1705     -0.296    -0.0706            0.0     100
+
+全体 10 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A091\trial
