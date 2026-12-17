@@ -1,0 +1,26 @@
+A092(trial)  並列数 28  設定は plan_queue.md の Q-114
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  学習に加えた105件側の件数: fold の平均 101.2(範囲 93〜105)、学習の件数 平均 197.2、学習とテストで重なる市町村 0
+  確認 置換は225件の市町村×年の中だけで並べ替える: True
+
+[NP_aug(主)]
+  乱数0: NP_aug 0.6265  bacc 0.6114  alpha 上限 0.99(置換 0.99)  学習し直し 0  [17s]
+
+[NP_ext(拡張の評価、記述)]
+  乱数0: NP_ext 225件 0.5577(テストの120件側 0.6148・105件側 0.4926)  alpha 上限 0.96  [2s]
+
+[まとめ]
+config    auc  seed_min  seed_max   bacc  alpha_at_max  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005  ext_auc_225  ext_auc_main120_side  ext_auc_hold105_side
+NP_aug 0.6265    0.6265    0.6265 0.6114          0.99    0.5840    0.6536    20.0     0.4956        0.5712 0.0476     0.0082     0.2328     True       0.5577                0.6148                0.4926
+    NP 0.6519    0.6519    0.6519 0.6095          0.52    0.6233    0.6642     NaN        NaN           NaN    NaN        NaN        NaN      NaN          NaN                   NaN                   NaN
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+   set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 NP_aug − NP          -0.0254              -0.036    -0.0628    -0.0084           0.02     100
+
+[拡張の評価 NP_ext(乱数の平均)] 225件 0.5577(乱数 0.5577〜0.5577)、テストの120件側 0.6148、105件側 0.4926、alpha 上限 0.96
+
+[OOF スコアの相関(記述)] Pearson 0.847、Spearman 0.858
+
+全体 19 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A092\trial
