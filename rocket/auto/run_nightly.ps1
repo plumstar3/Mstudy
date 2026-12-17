@@ -130,6 +130,7 @@ for ($i = 1; $i -le $maxRunsTonight; $i++) {
     if ($p.ExitCode -ne 0) { $failures++ } else { $failures = 0 }
     if ($failures -ge 2) { Log "STOP: claude の失敗が2回続いた"; break }
 }
+if ($i -gt $maxRunsTonight) { Log "STOP: MaxRuns $maxRunsTonight 回に達した" }
 
 # 止まった理由をセッションメモの末尾に書く(claude を使わない)
 $memo = Join-Path $AutoDir "sessions\$Night.md"

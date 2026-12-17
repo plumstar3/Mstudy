@@ -5,3 +5,4 @@ outputs/**/*.pkl
 outputs/**/*.npz
 data/**/*.pkl
 logs/
+venv_auto/
