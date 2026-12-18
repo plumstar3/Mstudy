@@ -1,0 +1,6 @@
+A095(check)  設定は plan_queue.md の Q-117
+  esig 1.0.0、roughpy 0.3.0
+  NP: esig との最大相対差(7窓・120件)1.14e-15
+  D: esig との最大相対差(7窓・120件)8.12e-16
+
+全体 1 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A095

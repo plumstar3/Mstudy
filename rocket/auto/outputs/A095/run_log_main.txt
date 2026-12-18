@@ -1,0 +1,34 @@
+A095(main)  設定は plan_queue.md の Q-117
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[SIG_NP](特徴量 (120, 840))
+  SIG_NP: 全体 AUC 0.4537  bacc 0.4913  alpha 上限 0.67・下限 0.00(置換の上限 0.89)  sklearn との最大相対差 1.5e-13  [50s]
+
+[SIG_D](特徴量 (120, 840))
+  SIG_D: 全体 AUC 0.4983  bacc 0.5086  alpha 上限 0.83・下限 0.00(置換の上限 0.92)  sklearn との最大相対差 1.1e-14  [42s]
+
+[まとめ]
+config    auc   bacc  alpha_at_max  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005
+SIG_NP 0.4537 0.4913         0.670    0.4705    0.4543  1000.0     0.5021        0.5804 0.8332     0.8088     0.8550    False
+ SIG_D 0.4983 0.5086         0.830    0.5257    0.4744  1000.0     0.4967        0.5778 0.4925     0.4616     0.5235    False
+    NP 0.6522 0.6089         0.549    0.6247    0.6663     NaN        NaN           NaN    NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+   set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 SIG_NP − NP          -0.1985             -0.1817    -0.2877    -0.0908         0.0005    2000
+主 120件  SIG_D − NP          -0.1540             -0.1430    -0.2778    -0.0107         0.0175    2000
+
+[OOF スコアの相関(記述、Spearman)]
+        SIG_NP  SIG_D     NP  MT_NP
+SIG_NP   1.000  0.054  0.337  0.362
+SIG_D    0.054  1.000 -0.164 -0.206
+NP       0.337 -0.164  1.000  0.614
+MT_NP    0.362 -0.206  0.614  1.000
+
+[拡張の評価 SIG_NP_ext(225件、記述、置換なし。比べる相手 NP_ext 0.557)]
+    config  auc_ext_all  auc_ext_main120  auc_ext_hold105  alpha_at_max
+SIG_NP_ext       0.4769           0.4754           0.4797          0.84
+
+全体 94 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A095
