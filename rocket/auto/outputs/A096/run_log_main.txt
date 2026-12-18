@@ -1,0 +1,37 @@
+A096(main)  設定は plan_queue.md の Q-118
+  確認 段階43 と段階39 の件の順・NP の値が一致
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[GAK_NP]
+  GAK_NP: カーネル 100 fold [22s]  σ 0.03264〜0.04321、学習 fold の非対角の SD 0.1137〜0.1628
+  GAK_NP: 全体 AUC 0.6244  bacc 0.5574  サポートベクター 平均 95.0 / 99  [44s]
+
+[GAK_N]
+  GAK_N: カーネル 100 fold [22s]  σ 0.04577〜0.05841、学習 fold の非対角の SD 0.1818〜0.2189
+  GAK_N: 全体 AUC 0.5944  bacc 0.5424  サポートベクター 平均 94.0 / 99  [39s]
+
+[まとめ]
+config    auc   bacc  W_pooled  B_pooled  n_sv_mean  sigma_mean  n_perm  null_mean  auc_null_q95     p  wilson_lo  wilson_hi p_lt_005
+GAK_NP 0.6244 0.5574    0.5969    0.6262      94.95      0.0368  1000.0     0.4992        0.5892 0.012     0.0069     0.0208     True
+ GAK_N 0.5944 0.5424    0.5701    0.6195      93.98      0.0507  1000.0     0.4994        0.5910 0.045     0.0338     0.0596     True
+    NP 0.6522 0.6089    0.6247    0.6663        NaN         NaN     NaN        NaN           NaN   NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 2000 回、ペア合算の差)]
+   set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 GAK_NP − NP          -0.0279             -0.0271    -0.1348     0.0834         0.3135    2000
+主 120件  GAK_N − NP          -0.0578             -0.0489    -0.1533     0.0479         0.1715    2000
+
+[OOF スコアの相関(記述、Spearman)]
+        GAK_NP  GAK_N     NP  MT_NP
+GAK_NP   1.000  0.823  0.552  0.329
+GAK_N    0.823  1.000  0.491  0.219
+NP       0.552  0.491  1.000  0.614
+MT_NP    0.329  0.219  0.614  1.000
+
+[拡張の評価 GAK_NP_ext(225件、記述、置換なし。比べる相手 NP_ext 0.557)] [37s]
+    config  auc_ext_all  auc_ext_main120  auc_ext_hold105
+GAK_NP_ext       0.5265           0.5663           0.4822
+
+全体 166 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A096
