@@ -1,0 +1,37 @@
+A098(main)  設定は plan_queue.md の Q-120
+  確認 段階43 と段階39 の件の順・NP の値が一致
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[MSD_NP]
+  MSD_NP: 全体 AUC 0.4850  bacc 0.4958  alpha 上限 0.83・下限 0.00(置換の上限 0.89)  s_tr 平均 0.01595  sklearn との最大相対差 1.9e-14  [54s]
+
+[MSD_N]
+  MSD_N: 全体 AUC 0.5040  bacc 0.4947  alpha 上限 0.81・下限 0.00(置換の上限 0.90)  s_tr 平均 0.01604  sklearn との最大相対差 5.6e-14  [43s]
+
+[まとめ]
+config    auc   bacc  alpha_at_max  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005
+MSD_NP 0.4850 0.4958         0.830    0.4667    0.5009  1000.0     0.4972        0.5811 0.5584     0.5275     0.5889    False
+ MSD_N 0.5040 0.4947         0.810    0.4861    0.5171  1000.0     0.4966        0.5775 0.4416     0.4111     0.4725    False
+    NP 0.6522 0.6089         0.549    0.6247    0.6663     NaN        NaN           NaN    NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 2000 回、ペア合算の差)]
+   set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 MSD_NP − NP          -0.1672              -0.160    -0.2531    -0.0734          0.000    2000
+主 120件  MSD_N − NP          -0.1482              -0.152    -0.2525    -0.0579          0.002    2000
+
+[OOF スコアの相関(記述、Spearman)]
+        MSD_NP  MSD_N     NP  MT_NP  GAK_NP  GAK_N
+MSD_NP   1.000  0.908  0.454  0.371   0.473  0.444
+MSD_N    0.908  1.000  0.532  0.403   0.528  0.534
+NP       0.454  0.532  1.000  0.614   0.552  0.491
+MT_NP    0.371  0.403  0.614  1.000   0.329  0.219
+GAK_NP   0.473  0.528  0.552  0.329   1.000  0.823
+GAK_N    0.444  0.534  0.491  0.219   0.823  1.000
+
+[拡張の評価 MSD_NP_ext(225件、記述、置換なし。比べる相手 NP_ext 0.557)] [2s]
+    config  auc_ext_all  auc_ext_main120  auc_ext_hold105  alpha_at_max
+MSD_NP_ext       0.4704           0.4731           0.4574           1.0
+
+全体 101 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A098
