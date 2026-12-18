@@ -1,0 +1,31 @@
+A097(trial)  設定は plan_queue.md の Q-119
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[TF_NP](特徴量 (120, 777)、有限でない値 35400 個)
+  TF_NP: 全体 AUC 0.4728  bacc 0.4987  alpha 上限 0.97・下限 0.00(置換の上限 0.90)  sklearn との最大相対差 4.3e-14  [8s]
+
+[TF_D](特徴量 (120, 777)、有限でない値 34205 個)
+  TF_D: 全体 AUC 0.3903  bacc 0.4953  alpha 上限 1.00・下限 0.00(置換の上限 0.95)  sklearn との最大相対差 3.1e-14  [1s]
+
+[まとめ]
+config    auc   bacc  alpha_at_max  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005
+ TF_NP 0.4728 0.4987         0.970    0.4826    0.5199    20.0     0.5036        0.5694 0.7619     0.5436     0.8958    False
+  TF_D 0.3903 0.4953         1.000    0.3639    0.4076    20.0     0.4979        0.5543 0.9524     0.7672     0.9918    False
+    NP 0.6522 0.6089         0.549    0.6247    0.6663     NaN        NaN           NaN    NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 100 回、ペア合算の差)]
+   set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 TF_NP − NP          -0.1795             -0.1694    -0.2530    -0.0970            0.0     100
+主 120件  TF_D − NP          -0.2620             -0.2508    -0.3411    -0.1707            0.0     100
+
+[OOF スコアの相関(記述、Spearman)]
+        TF_NP   TF_D     NP  MT_NP  GAK_NP
+TF_NP   1.000  0.643  0.419  0.443   0.314
+TF_D    0.643  1.000  0.079  0.102   0.229
+NP      0.419  0.079  1.000  0.614   0.552
+MT_NP   0.443  0.102  0.614  1.000   0.329
+GAK_NP  0.314  0.229  0.552  0.329   1.000
+
+全体 10 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A097\trial
