@@ -1,0 +1,36 @@
+A117(trial)  並列数 28  設定は plan_queue.md の Q-138
+  確認 (a) 件数 120・多収 61・段階41 の meta の順が段階39 と同じ: True
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 (c) 置換は市町村×年の中だけで並べ替える(全 20 回): True
+  記述: 全120件の層の中の (多収, 低収) の組 144 組(層 27 個)
+
+[PW_NP]
+    PW_NP 乱数0: 全体 AUC 0.5844 bacc 0.5054  alpha 上限 0.00 下限 1.00(置換の上限 0.00)  組の数 88〜136  sklearn との最大相対差 9.4e-11・学習し直し 0  [13s]
+  [PW_NP] 全体 AUC 0.5844、帰無: 平均 0.5076、95%点 0.5955、p 0.1905(Wilson [0.075, 0.406])
+
+[PW_D]
+    PW_D 乱数0: 全体 AUC 0.5130 bacc 0.5012  alpha 上限 0.00 下限 1.00(置換の上限 0.00)  組の数 88〜136  sklearn との最大相対差 6.7e-11・学習し直し 0  [4s]
+  [PW_D] 全体 AUC 0.5130、帰無: 平均 0.4881、95%点 0.5765、p 0.4286(Wilson [0.241, 0.639])
+
+[まとめ](W・B は記述、bacc はしきい値0 で参考)
+      config    auc  W_pooled  B_pooled  seed_min  seed_max  bacc_ref  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005  alpha_at_max  alpha_at_min
+NP(段階39、保存値) 0.6519    0.6233    0.6642       NaN       NaN       NaN     NaN        NaN           NaN    NaN        NaN        NaN      NaN           NaN           NaN
+       PW_NP 0.5844    0.6010    0.5900    0.5844    0.5844    0.5054    20.0     0.5076        0.5955 0.1905     0.0750     0.4057    False           0.0           1.0
+        PW_D 0.5130    0.4812    0.5457    0.5130    0.5130    0.5012    20.0     0.4881        0.5765 0.4286     0.2411     0.6391    False           0.0           1.0
+
+[差(市町村単位のクラスターブートストラップ 100 回、ペア合算の差)]
+   set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件   PW_NP − NP          -0.0676             -0.0464    -0.1213     0.0176           0.07     100
+主 120件    PW_D − NP          -0.1389             -0.1280    -0.2447    -0.0439           0.00     100
+主 120件 PW_NP − PW_D           0.0714              0.0816     0.0152     0.1548           0.99     100
+
+[OOF スコアの相関(記述、Spearman)]
+           NP  PW_NP   PW_D  MIL_GB  TDA_NP
+NP      1.000  0.289  0.342   0.616   0.493
+PW_NP   0.289  1.000  0.376   0.213   0.154
+PW_D    0.342  0.376  1.000   0.240   0.222
+MIL_GB  0.616  0.213  0.240   1.000   0.454
+TDA_NP  0.493  0.154  0.222   0.454   1.000
+
+全体 18 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A117\trial
