@@ -1,0 +1,24 @@
+A114 --part build  2026-12-19 22:19:21  設定は plan_queue.md の Q-135(確定)
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 120件: 書き写したイベントの関数の特徴量・袋が A108 の build_instances と完全一致 True(1257 個)
+  確認 105件の窓の切り出しが段階47 の holdout_meta と同じ順・件数 True(105 件)、theta_ext の一致 True
+  確認 105件: 組み立て直した NP が段階47 の X_NP_holdout.npy と完全一致 True
+  105件のイベント 1106 個。袋ごと 平均 10.53、範囲 6〜15、0個の袋 0(120件は平均 10.47)
+  [TDA_NP 120件] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP 120件] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+  確認 分割 0〜19 の最初の fold で A108 の MIL_GB・A110 の TDA_NP の保存スコアを再現 True・True
+  NP: 乱数 0〜9 の MiniRocket を120件で学習(14 秒)、alpha が上限の割合 0.0。段階47 の mr_scores_NP.npy と一致 True(差の最大 0.00e+00)
+  [TDA_NP 105件] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP 105件] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+
+[105件のスコアの相関(Spearman、ラベルなし、記述)]
+           NP  MIL_GB  TDA_NP   ENS3
+NP      1.000   0.326   0.590  0.808
+MIL_GB  0.326   1.000   0.382  0.740
+TDA_NP  0.590   0.382   1.000  0.737
+ENS3    0.808   0.740   0.737  1.000
+  書き出し: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A114\scores_holdout.csv ほか
+
+全体 14 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A114
