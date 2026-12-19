@@ -1,0 +1,46 @@
+A101(trial)  並列数 28  設定は plan_queue.md の Q-112
+
+==== 評価(乱数 [0]、置換 20 回、ブートストラップ 100 回) ====
+  入力の形: DIU3 (120, 3, 59)、AMP1 (120, 1, 59)
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 NP の乱数0 の先頭10 fold の AUC が保存値と一致: True
+  確認 NC_N の乱数0 の先頭10 fold の AUC が保存値と一致: True
+  確認 DIU3 の特徴量 fold 0: 学習 (99, 9996)・テスト (21, 9996)、有限 True
+
+[DIU3: [夜の減少, 昼の減少, 日の中の振れ幅] の3チャンネル(MiniRocketMultivariate、1時間データ)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 1、先頭10 fold の NaN 0・inf 0
+    確認 DIU3 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数0: 全体 AUC 0.620 bacc 0.553  W 0.643  B 0.628  X 0.626  alpha 上限 0.39(学習し直した組 0)
+  DIU3 all_auc 0.620(q95 0.597, p=0.048)  all_bacc 0.553(q95 0.576, p=0.190)  W 0.643(q95 0.622, p=0.048)  B 0.628(q95 0.588, p=0.048)  X 0.626  [6s]
+
+[AMP1: 日の中の振れ幅 AMPd だけ(MiniRocket、1時間データ)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 2、先頭10 fold の NaN 0・inf 0
+    確認 AMP1 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数0: 全体 AUC 0.605 bacc 0.566  W 0.615  B 0.626  X 0.607  alpha 上限 0.84(学習し直した組 0)
+  AMP1 all_auc 0.605(q95 0.579, p=0.048)  all_bacc 0.566(q95 0.557, p=0.095)  W 0.615(q95 0.619, p=0.190)  B 0.626(q95 0.576, p=0.048)  X 0.607  [4s]
+
+[全体 AUC のまとめ](NP は段階39、NC_N は A027 の保存値。置換回数は n_perm)
+config   n  n_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95  p_auc   bacc  bacc_null_q95  p_bacc  alpha_at_max  above_q95
+    NP 120       10     200 0.6522    0.6453    0.6568     0.4986        0.5888 0.0050 0.6089         0.5582  0.0050         0.549       True
+  NC_N 120       10    1000 0.6071    0.6054    0.6086     0.5004        0.5951 0.0330 0.5926         0.5652  0.0110         0.905       True
+  DIU3 120        1      20 0.6200    0.6200    0.6200     0.5105        0.5965 0.0476 0.5534         0.5762  0.1905         0.390       True
+  AMP1 120        1      20 0.6052    0.6052    0.6052     0.5169        0.5790 0.0476 0.5664         0.5566  0.0952         0.840       True
+
+[差(市町村単位のクラスターブートストラップ 100 回)]
+   set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件   DIU3 − NP          -0.0319             -0.0157    -0.0991     0.0540           0.32     100
+主 120件 DIU3 − NC_N           0.0146              0.0136    -0.0431     0.0787           0.66     100
+主 120件   AMP1 − NP          -0.0467             -0.0298    -0.1096     0.0505           0.20     100
+主 120件 DIU3 − AMP1           0.0148              0.0141    -0.0430     0.0567           0.73     100
+
+[地域内 W・地域間 B(記述)]
+config      W      B  q95_W  q95_B    p_W    p_B
+    NP 0.6247 0.6672 0.6133 0.5994 0.0299 0.0050
+  NC_N 0.6242 0.6012 0.6092 0.5932 0.0370 0.0370
+  DIU3 0.6427 0.6278 0.6220 0.5884 0.0476 0.0476
+  AMP1 0.6146 0.6255 0.6187 0.5757 0.1905 0.0476
+
+[OOF スコアの Spearman(乱数・繰り返しの平均、記述)] DIU3~NP 0.524  DIU3~NC_N 0.719  AMP1~NP 0.483  DIU3~AMP1 0.760
+
+全体 21 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A101\trial

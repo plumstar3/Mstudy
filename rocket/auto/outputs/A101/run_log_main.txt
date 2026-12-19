@@ -1,0 +1,82 @@
+A101(main)  並列数 28  設定は plan_queue.md の Q-112
+
+==== 評価(乱数 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]、置換 1000 回、ブートストラップ 2000 回) ====
+  入力の形: DIU3 (120, 3, 59)、AMP1 (120, 1, 59)
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 NP の乱数0 の先頭10 fold の AUC が保存値と一致: True
+  確認 NC_N の乱数0 の先頭10 fold の AUC が保存値と一致: True
+  確認 DIU3 の特徴量 fold 0: 学習 (99, 9996)・テスト (21, 9996)、有限 True
+
+[DIU3: [夜の減少, 昼の減少, 日の中の振れ幅] の3チャンネル(MiniRocketMultivariate、1時間データ)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 1、先頭10 fold の NaN 0・inf 0
+    確認 DIU3 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数0: 全体 AUC 0.620 bacc 0.553  W 0.643  B 0.628  X 0.626  alpha 上限 0.39(学習し直した組 0)
+    確認 DIU3 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数1: 全体 AUC 0.621 bacc 0.550  W 0.636  B 0.632  X 0.622  alpha 上限 0.55(学習し直した組 0)
+    確認 DIU3 乱数2: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数2: 全体 AUC 0.627 bacc 0.556  W 0.655  B 0.631  X 0.626  alpha 上限 0.45(学習し直した組 0)
+    確認 DIU3 乱数3: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数3: 全体 AUC 0.631 bacc 0.550  W 0.649  B 0.634  X 0.630  alpha 上限 0.29(学習し直した組 1)
+    確認 DIU3 乱数4: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数4: 全体 AUC 0.633 bacc 0.564  W 0.659  B 0.637  X 0.636  alpha 上限 0.27(学習し直した組 0)
+    確認 DIU3 乱数5: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数5: 全体 AUC 0.620 bacc 0.545  W 0.630  B 0.633  X 0.620  alpha 上限 0.53(学習し直した組 0)
+    確認 DIU3 乱数6: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数6: 全体 AUC 0.631 bacc 0.569  W 0.651  B 0.641  X 0.633  alpha 上限 0.32(学習し直した組 0)
+    確認 DIU3 乱数7: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数7: 全体 AUC 0.634 bacc 0.559  W 0.657  B 0.637  X 0.632  alpha 上限 0.40(学習し直した組 0)
+    確認 DIU3 乱数8: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数8: 全体 AUC 0.619 bacc 0.556  W 0.637  B 0.624  X 0.620  alpha 上限 0.42(学習し直した組 1)
+    確認 DIU3 乱数9: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    DIU3 乱数9: 全体 AUC 0.628 bacc 0.552  W 0.646  B 0.637  X 0.625  alpha 上限 0.33(学習し直した組 0)
+  DIU3 all_auc 0.626(q95 0.587, p=0.009)  all_bacc 0.555(q95 0.559, p=0.059)  W 0.646(q95 0.608, p=0.016)  B 0.633(q95 0.580, p=0.005)  X 0.627  [70s]
+
+[AMP1: 日の中の振れ幅 AMPd だけ(MiniRocket、1時間データ)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 2、先頭10 fold の NaN 0・inf 0
+    確認 AMP1 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数0: 全体 AUC 0.605 bacc 0.566  W 0.615  B 0.626  X 0.607  alpha 上限 0.84(学習し直した組 0)
+    確認 AMP1 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数1: 全体 AUC 0.607 bacc 0.563  W 0.619  B 0.625  X 0.608  alpha 上限 0.82(学習し直した組 0)
+    確認 AMP1 乱数2: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数2: 全体 AUC 0.607 bacc 0.567  W 0.615  B 0.623  X 0.608  alpha 上限 0.82(学習し直した組 0)
+    確認 AMP1 乱数3: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数3: 全体 AUC 0.606 bacc 0.568  W 0.618  B 0.623  X 0.609  alpha 上限 0.84(学習し直した組 0)
+    確認 AMP1 乱数4: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数4: 全体 AUC 0.607 bacc 0.566  W 0.614  B 0.623  X 0.608  alpha 上限 0.82(学習し直した組 0)
+    確認 AMP1 乱数5: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数5: 全体 AUC 0.607 bacc 0.569  W 0.614  B 0.622  X 0.608  alpha 上限 0.82(学習し直した組 0)
+    確認 AMP1 乱数6: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数6: 全体 AUC 0.608 bacc 0.565  W 0.617  B 0.625  X 0.609  alpha 上限 0.81(学習し直した組 0)
+    確認 AMP1 乱数7: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数7: 全体 AUC 0.606 bacc 0.563  W 0.618  B 0.622  X 0.609  alpha 上限 0.82(学習し直した組 0)
+    確認 AMP1 乱数8: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数8: 全体 AUC 0.608 bacc 0.569  W 0.616  B 0.623  X 0.607  alpha 上限 0.82(学習し直した組 0)
+    確認 AMP1 乱数9: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    AMP1 乱数9: 全体 AUC 0.608 bacc 0.570  W 0.615  B 0.626  X 0.609  alpha 上限 0.83(学習し直した組 0)
+  AMP1 all_auc 0.607(q95 0.588, p=0.019)  all_bacc 0.567(q95 0.560, p=0.032)  W 0.616(q95 0.609, p=0.041)  B 0.624(q95 0.581, p=0.005)  X 0.608  [63s]
+
+[全体 AUC のまとめ](NP は段階39、NC_N は A027 の保存値。置換回数は n_perm)
+config   n  n_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95  p_auc   bacc  bacc_null_q95  p_bacc  alpha_at_max  above_q95
+    NP 120       10     200 0.6522    0.6453    0.6568     0.4986        0.5888  0.005 0.6089         0.5582  0.0050         0.549       True
+  NC_N 120       10    1000 0.6071    0.6054    0.6086     0.5004        0.5951  0.033 0.5926         0.5652  0.0110         0.905       True
+  DIU3 120       10    1000 0.6264    0.6194    0.6338     0.5003        0.5866  0.009 0.5554         0.5591  0.0589         0.395       True
+  AMP1 120       10    1000 0.6070    0.6052    0.6084     0.5012        0.5882  0.019 0.5667         0.5596  0.0320         0.824       True
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+   set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件   DIU3 − NP          -0.0258             -0.0136    -0.0919     0.0552         0.3415    2000
+主 120件 DIU3 − NC_N           0.0194              0.0143    -0.0447     0.0853         0.7055    2000
+主 120件   AMP1 − NP          -0.0452             -0.0305    -0.1122     0.0492         0.2275    2000
+主 120件 DIU3 − AMP1           0.0194              0.0169    -0.0293     0.0551         0.7730    2000
+
+[地域内 W・地域間 B(記述)]
+config      W      B  q95_W  q95_B    p_W   p_B
+    NP 0.6247 0.6672 0.6133 0.5994 0.0299 0.005
+  NC_N 0.6242 0.6012 0.6092 0.5932 0.0370 0.037
+  DIU3 0.6463 0.6333 0.6080 0.5795 0.0160 0.005
+  AMP1 0.6159 0.6238 0.6091 0.5813 0.0410 0.005
+
+[OOF スコアの Spearman(乱数・繰り返しの平均、記述)] DIU3~NP 0.521  DIU3~NC_N 0.703  AMP1~NP 0.478  DIU3~AMP1 0.772
+
+全体 144 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A101\
