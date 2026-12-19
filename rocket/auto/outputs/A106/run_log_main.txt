@@ -1,0 +1,79 @@
+A106(main)  並列数 28  設定は plan_queue.md の Q-127
+
+==== 評価(乱数 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]、置換 1000 回、ブートストラップ 2000 回) ====
+  入力の形: NPP2 (120, 2, 59)、PR1 (120, 1, 59)
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 NP の乱数0 の先頭10 fold の AUC が保存値と一致: True
+  学習 fold ごとの係数 c: 0.01159〜0.01307
+  確認 NPP2 の特徴量 fold 0: 学習 (99, 9996)・テスト (21, 9996)、有限 True
+
+[NPP2: [NP, c × log1p(降水)] の2チャンネル(MiniRocketMultivariate、c は学習 fold で決める)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 0、先頭10 fold の NaN 0・inf 0
+    確認 NPP2 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数0: 全体 AUC 0.651 bacc 0.613  W 0.636  B 0.666  X 0.635  alpha 上限 0.76(学習し直した組 0)
+    確認 NPP2 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数1: 全体 AUC 0.644 bacc 0.595  W 0.626  B 0.666  X 0.627  alpha 上限 0.78(学習し直した組 0)
+    確認 NPP2 乱数2: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数2: 全体 AUC 0.645 bacc 0.612  W 0.634  B 0.664  X 0.632  alpha 上限 0.80(学習し直した組 0)
+    確認 NPP2 乱数3: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数3: 全体 AUC 0.634 bacc 0.596  W 0.633  B 0.645  X 0.619  alpha 上限 0.88(学習し直した組 0)
+    確認 NPP2 乱数4: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数4: 全体 AUC 0.646 bacc 0.614  W 0.623  B 0.658  X 0.635  alpha 上限 0.83(学習し直した組 0)
+    確認 NPP2 乱数5: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数5: 全体 AUC 0.638 bacc 0.609  W 0.622  B 0.659  X 0.623  alpha 上限 0.84(学習し直した組 0)
+    確認 NPP2 乱数6: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数6: 全体 AUC 0.632 bacc 0.602  W 0.616  B 0.652  X 0.620  alpha 上限 0.82(学習し直した組 0)
+    確認 NPP2 乱数7: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数7: 全体 AUC 0.647 bacc 0.615  W 0.641  B 0.670  X 0.632  alpha 上限 0.71(学習し直した組 0)
+    確認 NPP2 乱数8: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数8: 全体 AUC 0.638 bacc 0.607  W 0.629  B 0.659  X 0.624  alpha 上限 0.84(学習し直した組 0)
+    確認 NPP2 乱数9: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    NPP2 乱数9: 全体 AUC 0.638 bacc 0.595  W 0.620  B 0.654  X 0.623  alpha 上限 0.81(学習し直した組 0)
+  NPP2 all_auc 0.641(q95 0.585, p=0.002)  all_bacc 0.606(q95 0.555, p=0.001)  W 0.628(q95 0.611, p=0.022)  B 0.659(q95 0.588, p=0.001)  X 0.627  [71s]
+
+[PR1: log1p(降水)だけ(MiniRocket)]  120 件
+    特徴量(乱数0、fold 0 の 120 件 × 9996 列): 全件で同じ値の列 0、先頭10 fold の NaN 0・inf 0
+    確認 PR1 乱数0: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数0: 全体 AUC 0.548 bacc 0.550  W 0.524  B 0.563  X 0.540  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数1: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数1: 全体 AUC 0.547 bacc 0.548  W 0.524  B 0.561  X 0.541  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数2: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数2: 全体 AUC 0.549 bacc 0.551  W 0.525  B 0.561  X 0.543  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数3: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数3: 全体 AUC 0.554 bacc 0.549  W 0.532  B 0.566  X 0.545  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数4: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数4: 全体 AUC 0.550 bacc 0.554  W 0.533  B 0.561  X 0.543  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数5: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数5: 全体 AUC 0.552 bacc 0.554  W 0.538  B 0.564  X 0.543  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数6: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数6: 全体 AUC 0.553 bacc 0.547  W 0.536  B 0.565  X 0.540  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数7: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数7: 全体 AUC 0.550 bacc 0.544  W 0.526  B 0.563  X 0.545  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数8: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数8: 全体 AUC 0.554 bacc 0.556  W 0.535  B 0.564  X 0.545  alpha 上限 1.00(学習し直した組 99000)
+    確認 PR1 乱数9: fold の AUC・bacc が sklearn と一致 True・True、W+B+X = fold の AUC True
+    PR1 乱数9: 全体 AUC 0.551 bacc 0.553  W 0.528  B 0.565  X 0.542  alpha 上限 1.00(学習し直した組 99000)
+  PR1 all_auc 0.551(q95 0.564, p=0.093)  all_bacc 0.551(q95 0.537, p=0.010)  W 0.530(q95 0.599, p=0.312)  B 0.563(q95 0.561, p=0.041)  X 0.543  [2586s]
+
+[全体 AUC のまとめ](NP は段階39 の保存値。置換回数は n_perm)
+config   n  n_seeds  n_perm    auc  seed_min  seed_max  null_mean  auc_null_q95  p_auc   bacc  bacc_null_q95  p_bacc  alpha_at_max  above_q95
+    NP 120       10     200 0.6522    0.6453    0.6568     0.4986        0.5888 0.0050 0.6089         0.5582   0.005         0.549       True
+  NPP2 120       10    1000 0.6411    0.6316    0.6507     0.4984        0.5854 0.0020 0.6057         0.5554   0.001         0.807       True
+   PR1 120       10    1000 0.5509    0.5470    0.5541     0.4950        0.5644 0.0929 0.5506         0.5367   0.010         1.000      False
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+   set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件  NPP2 − NP          -0.0111             -0.0074    -0.0434     0.0240         0.3205    2000
+主 120件 NPP2 − PR1           0.0903              0.0901     0.0106     0.1801         0.9880    2000
+主 120件   PR1 − NP          -0.1014             -0.0976    -0.2069    -0.0016         0.0225    2000
+
+[地域内 W・地域間 B(記述)]
+config      W      B  q95_W  q95_B    p_W   p_B
+    NP 0.6247 0.6672 0.6133 0.5994 0.0299 0.005
+  NPP2 0.6281 0.6593 0.6108 0.5881 0.0220 0.001
+   PR1 0.5301 0.5635 0.5990 0.5611 0.3117 0.041
+
+[OOF スコアの Spearman(乱数・繰り返しの平均、記述)] NPP2~NP 0.822  NPP2~PR1 0.476  PR1~NP 0.226
+
+全体 2664 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A106\

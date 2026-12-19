@@ -1,0 +1,12 @@
+A106(prep)  並列数 28  設定は plan_queue.md の Q-127
+
+==== 入力の作成と確認 ====
+  降水 APCPRA: 範囲 0.00〜287.00 mm、負の値 0、≥ 1 mm の日の割合 0.489、件ごとの和の中央値 439.8 mm
+  NP の SD 0.01595、log1p(P) の SD 1.2992、全120件での係数 c 0.01228(参考。本番は学習 fold で決める)
+  日ごとの相関 NP と log1p(P) +0.213(同じ日)、NP(t) と log1p(P(t−1)) -0.068
+  [チャンネルの記述(件ごとの平均の多収 / 低収の平均は記述)]
+channel  mean_hi  mean_lo      sd
+log1p_P  1.16432  1.13924 1.29921
+     NP -0.00742 -0.00735 0.01595
+
+全体 0 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A106\
