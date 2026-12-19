@@ -1,0 +1,24 @@
+A104(main)  設定は plan_queue.md の Q-125
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 保存した分割・入力・ラベルが venv_rocket の make_splits・段階39 と一致
+  CNN_NP: 全体 AUC 0.5827  bacc 0.5591  学習 AUC 0.991  最後の学習損失 0.075(置換 0.090)
+
+[まとめ]
+config    auc   bacc  W_pooled  B_pooled  train_auc_mean  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005
+CNN_NP 0.5827 0.5591    0.5837    0.6064          0.9907   200.0     0.4968        0.5652 0.0249     0.0106      0.057     True
+    NP 0.6522 0.6089    0.6247    0.6663             NaN     NaN        NaN           NaN    NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 2000 回、ペア合算の差)]
+   set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 CNN_NP − NP          -0.0695             -0.0593    -0.1262    -0.0075          0.012    2000
+  fold の AUC: 平均 0.5827、SD 0.1117
+
+[OOF スコアの相関(記述、Spearman。繰り返しで平均したスコアどうし)]
+        CNN_NP     NP  GAK_NP  MT_NP
+CNN_NP   1.000  0.567   0.370  0.346
+NP       0.567  1.000   0.552  0.614
+GAK_NP   0.370  0.552   1.000  0.329
+MT_NP    0.346  0.614   0.329  1.000
+
+全体 13 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A104

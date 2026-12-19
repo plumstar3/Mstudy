@@ -1,0 +1,4 @@
+A104(train_201)  設定は plan_queue.md の Q-125
+  100 fold、行 0〜200、新しく学習した fold 87(1 fold 中央値 670 秒)  [2469s]
+
+全体 2470 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A104

@@ -1,0 +1,5 @@
+A104(splits)  設定は plan_queue.md の Q-125
+  確認 置換は市町村×年の中だけで並べ替える: True
+  分割 100 fold、ラベルの行 1001(0 行目が本物)
+
+全体 1 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A104
