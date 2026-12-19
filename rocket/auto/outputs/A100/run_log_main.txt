@@ -1,0 +1,43 @@
+A100(main)  並列数 28  設定は plan_queue.md の Q-122
+  件数 120(多収 61)・27 集団
+  GAK_NP_sp0: カーネル 100 fold [22s]  σ 0.03264〜0.04321、学習 fold の非対角の SD 0.1137〜0.1628
+  GAK_NP_sp0: 全体 AUC 0.6244  bacc 0.5574  サポートベクター 平均 95.0 / 99  [8s]
+  確認 分割 0〜19 の GAK_NP: 0.6244(A096 の保存値 0.6244、差 +0.00000)
+  分割(主 120件(分割の乱数 20〜39)): 100 fold、テスト件数 9〜53、テストの多収の割合 0.41〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 分割 0〜19 と同じテスト fold の数(同じ繰り返し番号どうし): 0 / 100
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[GAK_NP](主、分割 20〜39)
+  GAK_NP_sp20: カーネル 100 fold [22s]  σ 0.03267〜0.04123、学習 fold の非対角の SD 0.1263〜0.1612
+  GAK_NP_sp20: 全体 AUC 0.6249  bacc 0.5577  サポートベクター 平均 95.1 / 98  [39s]
+
+[NP](比べる相手、同じ分割、置換なし)
+    NP_sp20 乱数0: 全体 AUC 0.6500 bacc 0.6152  alpha 上限 0.61(置換 nan)  sklearn との最大相対差 6.9e-12・学習し直し 0  [5s]
+    NP_sp20 乱数1: 全体 AUC 0.6521 bacc 0.6200  alpha 上限 0.63(置換 nan)  sklearn との最大相対差 5.2e-12・学習し直し 0  [3s]
+    NP_sp20 乱数2: 全体 AUC 0.6527 bacc 0.6166  alpha 上限 0.64(置換 nan)  sklearn との最大相対差 8.3e-12・学習し直し 0  [3s]
+    NP_sp20 乱数3: 全体 AUC 0.6570 bacc 0.6192  alpha 上限 0.61(置換 nan)  sklearn との最大相対差 7.0e-12・学習し直し 0  [3s]
+    NP_sp20 乱数4: 全体 AUC 0.6545 bacc 0.6120  alpha 上限 0.61(置換 nan)  sklearn との最大相対差 5.9e-12・学習し直し 0  [3s]
+    NP_sp20 乱数5: 全体 AUC 0.6544 bacc 0.6136  alpha 上限 0.63(置換 nan)  sklearn との最大相対差 5.3e-12・学習し直し 0  [3s]
+    NP_sp20 乱数6: 全体 AUC 0.6495 bacc 0.6083  alpha 上限 0.59(置換 nan)  sklearn との最大相対差 4.8e-12・学習し直し 0  [3s]
+    NP_sp20 乱数7: 全体 AUC 0.6555 bacc 0.6169  alpha 上限 0.65(置換 nan)  sklearn との最大相対差 6.5e-12・学習し直し 0  [3s]
+    NP_sp20 乱数8: 全体 AUC 0.6508 bacc 0.6167  alpha 上限 0.61(置換 nan)  sklearn との最大相対差 5.6e-12・学習し直し 0  [3s]
+    NP_sp20 乱数9: 全体 AUC 0.6496 bacc 0.6157  alpha 上限 0.59(置換 nan)  sklearn との最大相対差 6.2e-12・学習し直し 0  [3s]
+
+[まとめ]
+config  split_seed0    auc   bacc  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95     p  wilson_lo  wilson_hi p_lt_005  n_sv_mean  sigma_mean  seed_min  seed_max  alpha_at_max
+GAK_NP           20 0.6249 0.5577    0.6017    0.6203  1000.0     0.4971        0.5881 0.012     0.0069     0.0208     True      95.06      0.0368       NaN       NaN           NaN
+    NP           20 0.6526 0.6154    0.6182    0.6578     NaN        NaN           NaN   NaN        NaN        NaN      NaN        NaN         NaN    0.6495     0.657         0.617
+
+[差(市町村単位のクラスターブートストラップ 2000 回、ペア合算の差)]
+             set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件(分割 20〜39) GAK_NP − NP          -0.0277              -0.025    -0.1296      0.077          0.328    2000
+
+[OOF スコアの相関(記述、Spearman)]
+             GAK_NP_sp20  NP_sp20  GAK_NP_sp0  NP_sp0
+GAK_NP_sp20        1.000    0.584       0.972   0.576
+NP_sp20            0.584    1.000       0.544   0.987
+GAK_NP_sp0         0.972    0.544       1.000   0.552
+NP_sp0             0.576    0.987       0.552   1.000
+
+全体 121 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A100
