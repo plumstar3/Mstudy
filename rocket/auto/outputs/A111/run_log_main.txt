@@ -1,0 +1,34 @@
+A111(main)  並列数 28  設定は plan_queue.md の Q-132
+  確認 (a) 件数 120・多収 61: True
+  [TDA_NP] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+  確認 特徴量が A110 の保存値と一致(最大の差 4.44e-16)
+  確認 (b) 分割 0〜19 の TDA_NP: 0.6463(A110 の保存値 0.6463、差 +0.00000)
+  確認 (c) A100 の NP: tag True、AUC 0.6526(A100 の summary 0.6526)
+  分割(主 120件(分割の乱数 20〜39)): 100 fold、テスト件数 9〜53、テストの多収の割合 0.41〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 分割 0〜19 と同じテスト fold の数(同じ番号どうし): 0 / 100
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[TDA_NP](主、分割 20〜39)計算 10 秒(並列 28、0 は途中結果の読み込み)
+  全体 AUC 0.6374  bacc 0.5914  fold の AUC の SD 0.0968
+  帰無: 平均 0.5026、95%点 0.6080、p 0.0200(Wilson [0.013, 0.031])
+
+[まとめ]
+config  split_seed0    auc  W_pooled  B_pooled   bacc  n_perm  null_mean  auc_null_q95    p  wilson_lo  wilson_hi p_lt_005
+TDA_NP           20 0.6374    0.6552    0.6585 0.5914  1000.0     0.5026         0.608 0.02      0.013     0.0307     True
+    NP           20 0.6526    0.6182    0.6578 0.6154     NaN        NaN           NaN  NaN        NaN        NaN      NaN
+
+[差(市町村単位のクラスターブートストラップ 2000 回、ペア合算の差)]
+             set  comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件(分割 20〜39) TDA_NP − NP          -0.0152              0.0082    -0.1023     0.0913          0.582    2000
+
+[OOF スコアの相関(記述、Spearman)]
+             TDA_NP_sp20  NP_sp20  TDA_NP_sp0  NP_sp0  MIL_GB_sp20
+TDA_NP_sp20        1.000    0.485       0.991   0.482        0.482
+NP_sp20            0.485    1.000       0.496   0.987        0.631
+TDA_NP_sp0         0.991    0.496       1.000   0.496        0.481
+NP_sp0             0.482    0.987       0.496   1.000        0.626
+MIL_GB_sp20        0.482    0.631       0.481   0.626        1.000
+
+全体 52 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A111
