@@ -1,0 +1,61 @@
+A112  設定は plan_queue.md の Q-133(新しい学習・p なし)
+  確認 (a) 件数 120・多収 61: True
+  確認 (b) 分割 0〜19 NP      計算し直し 0.6522 保存値 0.6522  True
+  確認 (b) 分割 0〜19 MIL_GB  計算し直し 0.6464 保存値 0.6464  True
+  確認 (b) 分割 0〜19 TDA_NP  計算し直し 0.6463 保存値 0.6463  True
+  確認 (b) 分割 20〜39 NP      計算し直し 0.6526 保存値 0.6530  True
+  確認 (b) 分割 20〜39 MIL_GB  計算し直し 0.6486 保存値 0.6490  True
+  確認 (b) 分割 20〜39 TDA_NP  計算し直し 0.6374 保存値 0.6370  True
+
+[主の3手法の OOF スコアの Spearman(A103 の方法)]
+           NP  MIL_GB  TDA_NP
+NP      1.000   0.534   0.448
+MIL_GB  0.534   1.000   0.400
+TDA_NP  0.448   0.400   1.000
+[クラスの中の相関(参考)]
+           NP  MIL_GB  TDA_NP
+NP      1.000   0.517   0.405
+MIL_GB  0.517   1.000   0.334
+TDA_NP  0.405   0.334   1.000
+
+[主: NP・MIL_GB・TDA_NP の組と3つ組の見込み(等しい重み、Spearman)]
+               combo  mean_corr_s  pred_eq_s  pred_opt_s  pred_eq_w  realized_sp0  realized_sp20  realized_minus_pred_sp0
+NP + MIL_GB + TDA_NP       0.4610     0.6829      0.6830     0.6867        0.6898         0.6870                   0.0070
+         NP + TDA_NP       0.4484     0.6738      0.6739     0.6763        0.6726         0.6800                  -0.0012
+     MIL_GB + TDA_NP       0.4005     0.6732      0.6732     0.6771        0.6798         0.6727                   0.0066
+         NP + MIL_GB       0.5341     0.6693      0.6694     0.6702        0.6690         0.6652                  -0.0002
+
+[記述2: 実現した平均の AUC(fold の中で z 化、置換なし・p なし)]
+ split_seed0                combo  k  realized_auc  gain_vs_NP_same_split
+           0                   NP  1        0.6522                 0.0000
+           0               MIL_GB  1        0.6464                -0.0058
+           0               TDA_NP  1        0.6463                -0.0059
+           0          NP + MIL_GB  2        0.6690                 0.0168
+           0          NP + TDA_NP  2        0.6726                 0.0204
+           0      MIL_GB + TDA_NP  2        0.6798                 0.0276
+           0 NP + MIL_GB + TDA_NP  3        0.6898                 0.0376
+          20                   NP  1        0.6526                 0.0000
+          20               MIL_GB  1        0.6486                -0.0040
+          20               TDA_NP  1        0.6374                -0.0152
+          20          NP + MIL_GB  2        0.6652                 0.0126
+          20          NP + TDA_NP  2        0.6800                 0.0274
+          20      MIL_GB + TDA_NP  2        0.6727                 0.0201
+          20 NP + MIL_GB + TDA_NP  3        0.6870                 0.0344
+
+  3つ組の見込み 0.6829(基準 0.6722)、実現 分割0〜19 0.6898・20〜39 0.6870 → 読み方 1
+
+[記述1: MIL_GB か TDA_NP を含む組 27・3つ組 169]
+  見込み ≥ 0.672: 66(NP_S を含む 27、含まない 39)
+  NP_S を含まない上位10:
+                     combo  mean_corr_s  pred_eq_s  pred_opt_s  pred_eq_w
+   NP_rk + MIL_GB + TDA_NP       0.4411     0.6871      0.6874     0.6919
+  GAK_NP + MIL_GB + TDA_NP       0.3306     0.6838      0.6844     0.6894
+   NP_rk + GAK_NP + TDA_NP       0.3870     0.6833      0.6850     0.6870
+ NP_rk + NC_Npost + TDA_NP       0.4112     0.6831      0.6848     0.6865
+      NP + MIL_GB + TDA_NP       0.4610     0.6829      0.6830     0.6867
+NC_Npost + MIL_GB + TDA_NP       0.3765     0.6815      0.6820     0.6844
+ NP_rk + NC_Npost + MIL_GB       0.4446     0.6802      0.6810     0.6825
+GAK_NP + NC_Npost + TDA_NP       0.2976     0.6800      0.6809     0.6832
+            NP_rk + TDA_NP       0.4133     0.6793      0.6797     0.6821
+     NP_rk + DIU3 + TDA_NP       0.4402     0.6792      0.6823     0.6823
+  最適な重み(Spearman)の最大(NP_S を含まない): 0.6874(NP_rk + MIL_GB + TDA_NP)
