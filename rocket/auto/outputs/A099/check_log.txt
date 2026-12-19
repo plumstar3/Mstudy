@@ -1,0 +1,26 @@
+A091 BK      auc=ok p=ok alpha=skip d_fold=ok d_pool=ok lo=ok hi=ok rho=skip(計算のみ)  | rho計算 0.106  半幅 0.127
+A092 NP_aug  auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.859  半幅 0.031
+A093 MT_NP   auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.614  半幅 0.067
+A093 MT_D    auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.504  半幅 0.069
+A093 MT_R    auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.458  半幅 0.080
+A094 TS_NP   auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.777  半幅 0.046
+A095 SIG_NP  auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.337  半幅 0.098
+A095 SIG_D   auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 -0.164  半幅 0.134
+A096 GAK_NP  auc=ok p=ok alpha=skip d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.552  半幅 0.109
+A096 GAK_N   auc=ok p=ok alpha=skip d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.491  半幅 0.101
+A097 TF_NP   auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.419  半幅 0.074
+A097 TF_D    auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.079  半幅 0.082
+A098 MSD_NP  auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.454  半幅 0.090
+A098 MSD_N   auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.532  半幅 0.097
+A044 NP_reg  auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=skip  | rho計算 nan  半幅 0.041
+A044 NP_rk   auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=skip  | rho計算 nan  半幅 0.028
+A053 NP_ens  auc=ok p=ok alpha=skip d_fold=ok d_pool=ok lo=ok hi=ok rho=skip  | rho計算 nan  半幅 0.003
+A055 NP_pcU  auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=skip  | rho計算 nan  半幅 0.012
+A066 LS2     auc=ok p=ok alpha=ok d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.616  半幅 0.067
+A066 LSsum   auc=ok p=ok alpha=skip d_fold=ok d_pool=ok lo=ok hi=ok rho=ok  | rho計算 0.604  半幅 0.064
+
+照合の数: {'ok': 150, 'round': 0, 'NG': 0, 'skip': 10}
+依頼以降14設定: 区間が0より上 0・0を含む 3・0より下 11
+全20行: 区間が0より上 0・0を含む 9・0より下 11
+高次元 + Ridge(SIG・TF・MSD)6設定: AUC 0.390〜0.504、alpha 上限 0.67〜1.00
+alpha の上限の割合と AUC の Spearman(alpha のある 15 行、記述): -0.581
