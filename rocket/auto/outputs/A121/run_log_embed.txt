@@ -1,0 +1,9 @@
+A121(embed)  設定は plan_queue.md の Q-142
+  torch 2.16.0+cpu、chronos-forecasting 3.0.0、transformers 5.27.1、スレッド 20
+  重み amazon/chronos-bolt-small、パラメータ数 47,718,016、d_model 512、パッチ 16、REG True、context_length 2048
+  確認 (a) 段階43 と段階39 の件の順・NP の値が一致、120件・多収61
+  NP: 入力 (120, 59) → 埋め込み (120, 1024)、観測パッチ数 [np.int64(4)]、列の標準偏差 0 の列 0、1件ずつとの最大差 3.0e-07、件どうしの相関の中央値 0.795  [0.5s]
+  D: 入力 (120, 59) → 埋め込み (120, 1024)、観測パッチ数 [np.int64(4)]、列の標準偏差 0 の列 0、1件ずつとの最大差 2.4e-07、件どうしの相関の中央値 0.769  [0.7s]
+  確認 (b) 決定的・有限、(c) 1件ずつとバッチが一致
+
+全体 15 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A121

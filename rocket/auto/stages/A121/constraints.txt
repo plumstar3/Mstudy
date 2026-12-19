@@ -1,0 +1,7 @@
+torch==2.16.0+cpu
+numpy==2.5.4
+pandas==3.0.6
+scikit-learn==1.5.1
+scipy==1.18.1
+numba==0.68.0
+sktime==1.2.0

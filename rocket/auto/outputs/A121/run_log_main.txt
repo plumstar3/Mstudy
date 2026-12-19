@@ -1,0 +1,34 @@
+A121(main)  設定は plan_queue.md の Q-142
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+  確認 置換は市町村×年の中だけで並べ替える: True
+
+[CB_NP](埋め込み (120, 1024))
+  CB_NP: 全体 AUC 0.5763  bacc 0.5267  alpha 上限 0.44・下限 0.00(置換の上限 0.88)  sklearn との最大相対差 2.0e-14  [50s]
+
+[CB_D](埋め込み (120, 1024))
+  CB_D: 全体 AUC 0.4989  bacc 0.5046  alpha 上限 0.97・下限 0.00(置換の上限 0.90)  sklearn との最大相対差 7.9e-15  [43s]
+  参照 MT_NP(A093)の保存 AUC 0.5941、スコア (1, 20, 120)、帰無 (1000, 2)
+
+[まとめ]
+config    auc   bacc  alpha_at_max  W_pooled  B_pooled  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi p_lt_005
+ CB_NP 0.5763 0.5267         0.440    0.5608    0.5912  1000.0     0.5147        0.6113 0.1648     0.1431     0.1891    False
+  CB_D 0.4989 0.5046         0.970    0.4312    0.5289  1000.0     0.5105        0.6068 0.5764     0.5456     0.6067    False
+    NP 0.6522 0.6089         0.549    0.6247    0.6663     NaN        NaN           NaN    NaN        NaN        NaN      NaN
+
+[参考 max-T(MT_NP・CB_NP の2設定、同じ置換 1000 回)] {'CB_NP': 0.21478521478521478, 'MT_NP': 0.13686313686313686}  帰無の相関 0.324
+
+[差(市町村単位のクラスターブートストラップ 2000 回)]
+   set    comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件    CB_NP − NP          -0.0759             -0.0696    -0.1740     0.0314         0.0865    2000
+主 120件     CB_D − NP          -0.1534             -0.1456    -0.2380    -0.0595         0.0000    2000
+主 120件 CB_NP − MT_NP          -0.0178             -0.0113    -0.0887     0.0582         0.3835    2000
+
+[OOF スコアの相関(記述、Spearman)]
+       CB_NP   CB_D     NP  MT_NP
+CB_NP  1.000  0.683  0.457  0.605
+CB_D   0.683  1.000  0.294  0.462
+NP     0.457  0.294  1.000  0.614
+MT_NP  0.605  0.462  0.614  1.000
+
+全体 95 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A121
