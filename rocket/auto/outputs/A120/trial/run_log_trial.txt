@@ -1,0 +1,56 @@
+A120(trial)  設定は plan_queue.md の Q-141
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (a) 件数 120・多収 61: True
+  加えた特徴量の要約(ラベルなし)
+        gap_prev   gap_next  dsum_prev  dsum_next
+count  1257.0000  1257.0000  1257.0000  1257.0000
+mean      3.5402     3.7224    -0.0377    -0.0379
+std       2.8743     2.7485     0.0415     0.0407
+min       0.0000     1.0000    -0.2170    -0.2040
+25%       2.0000     2.0000    -0.0536    -0.0539
+50%       3.0000     3.0000    -0.0233    -0.0238
+75%       4.0000     5.0000    -0.0076    -0.0081
+max      25.0000    25.0000     0.0000     0.0000
+  分割(主 120件): 100 fold、テスト件数 10〜41、テストの多収の割合 0.43〜0.60、片方のクラスだけの fold 0
+  確認 学習とテストで市町村が重ならない: True
+
+[MIL_GB_recheck] 計算 5 秒(並列 28)
+  確認 (d) MIL_GB の再計算 0.646406、A108 の保存値 0.646406、一致 True
+
+[MIL_GBC] 計算 4 秒(並列 28)
+  全体 AUC 0.6535  bacc 0.5982
+  帰無: 平均 0.5082、95%点 0.5646、p 0.0476(Wilson [0.008, 0.233])
+
+[まとめ]
+ config    auc   bacc  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  p_lt_005  W_pooled  B_pooled
+MIL_GBC 0.6535 0.5982      20     0.5082        0.5646 0.0476     0.0082     0.2328      True    0.6337    0.6693
+
+[参考: 全120件の MIL_GBC の置換重要度(学習データの上)]
+  feature  importance_mean  importance_sd
+     rise           0.0198         0.0043
+       d1           0.1117         0.0086
+       d2           0.0568         0.0066
+       d3           0.0235         0.0047
+   n_post           0.0000         0.0000
+    t_end           0.0150         0.0022
+ rain_len           0.0194         0.0048
+ gap_prev           0.0141         0.0023
+ gap_next           0.0031         0.0010
+dsum_prev           0.0530         0.0062
+dsum_next           0.0617         0.0088
+
+[差(市町村単位のクラスターブートストラップ 100 回、ペア合算の差)]
+   set       comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件     MIL_GBC − NP           0.0013              0.0149    -0.0318     0.0545           0.74     100
+主 120件 MIL_GBC − MIL_GB           0.0071              0.0162    -0.0351     0.0645           0.74     100
+
+[OOF スコアの相関(記述、Spearman)]
+            NP  MIL_GB  MIL_GBC
+NP       1.000   0.611    0.727
+MIL_GB   0.611   1.000    0.848
+MIL_GBC  0.727   0.848    1.000
+
+全体 11 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A120\trial
