@@ -1,0 +1,60 @@
+A128(trial)  並列数 28  2026-12-22 22:03:24  設定は plan_queue.md の Q-149
+  確認 (a) 225件・多収114・形 (225, 1, 59)・120件 → 105件の順: True(多収 114)
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 105件の窓の切り出しが段階47 の holdout_meta と同じ順・件数 True(105 件)、theta_ext の一致 True
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (c) 120件の順が段階39 と同じ True、theta True、イベント・袋・NP が A108 と一致 True、105件の順・NP が A092 と一致 True、t_start / t_end が A108 と一致 True、文脈の4列が2つの実装・A120 と一致 True
+  イベント 120件側 1257 個・105件側 1106 個、イベント0個の件 0
+  [TDA_NP 225件] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP 225件] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+  分割: 100 fold、テストの件数 平均 45.0(うち120件側 24.0)、学習とテストで重なる市町村 0
+  確認 (d) 置換は市町村×年の中だけ(全 20 回): True。一度でも動く件 217 / 225
+  [ext] NP
+    NP 乱数0: 20 秒(0 は途中結果の読み込み)、alpha 上限 0.96
+  [ext] MIL_GB・TDA_NP
+    MIL_GB_ext: 5 秒(0 は途中結果の読み込み)
+    TDA_NP_ext: 0 秒(0 は途中結果の読み込み)
+  [ext] z 化で SD = 0 だった行(fold × 行 × 手法、z = 0 にした数): 0
+    MIL_GBC_ext: 5 秒(0 は途中結果の読み込み)
+  計算 34 秒
+  確認 (b) NP_x の乱数ごとの AUC が A092 の NP_ext と一致: True(差の最大 0.00e+00)
+
+[まとめ(拡張の評価 225件)]
+   config  main120_auc_saved   main120_src  ext_auc  seed_min  seed_max  ext_bacc  ext_test_main120_side  ext_test_hold105_side  W_pooled  B_pooled  alpha_at_max  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  p_lt_005
+     NP_x              0.652          段階39   0.5577    0.5577    0.5577    0.5464                 0.6148                 0.4926    0.5604    0.5665          0.96      20     0.5138        0.5675 0.1429     0.0486     0.3522     False
+ MIL_GB_x              0.646          A108   0.5653    0.5653    0.5653    0.5359                 0.6235                 0.4985    0.5728    0.5657           NaN      20     0.5194        0.5652 0.0952     0.0258     0.2951     False
+MIL_GBC_x              0.654          A120   0.5860    0.5860    0.5860    0.5606                 0.6275                 0.5253    0.6057    0.5806           NaN      20     0.5204        0.5515 0.0476     0.0082     0.2328      True
+ TDA_NP_x              0.646          A110   0.5109    0.5109    0.5109    0.5111                 0.5615                 0.4704    0.5295    0.5069           NaN      20     0.5218        0.6097 0.6190     0.4040     0.7957     False
+   ENS3_x              0.687 A113、分割 40〜59   0.5594    0.5594    0.5594    0.5374                 0.6315                 0.4695    0.5731    0.5593           NaN      20     0.5253        0.5808 0.1905     0.0750     0.4057     False
+
+[参考] 5設定の同じ置換の帰無の最大値による single-step max-T: 最高 MIL_GBC_x 0.5860 → p 0.1429。帰無の AUC の相関
+            NP  MIL_GB  MIL_GBC  TDA_NP   ENS3
+NP       1.000  -0.221    0.209   0.589  0.829
+MIL_GB  -0.221   1.000    0.748  -0.341  0.005
+MIL_GBC  0.209   0.748    1.000  -0.134  0.251
+TDA_NP   0.589  -0.341   -0.134   1.000  0.828
+ENS3     0.829   0.005    0.251   0.828  1.000
+
+[差(市町村単位のクラスターブートストラップ 100 回、ペア合算)]
+    set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+拡張 225件  MIL_GB − NP           0.0076              0.0139    -0.0406     0.0689           0.77     100
+拡張 225件 MIL_GBC − NP           0.0283              0.0341    -0.0195     0.0771           0.92     100
+拡張 225件  TDA_NP − NP          -0.0468             -0.0462    -0.1072     0.0032           0.04     100
+拡張 225件    ENS3 − NP           0.0017              0.0034    -0.0372     0.0348           0.61     100
+
+[OOF スコアの相関(記述、Spearman)]
+            NP  MIL_GB  MIL_GBC  TDA_NP   ENS3
+NP       1.000   0.460    0.599   0.220  0.753
+MIL_GB   0.460   1.000    0.837   0.388  0.801
+MIL_GBC  0.599   0.837    1.000   0.363  0.796
+TDA_NP   0.220   0.388    0.363   1.000  0.653
+ENS3     0.753   0.801    0.796   0.653  1.000
+
+[判定] 読み方2: p < 0.05 は ['MIL_GBC_x']、NP との差の区間はどれも0を含む → 順位は決まらない
+
+全体 36 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A128\trial
