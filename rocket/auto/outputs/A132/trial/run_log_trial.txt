@@ -1,0 +1,47 @@
+A132(trial)  numpy 2.5.4  2026-12-24 00:01:51  設定は plan_queue.md の Q-155
+  確認 主 の学習とテストの市町村の重なり0(全 100 fold): True
+  確認 拡張 の学習とテストの市町村の重なり0(全 100 fold): True
+  確認 主 の置換は市町村×年の中だけ(全 20 回): True
+  確認 拡張 の置換は市町村×年の中だけ(全 20 回): True
+
+[主 120件]
+    HY_NP: dilation [1, 2, 4]、特徴量 3072、定数の列 0
+    HY_NP 乱数0: 全体 AUC 0.4648 bacc 0.4699  alpha 上限 0.97(置換 1.00)  sklearn との最大相対差 5.5e-14・学習し直し 0  [9s]
+
+[拡張 225件]
+    HY_NP_x: dilation [1, 2, 4]、特徴量 3072、定数の列 0
+    HY_NP_x 乱数0: 全体 AUC 0.4726 bacc 0.4763  alpha 上限 1.00(置換 1.00)  sklearn との最大相対差 6.7e-14・学習し直し 0  [3s]
+
+[まとめ(p は補正前、置換は市町村×年の中)]
+                        0        1
+eval               主 120件  拡張 225件
+config              HY_NP  HY_NP_x
+auc                0.4648   0.4726
+seed_min           0.4648   0.4726
+seed_max           0.4648   0.4726
+bacc               0.4699   0.4763
+null_mean          0.4856   0.4842
+null_q95           0.5499   0.5196
+p                  0.7619   0.5714
+wilson_lo          0.5436   0.3609
+wilson_hi          0.8958   0.7589
+p_lt_005            False    False
+n_perm                 20       20
+alpha_at_max         0.97      1.0
+alpha_at_max_perm  0.9985    0.999
+HY_main120_side       NaN   0.4798
+NPx_main120_side      NaN   0.6148
+HY_hold105_side       NaN   0.4766
+NPx_hold105_side      NaN   0.4926
+  NP(段階39、乱数 0〜0)の保存済み AUC 0.6519、拡張の NP_x(A128) 0.5577
+
+[差(市町村単位のクラスターブートストラップ 100 回、ペア合算)]
+    set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+ 主 120件 HY_NP − NP          -0.1871             -0.1790    -0.2788    -0.0792            0.0     100
+拡張 225件 HY_NP − NP          -0.0851             -0.0889    -0.1552    -0.0285            0.0     100
+
+[OOF スコアの相関(Spearman、記述)] 主 HY と NP 0.251、拡張 HY_x と NP_x 0.351
+
+[判定] 読み方3: 既定値の Hydra 単体では偶然以上と言えない(HY_NP p 0.7619、HY − NP の区間 [-0.279, -0.079])
+
+全体 13 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A132\trial

@@ -1,0 +1,65 @@
+A132(main)  numpy 2.5.4  2026-12-24 00:02:09  設定は plan_queue.md の Q-155
+  確認 主 の学習とテストの市町村の重なり0(全 100 fold): True
+  確認 拡張 の学習とテストの市町村の重なり0(全 100 fold): True
+  確認 主 の置換は市町村×年の中だけ(全 1000 回): True
+  確認 拡張 の置換は市町村×年の中だけ(全 1000 回): True
+
+[主 120件]
+    HY_NP: dilation [1, 2, 4]、特徴量 3072、定数の列 0
+    HY_NP 乱数0: 全体 AUC 0.4648 bacc 0.4699  alpha 上限 0.97(置換 0.98)  sklearn との最大相対差 5.5e-14・学習し直し 0  [51s]
+    HY_NP 乱数1: 全体 AUC 0.4529 bacc 0.4704  alpha 上限 0.99(置換 0.98)  sklearn との最大相対差 7.3e-14・学習し直し 0  [44s]
+    HY_NP 乱数2: 全体 AUC 0.4794 bacc 0.4819  alpha 上限 0.94(置換 0.98)  sklearn との最大相対差 6.6e-14・学習し直し 0  [43s]
+    HY_NP 乱数3: 全体 AUC 0.4633 bacc 0.4836  alpha 上限 0.97(置換 0.98)  sklearn との最大相対差 4.7e-14・学習し直し 0  [44s]
+    HY_NP 乱数4: 全体 AUC 0.4480 bacc 0.4640  alpha 上限 0.98(置換 0.98)  sklearn との最大相対差 5.9e-14・学習し直し 0  [44s]
+    HY_NP 乱数5: 全体 AUC 0.4760 bacc 0.4805  alpha 上限 0.93(置換 0.98)  sklearn との最大相対差 6.9e-14・学習し直し 0  [44s]
+    HY_NP 乱数6: 全体 AUC 0.4569 bacc 0.4697  alpha 上限 0.97(置換 0.98)  sklearn との最大相対差 5.3e-14・学習し直し 0  [44s]
+    HY_NP 乱数7: 全体 AUC 0.4686 bacc 0.4741  alpha 上限 0.91(置換 0.98)  sklearn との最大相対差 7.3e-14・学習し直し 0  [44s]
+    HY_NP 乱数8: 全体 AUC 0.4453 bacc 0.4640  alpha 上限 1.00(置換 0.98)  sklearn との最大相対差 4.8e-14・学習し直し 0  [44s]
+    HY_NP 乱数9: 全体 AUC 0.4873 bacc 0.4804  alpha 上限 0.89(置換 0.98)  sklearn との最大相対差 5.5e-14・学習し直し 0  [44s]
+
+[拡張 225件]
+    HY_NP_x: dilation [1, 2, 4]、特徴量 3072、定数の列 0
+    HY_NP_x 乱数0: 全体 AUC 0.4726 bacc 0.4763  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 6.7e-14・学習し直し 0  [67s]
+    HY_NP_x 乱数1: 全体 AUC 0.4657 bacc 0.4748  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 3.6e-14・学習し直し 0  [66s]
+    HY_NP_x 乱数2: 全体 AUC 0.4663 bacc 0.4711  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 3.4e-14・学習し直し 0  [66s]
+    HY_NP_x 乱数3: 全体 AUC 0.4619 bacc 0.4768  alpha 上限 1.00(置換 1.00)  sklearn との最大相対差 3.7e-14・学習し直し 0  [66s]
+    HY_NP_x 乱数4: 全体 AUC 0.4608 bacc 0.4779  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 5.0e-14・学習し直し 0  [67s]
+    HY_NP_x 乱数5: 全体 AUC 0.4711 bacc 0.4776  alpha 上限 0.99(置換 0.99)  sklearn との最大相対差 5.7e-14・学習し直し 0  [66s]
+    HY_NP_x 乱数6: 全体 AUC 0.4550 bacc 0.4726  alpha 上限 1.00(置換 1.00)  sklearn との最大相対差 3.8e-14・学習し直し 0  [66s]
+    HY_NP_x 乱数7: 全体 AUC 0.4598 bacc 0.4783  alpha 上限 1.00(置換 1.00)  sklearn との最大相対差 3.7e-14・学習し直し 0  [66s]
+    HY_NP_x 乱数8: 全体 AUC 0.4540 bacc 0.4737  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 4.0e-14・学習し直し 0  [66s]
+    HY_NP_x 乱数9: 全体 AUC 0.4706 bacc 0.4791  alpha 上限 1.00(置換 0.99)  sklearn との最大相対差 4.0e-14・学習し直し 0  [66s]
+
+[まとめ(p は補正前、置換は市町村×年の中)]
+                        0        1
+eval               主 120件  拡張 225件
+config              HY_NP  HY_NP_x
+auc                0.4642   0.4638
+seed_min           0.4453    0.454
+seed_max           0.4873   0.4726
+bacc               0.4738   0.4758
+null_mean          0.4972   0.4994
+null_q95           0.5809   0.5608
+p                  0.7133   0.8242
+wilson_lo          0.6845   0.7994
+wilson_hi          0.7405   0.8465
+p_lt_005            False    False
+n_perm               1000     1000
+alpha_at_max        0.955    0.999
+alpha_at_max_perm  0.9826   0.9947
+HY_main120_side       NaN   0.4726
+NPx_main120_side      NaN    0.614
+HY_hold105_side       NaN   0.4658
+NPx_hold105_side      NaN   0.4919
+  NP(段階39、乱数 0〜9)の保存済み AUC 0.6522、拡張の NP_x(A128) 0.5570
+
+[差(市町村単位のクラスターブートストラップ 2000 回、ペア合算)]
+    set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+ 主 120件 HY_NP − NP          -0.1880             -0.1797    -0.2747    -0.0878          0.000    2000
+拡張 225件 HY_NP − NP          -0.0932             -0.0951    -0.1554    -0.0369          0.002    2000
+
+[OOF スコアの相関(Spearman、記述)] 主 HY と NP 0.277、拡張 HY_x と NP_x 0.336
+
+[判定] 読み方3: 既定値の Hydra 単体では偶然以上と言えない(HY_NP p 0.7133、HY − NP の区間 [-0.275, -0.088])
+
+全体 1111 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A132
