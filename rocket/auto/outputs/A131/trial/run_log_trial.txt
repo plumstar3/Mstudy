@@ -1,0 +1,38 @@
+A131(trial)  sktime 1.2.0  2026-12-23 22:47:38  設定は plan_queue.md の Q-152
+  確認 主 の学習とテストの市町村の重なり0(全 100 fold): True
+  確認 拡張 の学習とテストの市町村の重なり0(全 100 fold): True
+  主の観測: 25 fold 0.5845・判定の25 fold 0.5845  [14s]
+  拡張の観測: 25 fold 0.5098・判定の25 fold 0.5098  [12s]
+  確認 主 の置換は市町村×年の中だけ(全 2 回): True
+    主 置換 2/2  直近の平均 0.484  [14s]
+  確認 拡張 の置換は市町村×年の中だけ(全 2 回): True
+    拡張 置換 2/2  直近の平均 0.485  [28s]
+
+[まとめ(判定は最初の25 fold・置換200回の p。auc_all は記述)]
+                         0          1
+eval                主 120件    拡張 225件
+config             RISE_NP  RISE_NP_x
+auc_judge_25fold    0.5845     0.5098
+auc_all             0.5845     0.5098
+null_mean           0.4845     0.4854
+null_q95            0.5179     0.5141
+p                   0.3333     0.6667
+wilson_lo           0.0453     0.1594
+wilson_hi           0.8406     0.9547
+p_lt_005             False      False
+n_perm                   2          2
+RISE_main120_side      NaN     0.5512
+NPx_main120_side       NaN     0.6264
+RISE_hold105_side      NaN     0.4619
+NPx_hold105_side       NaN     0.4964
+  NP(段階39、乱数0)の保存済み AUC 0.6519、拡張の NP_x(A128 乱数0) 0.5634
+
+[差(市町村単位のクラスターブートストラップ 100 回、ペア合算)]
+   set   comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 RISE_NP − NP          -0.0675             -0.0281    -0.1167     0.0535           0.29     100
+
+[OOF スコアの相関(Spearman、記述)] RISE と NP 0.639
+
+[判定] 読み方3: 既定値の RISE では偶然以上と言えない(RISE_NP p 0.3333、RISE − NP の区間 [-0.117, +0.054])
+
+全体 68 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A131\trial
