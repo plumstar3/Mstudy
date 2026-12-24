@@ -1,0 +1,64 @@
+A136(trial)  2026-12-24 22:57:18  設定は plan_queue.md の Q-158
+  確認 主 の学習とテストの市町村の重なり0(全 100 fold): True
+  確認 拡張 の学習とテストの市町村の重なり0(全 100 fold): True
+  確認 主 の置換は市町村×年の中だけ(全 20 回): True
+  確認 拡張 の置換は市町村×年の中だけ(全 20 回): True
+
+[主 120件] BKNL
+
+[BKNL] 途中結果を読み込んだ
+
+[拡張 225件] BKNL_x
+
+[BKNL_x] 途中結果を読み込んだ
+
+[記述、置換なし] 線形の版(A091 の形)を拡張の225件で
+
+[BK_x] 途中結果を読み込んだ
+
+[BK] 途中結果を読み込んだ
+  確認 主の線形の版が A091 の scores_BK.npy と一致 True(決定関数の最大差 3.1e-03・Spearman 0.999999、fold の AUC の最大差 1.2e-02・平均の差 +2.0e-04、AUC 0.4424、A091 0.442。A091 は sklearn の既定の tol で解いた)
+
+[まとめ(p は補正前、置換は市町村×年の中)]
+                        0        1
+eval               主 120件  拡張 225件
+config               BKNL   BKNL_x
+auc                0.5447   0.4899
+seed_min           0.5447   0.4899
+seed_max           0.5447   0.4899
+bacc               0.5258   0.4915
+null_mean          0.4723   0.4898
+null_q95           0.5178   0.5618
+p                  0.0476   0.5238
+wilson_lo          0.0082   0.3195
+wilson_hi          0.2328   0.7205
+p_lt_005             True    False
+n_perm                 20       20
+alpha_at_max          NaN      NaN
+alpha_at_max_perm     NaN      NaN
+W                  0.5719    0.475
+B                  0.5379   0.4912
+main120_side          NaN    0.508
+hold105_side          NaN   0.4856
+  記述: 線形の版 主 BK 0.4424、拡張 BK_x 0.4240
+  NP(段階39)の保存済み AUC 0.6522、拡張の NP_x(A128) 0.5570
+
+[差(市町村単位のクラスターブートストラップ 100 回、ペア合算)]
+    set comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+ 主 120件  BKNL − NP          -0.1075             -0.0916    -0.2078    -0.0041           0.02     100
+ 主 120件  BKNL − BK           0.1023              0.0787     0.0130     0.1627           0.99     100
+拡張 225件  BKNL − NP          -0.0671             -0.0692    -0.1416    -0.0103           0.02     100
+拡張 225件  BKNL − BK           0.0659              0.0580     0.0012     0.1171           0.98     100
+  OOF スコアの NP との Spearman(主、記述) -0.063
+
+[記述、主 120件]
+feature  within_rank_r  mean_high  mean_low  coef_mean
+     kd        -0.0168     0.4907    0.4840     0.3156
+   ke_n         0.0218     0.0726    0.0696     0.2017
+   a0_n         0.1378     0.0926    0.0702     0.2808
+   a1_n         0.2695     0.1288    0.0954     0.0717
+ fc_rel        -0.0405     0.4656    0.5092    -0.1764
+     R2        -0.0441     0.6953    0.7292    -0.4038
+[判定] BKNL: 読み方2(p 0.0476、BKNL − NP の区間 [-0.208, -0.004])
+
+全体 1 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A136\trial
