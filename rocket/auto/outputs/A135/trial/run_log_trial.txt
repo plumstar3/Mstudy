@@ -1,0 +1,110 @@
+A135(trial)  numpy 2.5.4  2026-12-24 22:19:12  設定は plan_queue.md の Q-157
+  確認 主 の学習とテストの市町村の重なり0(全 100 fold): True
+  確認 拡張 の学習とテストの市町村の重なり0(全 100 fold): True
+
+[確認: 変換の再現]
+  確認 ESN_rm_NP 乱数0 を Ridge の器で: 0.493491(保存値 0.493491) 一致 True
+  確認 HY_NP 乱数0 を Ridge の器で: 0.464785(保存値 0.464785) 一致 True
+
+[変換(ラベルを使わない)]
+  特徴量の数 ESN 5700・HY 3072(乱数 0〜0)
+  確認 ESN_pca 主 の置換は市町村×年の中だけ(全 20 回): True
+  確認 ESN_pca 拡張 の置換は市町村×年の中だけ(全 20 回): True
+
+[主 120件] ESN_pca
+    ESN_pca 乱数0: 全体 AUC 0.4436 bacc 0.4746  主成分20の説明分散 0.662  sklearn との最大相対差 1.0e-06・Newton 最大 8 回  [2s]
+
+[拡張 225件] ESN_pca
+    ESN_pca_x 乱数0: 全体 AUC 0.4944 bacc 0.4926  主成分20の説明分散 0.558  sklearn との最大相対差 9.1e-07・Newton 最大 8 回  [4s]
+  確認 HY_pca 主 の置換は市町村×年の中だけ(全 20 回): True
+  確認 HY_pca 拡張 の置換は市町村×年の中だけ(全 20 回): True
+
+[主 120件] HY_pca
+    HY_pca 乱数0: 全体 AUC 0.4926 bacc 0.4815  主成分20の説明分散 0.723  sklearn との最大相対差 5.8e-07・Newton 最大 7 回  [1s]
+
+[拡張 225件] HY_pca
+    HY_pca_x 乱数0: 全体 AUC 0.5050 bacc 0.4945  主成分20の説明分散 0.678  sklearn との最大相対差 3.0e-07・Newton 最大 7 回  [2s]
+
+[器の対照 NP_pca(観測のみ)]
+    NP_pca 乱数0: 全体 AUC 0.6028  主成分20の説明分散 0.860  sklearn との最大相対差 6.4e-08  [10s]
+
+[まとめ(p は補正前、置換は市町村×年の中)]
+                         0          1       2         3                  4
+eval                主 120件    拡張 225件  主 120件   拡張 225件             主 120件
+config             ESN_pca  ESN_pca_x  HY_pca  HY_pca_x  NP_pca(器の対照、置換なし)
+auc                 0.4436     0.4944  0.4926     0.505             0.6028
+seed_min            0.4436     0.4944  0.4926     0.505             0.6028
+seed_max            0.4436     0.4944  0.4926     0.505             0.6028
+bacc                0.4746     0.4926  0.4815    0.4945                NaN
+null_mean           0.5082     0.5042  0.4779    0.5059                NaN
+null_q95            0.5997     0.5537  0.5428    0.5582                NaN
+p                   0.9048     0.5714  0.4762    0.4762                NaN
+wilson_lo           0.7049     0.3609  0.2795    0.2795                NaN
+wilson_hi           0.9742     0.7589  0.6805    0.6805                NaN
+p_lt_005             False      False   False     False                NaN
+n_perm                20.0       20.0    20.0      20.0                NaN
+alpha_at_max           NaN        NaN     NaN       NaN                NaN
+alpha_at_max_perm      NaN        NaN     NaN       NaN                NaN
+main120_side           NaN     0.4953     NaN    0.5055                NaN
+hold105_side           NaN     0.4881     NaN    0.5142                NaN
+
+[差(市町村単位のクラスターブートストラップ 100 回、ペア合算。拡張の「NP」は A128 の NP_x)]
+    set          comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+ 主 120件        ESN_pca − NP          -0.2083             -0.1908    -0.2683    -0.1026           0.00     100
+ 主 120件         HY_pca − NP          -0.1593             -0.1507    -0.2420    -0.0784           0.00     100
+ 主 120件 ESN_pca − ESN_rm_NP          -0.0499             -0.0393    -0.0958     0.0124           0.09     100
+ 主 120件      HY_pca − HY_NP           0.0278              0.0283    -0.0319     0.1009           0.84     100
+ 主 120件         NP_pca − NP          -0.0491             -0.0514    -0.0932    -0.0252           0.00     100
+拡張 225件        ESN_pca − NP          -0.0633             -0.0591    -0.1361     0.0298           0.09     100
+拡張 225件         HY_pca − NP          -0.0527             -0.0545    -0.1172     0.0080           0.05     100
+拡張 225件 ESN_pca − ESN_rm_NP          -0.0224             -0.0136    -0.0433     0.0155           0.20     100
+拡張 225件      HY_pca − HY_NP           0.0323              0.0343    -0.0015     0.0767           0.96     100
+
+[OOF スコアの相関(主、Spearman、記述)]
+ config  rho_vs_NP  rho_vs_ridge_version
+ESN_pca      0.447                 0.743
+ HY_pca      0.364                 0.672
+
+[依頼以降の高次元 → Ridge の設定の alpha の張り付きと AUC(保存済みの summary.csv、記述)]
+stage    eval       config   auc     p  alpha_at_max  alpha_at_max_perm
+ A092  主 120件       NP_aug 0.626 0.005         0.998                NaN
+ A092  主 120件           NP 0.652   NaN         0.549                NaN
+ A093  主 120件        MT_NP 0.594 0.047         0.480                NaN
+ A093  主 120件         MT_D 0.559 0.140         0.700                NaN
+ A093  主 120件         MT_R 0.563 0.146         0.780                NaN
+ A093  主 120件           NP 0.652   NaN         0.549                NaN
+ A094  主 120件        TS_NP 0.579 0.063         0.630                NaN
+ A094  主 120件           NP 0.652   NaN         0.549                NaN
+ A095  主 120件       SIG_NP 0.454 0.833         0.670                NaN
+ A095  主 120件        SIG_D 0.498 0.493         0.830                NaN
+ A095  主 120件           NP 0.652   NaN         0.549                NaN
+ A097  主 120件        TF_NP 0.473 0.716         0.970                NaN
+ A097  主 120件         TF_D 0.390 0.970         1.000                NaN
+ A097  主 120件           NP 0.652   NaN         0.549                NaN
+ A098  主 120件       MSD_NP 0.485 0.558         0.830                NaN
+ A098  主 120件        MSD_N 0.504 0.442         0.810                NaN
+ A098  主 120件           NP 0.652   NaN         0.549                NaN
+ A100  主 120件       GAK_NP 0.625 0.012           NaN                NaN
+ A100  主 120件           NP 0.653   NaN         0.617                NaN
+ A113  主 120件         ENS3 0.687 0.001           NaN                NaN
+ A113  主 120件           NP 0.641 0.006         0.594                NaN
+ A113  主 120件       MIL_GB 0.663 0.002           NaN                NaN
+ A113  主 120件       TDA_NP 0.631 0.031           NaN                NaN
+ A117  主 120件 NP(段階39、保存値) 0.652   NaN           NaN                NaN
+ A117  主 120件        PW_NP 0.589 0.057         0.000                NaN
+ A117  主 120件         PW_D 0.517 0.379         0.000                NaN
+ A121  主 120件        CB_NP 0.576 0.165         0.440                NaN
+ A121  主 120件         CB_D 0.499 0.576         0.970                NaN
+ A121  主 120件           NP 0.652   NaN         0.549                NaN
+ A132  主 120件        HY_NP 0.464 0.713         0.955              0.983
+ A132 拡張 225件      HY_NP_x 0.464 0.824         0.999              0.995
+ A133  主 120件    ESN_rm_NP 0.511 0.404         0.953              0.981
+ A133 拡張 225件  ESN_rm_NP_x 0.518 0.342         0.981              0.993
+ A133  主 120件    ESN_os_NP 0.479 0.645         0.991              0.915
+ A133 拡張 225件  ESN_os_NP_x 0.507 0.470         0.972              0.902
+  主の評価 27 設定で alpha 上限の割合と AUC の Spearman: -0.639
+[判定] ESN_pca: 読み方3(p 0.9048、ESN_pca − NP の区間 [-0.268, -0.103])(区間は下側 = NP より低い)
+[判定] HY_pca: 読み方3(p 0.4762、HY_pca − NP の区間 [-0.242, -0.078])(区間は下側 = NP より低い)
+[判定] まとめ: 読み方3。対照 NP_pca 0.6028(0.60 未満なら読み方3 は切り分けにならない)
+
+全体 44 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A135\trial
