@@ -1,0 +1,123 @@
+A138(trial)  並列数 28  2026-12-25 22:02:36  設定は plan_queue.md の Q-160
+  確認 (e) 5群が11列を重なり・漏れなく覆う: True
+
+===== 主の評価(120件) =====
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (a) 120件・多収61: True
+  確認 (iii) [主 分割 0〜19] 学習とテストで重なる市町村: 0
+    full11: 12 秒(0 は途中結果の読み込み)
+  [full11] 全体 AUC 0.6535  bacc 0.5982  fold の AUC の SD 0.1235
+  確認 (b) [主] 11個の観測 0.653526、A120 の保存値 0.653526、一致 True
+  確認 (iv) [主] 置換は市町村×年の中だけ(全 20 回): True。一度でも動く件 119 / 120
+    drop_RISE: 4 秒(0 は途中結果の読み込み)
+  [drop_RISE] 全体 AUC 0.6643  bacc 0.6212  fold の AUC の SD 0.1222
+  [drop_RISE] 帰無: 平均 0.4956、95%点 0.6125、p 0.0476(Wilson [0.008, 0.233])
+    drop_DEC: 3 秒(0 は途中結果の読み込み)
+  [drop_DEC] 全体 AUC 0.6143  bacc 0.5616  fold の AUC の SD 0.1245
+  [drop_DEC] 帰無: 平均 0.4955、95%点 0.6215、p 0.1429(Wilson [0.049, 0.352])
+    drop_TIME: 4 秒(0 は途中結果の読み込み)
+  [drop_TIME] 全体 AUC 0.6585  bacc 0.6006  fold の AUC の SD 0.1227
+  [drop_TIME] 帰無: 平均 0.5009、95%点 0.6022、p 0.0476(Wilson [0.008, 0.233])
+    drop_GAP: 4 秒(0 は途中結果の読み込み)
+  [drop_GAP] 全体 AUC 0.6529  bacc 0.6033  fold の AUC の SD 0.1223
+  [drop_GAP] 帰無: 平均 0.5025、95%点 0.5992、p 0.0476(Wilson [0.008, 0.233])
+    drop_NBR: 4 秒(0 は途中結果の読み込み)
+  [drop_NBR] 全体 AUC 0.6414  bacc 0.6122  fold の AUC の SD 0.1073
+  [drop_NBR] 帰無: 平均 0.5098、95%点 0.5887、p 0.0476(Wilson [0.008, 0.233])
+  差
+   set          comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件 drop_RISE − MIL_GBC           0.0107              0.0145     0.0005     0.0258           0.98     100
+主 120件      drop_RISE − NP           0.0120              0.0294    -0.0197     0.0778           0.84     100
+主 120件  drop_DEC − MIL_GBC          -0.0393             -0.0348    -0.0636    -0.0019           0.02     100
+主 120件       drop_DEC − NP          -0.0380             -0.0198    -0.0839     0.0208           0.27     100
+主 120件 drop_TIME − MIL_GBC           0.0049              0.0058    -0.0095     0.0189           0.73     100
+主 120件      drop_TIME − NP           0.0062              0.0208    -0.0345     0.0642           0.79     100
+主 120件  drop_GAP − MIL_GBC          -0.0006             -0.0001    -0.0068     0.0050           0.51     100
+主 120件       drop_GAP − NP           0.0007              0.0149    -0.0328     0.0563           0.74     100
+主 120件  drop_NBR − MIL_GBC          -0.0122             -0.0221    -0.0721     0.0285           0.17     100
+主 120件       drop_NBR − NP          -0.0109             -0.0072    -0.0719     0.0455           0.41     100
+  OOF スコアの相関(Spearman)
+              NP  MIL_GBC  drop_RISE  drop_DEC  drop_TIME  drop_GAP  drop_NBR
+NP         1.000    0.727      0.740     0.677      0.714     0.697     0.647
+MIL_GBC    0.727    1.000      0.984     0.920      0.987     0.993     0.856
+drop_RISE  0.740    0.984      1.000     0.887      0.969     0.972     0.847
+drop_DEC   0.677    0.920      0.887     1.000      0.909     0.919     0.696
+drop_TIME  0.714    0.987      0.969     0.909      1.000     0.987     0.828
+drop_GAP   0.697    0.993      0.972     0.919      0.987     1.000     0.839
+drop_NBR   0.647    0.856      0.847     0.696      0.828     0.839     1.000
+
+===== 拡張の評価(225件) =====
+  確認 (a) 225件・多収114・形 (225, 1, 59)・120件 → 105件の順: True(多収 114)
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 105件の窓の切り出しが段階47 の holdout_meta と同じ順・件数 True(105 件)、theta_ext の一致 True
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (c) 120件の順が段階39 と同じ True、theta True、イベント・袋・NP が A108 と一致 True、105件の順・NP が A092 と一致 True、t_start / t_end が A108 と一致 True、文脈の4列が2つの実装・A120 と一致 True
+  イベント 120件側 1257 個・105件側 1106 個、イベント0個の件 0
+  [TDA_NP 225件] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP 225件] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+  確認 (a) 225件・多収114: True
+  確認 (iii) [拡張 分割 0〜19] 学習とテストで重なる市町村: 0
+    full11_x: 0 秒(0 は途中結果の読み込み)
+  [full11_x] 全体 AUC 0.5860  bacc 0.5606  fold の AUC の SD 0.0735
+  確認 (b) [拡張] 11個の観測 0.586043、A128 の保存値 0.586043、一致 True
+  確認 (iv) [拡張] 置換は市町村×年の中だけ(全 20 回): True。一度でも動く件 217 / 225
+    drop_RISE_x: 6 秒(0 は途中結果の読み込み)
+  [drop_RISE_x] 全体 AUC 0.5918  bacc 0.5590  fold の AUC の SD 0.0754
+  [drop_RISE_x] 帰無: 平均 0.5056、95%点 0.5527、p 0.0476(Wilson [0.008, 0.233])
+    drop_DEC_x: 5 秒(0 は途中結果の読み込み)
+  [drop_DEC_x] 全体 AUC 0.5615  bacc 0.5495  fold の AUC の SD 0.0715
+  [drop_DEC_x] 帰無: 平均 0.5072、95%点 0.5664、p 0.1429(Wilson [0.049, 0.352])
+    drop_TIME_x: 6 秒(0 は途中結果の読み込み)
+  [drop_TIME_x] 全体 AUC 0.5870  bacc 0.5538  fold の AUC の SD 0.0744
+  [drop_TIME_x] 帰無: 平均 0.5130、95%点 0.5724、p 0.0952(Wilson [0.026, 0.295])
+    drop_GAP_x: 6 秒(0 は途中結果の読み込み)
+  [drop_GAP_x] 全体 AUC 0.5891  bacc 0.5596  fold の AUC の SD 0.0789
+  [drop_GAP_x] 帰無: 平均 0.5087、95%点 0.5760、p 0.0476(Wilson [0.008, 0.233])
+    drop_NBR_x: 6 秒(0 は途中結果の読み込み)
+  [drop_NBR_x] 全体 AUC 0.5603  bacc 0.5368  fold の AUC の SD 0.0714
+  [drop_NBR_x] 帰無: 平均 0.5124、95%点 0.5570、p 0.0952(Wilson [0.026, 0.295])
+  差
+    set          comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+拡張 225件 drop_RISE − MIL_GBC           0.0058              0.0065    -0.0024     0.0184           0.94     100
+拡張 225件  drop_DEC − MIL_GBC          -0.0245             -0.0211    -0.0534     0.0061           0.04     100
+拡張 225件 drop_TIME − MIL_GBC           0.0009              0.0023    -0.0040     0.0098           0.77     100
+拡張 225件  drop_GAP − MIL_GBC           0.0031              0.0036    -0.0014     0.0092           0.90     100
+拡張 225件  drop_NBR − MIL_GBC          -0.0257             -0.0283    -0.0682     0.0077           0.09     100
+  OOF スコアの相関(Spearman)
+           MIL_GBC  drop_RISE  drop_DEC  drop_TIME  drop_GAP  drop_NBR
+MIL_GBC      1.000      0.990     0.893      0.988     0.996     0.843
+drop_RISE    0.990      1.000     0.878      0.975     0.984     0.828
+drop_DEC     0.893      0.878     1.000      0.890     0.888     0.629
+drop_TIME    0.988      0.975     0.890      1.000     0.983     0.821
+drop_GAP     0.996      0.984     0.888      0.983     1.000     0.832
+drop_NBR     0.843      0.828     0.629      0.821     0.832     1.000
+
+[まとめ]
+   eval      config    auc   bacc  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  p_lt_005  W_pooled  B_pooled             dropped  test_main120_side  test_hold105_side
+ 主 120件   drop_RISE 0.6643 0.6212      20     0.4956        0.6125 0.0476     0.0082     0.2328      True    0.6497    0.6836                rise                NaN                NaN
+ 主 120件    drop_DEC 0.6143 0.5616      20     0.4955        0.6215 0.1429     0.0486     0.3522     False    0.6170    0.6175     d1,d2,d3,n_post                NaN                NaN
+ 主 120件   drop_TIME 0.6585 0.6006      20     0.5009        0.6022 0.0476     0.0082     0.2328      True    0.6351    0.6715      t_end,rain_len                NaN                NaN
+ 主 120件    drop_GAP 0.6529 0.6033      20     0.5025        0.5992 0.0476     0.0082     0.2328      True    0.6382    0.6647   gap_prev,gap_next                NaN                NaN
+ 主 120件    drop_NBR 0.6414 0.6122      20     0.5098        0.5887 0.0476     0.0082     0.2328      True    0.6212    0.6582 dsum_prev,dsum_next                NaN                NaN
+拡張 225件 drop_RISE_x 0.5918 0.5590      20     0.5056        0.5527 0.0476     0.0082     0.2328      True    0.6119    0.5916                rise             0.6386             0.5253
+拡張 225件  drop_DEC_x 0.5615 0.5495      20     0.5072        0.5664 0.1429     0.0486     0.3522     False    0.5839    0.5572     d1,d2,d3,n_post             0.6073             0.5128
+拡張 225件 drop_TIME_x 0.5870 0.5538      20     0.5130        0.5724 0.0952     0.0258     0.2951     False    0.6168    0.5858      t_end,rain_len             0.6374             0.5200
+拡張 225件  drop_GAP_x 0.5891 0.5596      20     0.5087        0.5760 0.0476     0.0082     0.2328      True    0.6073    0.5865   gap_prev,gap_next             0.6363             0.5271
+拡張 225件  drop_NBR_x 0.5603 0.5368      20     0.5124        0.5570 0.0952     0.0258     0.2951     False    0.5738    0.5574 dsum_prev,dsum_next             0.6142             0.4983
+  [群 RISE] drop − MIL_GBC +0.0145 [+0.0005, +0.0258] → 上がる
+  [群 DEC] drop − MIL_GBC -0.0348 [-0.0636, -0.0019] → 下がる
+  [群 TIME] drop − MIL_GBC +0.0058 [-0.0095, +0.0189] → 区別できない
+  [群 GAP] drop − MIL_GBC -0.0001 [-0.0068, +0.0050] → 区別できない
+  [群 NBR] drop − MIL_GBC -0.0221 [-0.0721, +0.0285] → 区別できない
+
+[判定] 読み方1: 「下がる」群がある(DEC)
+
+全体 70 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A138\trial
