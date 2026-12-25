@@ -1,0 +1,69 @@
+A140(main)  並列数 28  2026-12-25 23:11:38  設定は plan_queue.md の Q-161
+  確認 (e) 残す列 ['rise', 't_end', 'rain_len', 'gap_prev', 'gap_next']、除く列 ['d1', 'd2', 'd3', 'n_post', 'dsum_prev', 'dsum_next']: True
+
+===== 主の評価(120件) =====
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (a) 120件・多収61: True
+  確認 (iii) [主 分割 0〜19] 学習とテストで重なる市町村: 0
+    full11: 12 秒(0 は途中結果の読み込み)
+  [full11] 全体 AUC 0.6535  bacc 0.5982  fold の AUC の SD 0.1235
+  確認 (b) [主] 11個の観測 0.653526、A120 の保存値 0.653526、一致 True
+  確認 (iv) [主] 置換は市町村×年の中だけ(全 1000 回): True。一度でも動く件 119 / 120
+    drop_MAG: 194 秒(0 は途中結果の読み込み)
+  [drop_MAG] 全体 AUC 0.5156  bacc 0.5067  fold の AUC の SD 0.1158
+  [drop_MAG] 帰無: 平均 0.5052、95%点 0.6013、p 0.4206(Wilson [0.390, 0.451])
+  差
+   set          comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件  drop_MAG − MIL_GBC          -0.1379             -0.1401    -0.2340    -0.0428         0.0015    2000
+主 120件       drop_MAG − NP          -0.1366             -0.1251    -0.2236    -0.0248         0.0055    2000
+主 120件 drop_MAG − drop_DEC              NaN             -0.1053    -0.2007     0.0036         0.0280    2000
+  OOF スコアの相関(Spearman)
+          drop_MAG  MIL_GBC     NP  drop_DEC
+drop_MAG     1.000    0.528  0.438     0.609
+MIL_GBC      0.528    1.000  0.727     0.920
+NP           0.438    0.727  1.000     0.677
+drop_DEC     0.609    0.920  0.677     1.000
+
+===== 拡張の評価(225件) =====
+  確認 (a) 225件・多収114・形 (225, 1, 59)・120件 → 105件の順: True(多収 114)
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 105件の窓の切り出しが段階47 の holdout_meta と同じ順・件数 True(105 件)、theta_ext の一致 True
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (c) 120件の順が段階39 と同じ True、theta True、イベント・袋・NP が A108 と一致 True、105件の順・NP が A092 と一致 True、t_start / t_end が A108 と一致 True、文脈の4列が2つの実装・A120 と一致 True
+  イベント 120件側 1257 個・105件側 1106 個、イベント0個の件 0
+  [TDA_NP 225件] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP 225件] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+  確認 (a) 225件・多収114: True
+  確認 (iii) [拡張 分割 0〜19] 学習とテストで重なる市町村: 0
+    full11_x: 0 秒(0 は途中結果の読み込み)
+  [full11_x] 全体 AUC 0.5860  bacc 0.5606  fold の AUC の SD 0.0735
+  確認 (b) [拡張] 11個の観測 0.586043、A128 の保存値 0.586043、一致 True
+  確認 (iv) [拡張] 置換は市町村×年の中だけ(全 1000 回): True。一度でも動く件 217 / 225
+    drop_MAG_x: 235 秒(0 は途中結果の読み込み)
+  [drop_MAG_x] 全体 AUC 0.4529  bacc 0.4756  fold の AUC の SD 0.0666
+  [drop_MAG_x] 帰無: 平均 0.4972、95%点 0.5636、p 0.8721(Wilson [0.850, 0.891])
+  差
+    set         comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+拡張 225件 drop_MAG − MIL_GBC          -0.1332              -0.131    -0.1983    -0.0643            0.0    2000
+  OOF スコアの相関(Spearman)
+          drop_MAG  MIL_GBC
+drop_MAG     1.000    0.436
+MIL_GBC      0.436    1.000
+
+[まとめ]
+   eval     config    auc   bacc  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  p_lt_005  W_pooled  B_pooled                             dropped  test_main120_side  test_hold105_side
+ 主 120件   drop_MAG 0.5156 0.5067    1000     0.5052        0.6013 0.4206     0.3903     0.4514     False    0.5139    0.5250 d1,d2,d3,n_post,dsum_prev,dsum_next                NaN                NaN
+拡張 225件 drop_MAG_x 0.4529 0.4756    1000     0.4972        0.5636 0.8721     0.8500     0.8914     False    0.4461    0.4623 d1,d2,d3,n_post,dsum_prev,dsum_next             0.4793             0.4297
+  drop_MAG − MIL_GBC -0.1401 [-0.2340, -0.0428]、主 p 0.4206
+
+[判定] 読み方3: 主 p ≥ 0.05、区間の上端 < 0
+
+全体 515 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A140
