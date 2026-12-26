@@ -18,7 +18,8 @@ rocket\venv_rocket\Scripts\python -m pip install -r rocket\requirements.txt
 # データセット再構築(この順で実行)
 rocket\venv_rocket\Scripts\python rocket\scripts\build_soilmoisture_dataset.py
 rocket\venv_rocket\Scripts\python rocket\scripts\add_yield_labels.py
-rocket\venv_rocket\Scripts\python rocket\scripts\add_flowering_dates.py   # 開花日の列(要 flowering_pred_64.csv)
+rocket\venv_rocket\Scripts\python rocket\scripts\add_flowering_dates.py   # 旧の開花日の列(要 flowering_pred_64.csv)
+rocket\venv_rocket\Scripts\python rocket\scripts\build_flowering_v2.py    # 標準の開花日 → field_year_labeled_v2.csv(D-038)
 
 # 地域×年ごとの VWC 推移の図(--x date で横軸を日付に)
 rocket\venv_rocket\Scripts\python rocket\scripts\plot_vwc_by_region.py
@@ -72,7 +73,7 @@ rocket\venv_aeon\Scripts\python -m pip install -r rocket\requirements_aeon.txt -
 - 作り方は `大豆元データ/make_soilmoisture_v2.py`(docstring に処理の全手順)。元データの説明は `大豆元データ/README_soilmoisture_raw.md`。`大豆元データ/` の既存ファイルは書き換えない
 - 304圃場×年(2016=142 / 2017=116 / 2018=46)。**field_id 328(2017, J11)は入っているが使わない**(読み込み後に除く)。515 は入っていない。5・580 も入っていない(field_year_static.csv に無い)
 - 補間は連続3時間以内の欠測だけ。それより長い欠測は行が無い(日平均では日が抜ける)。値は丸めていない。負値は欠測にした
-- `dap` = date − 播種日(旧と同じ)、`daf` = date − 開花日(`field_year_labeled.csv` の `flower_date`)。どちらも播種日 〜 収穫日の範囲だけ
+- `dap` = date − 播種日(旧と同じ)、`daf` = date − 開花日(旧の `field_year_labeled.csv` の `flower_date`)。どちらも播種日 〜 収穫日の範囲だけ
 - `n_hours` = その日の平均に使った時間数(1〜24)。1時間でもあれば行がある。**24時間そろう日(n_hours = 24)だけを使う**(D-010、2026-11-24)
 - 開花起点 0〜+59 日の60日がそろう件数: 主ラベル `label_muniyear_median` で、**24時間そろう日だけなら119件(多収60/低収59、主、D-010)**。しきい値なし(n_hours ≥ 1)なら121件(多収62/低収59。必要なら感度分析)、n_hours ≥ 12 なら120件。旧は123件(362・607・609・530・547 が外れ、585 が入る。530・547 は24時間そろわない日がある)。119件の入力(日平均 Dy_*、meta)は `data/processed/stage31/` にある
 - **1時間の系列(1440点)をそのまま入力にはしない**(D-009、2026-11-24)。段階31(EXP-040)で、MiniRocket に1440点をそのまま入れる形では日平均より悪かった(1時間データに情報が無いとは言えない)。1時間データから日単位の特徴を作る使い方(1日ごとの夜間の減少量など)は次のステップの候補
@@ -85,9 +86,15 @@ rocket\venv_aeon\Scripts\python -m pip install -r rocket\requirements_aeon.txt -
 | `soilmoisture_timeseries.csv` | 圃場×年×観測日 | 30,040 | `field_id, year, date, dap, VWC`(**旧。段階30まで使用。誤りを含む。変更しない**) |
 | `soilmoisture_timeseries_fixed.csv` | 圃場×年×観測日 | 29,967 | 同上(**段階34以降はこれを使う**、D-013。旧の値の誤りだけを直したもの) |
 | `field_year_static.csv` | 圃場×年 | 304 | `field_id, year, muniCd, yield, seed_date, harvest_date, breed, irrigation, lat, lon, depth, between_lines, between_stocks, n_obs` |
-| `field_year_labeled.csv` | 圃場×年 | 304 | 上記 + `label_muniyear`, `label_year`, `label_muniyear_median`, `label_year_median`, `label_muniyear_median_min2` + `flower_date_obs`, `flower_date_pred`, `flower_date`, `flower_source` |
+| `field_year_labeled.csv` | 圃場×年 | 304 | (**旧の開花日。段階57まで使用。変更しない**)上記 + `label_muniyear`, `label_year`, `label_muniyear_median`, `label_year_median`, `label_muniyear_median_min2` + `flower_date_obs`, `flower_date_pred`, `flower_date`, `flower_source` |
+| `field_year_labeled_v2.csv` | 圃場×年 | 304 | 同上 + `flower_range_start`, `flower_range_end`(**段階59以降はこれを使う**、D-038。旧と同じ行・同じ順で、開花日の列だけを更新) |
+| `flowering_dates_v2.csv` | 圃場×年(元Excel の全圃場、2015〜2018年) | 689 | `excel_raw`(元の文字), `range_start`, `range_end`, `flower_date_obs`, `flower_date_pred_v1`, `flower_date_pred_v2`, `flower_date`, `flower_source`, `note` ほか |
 
-- **開花日は `field_year_labeled.csv` の `flower_date` を使う**(2026-11-05 追加、`scripts/add_flowering_dates.py`)。実測(`Questionaire.flower_date`、240件)を優先し、実測の無い64件は EXP-016 の予測(`flowering_pred_64.csv`)で埋めてある。`flower_source` が `obs` / `pred`。`label_muniyear` 94件では実測66 / 予測28。`src/windows.py` と `stage4/` の入力(EXP-006〜011)はまだ古い式 (ii) で開花日を補っているので、切り替えは次の実験で行う
+- **開花日は `field_year_labeled_v2.csv` の `flower_date` を使う**(D-038、2026-12-26 に標準を切り替え。`scripts/build_flowering_v2.py`)。DB の実測 → 元Excel の日付 → 予測日を元Excel の旬の範囲に収めた日 → 予測日(播種日の通日による回帰、461件)の順に決めた
+  - **これから作る段階(段階59以降)の入力は `data/processed/stage58/`(`X_NP.npy`・`X_N.npy`・`X_D.npy`・`meta.csv`、主ラベル120件、開花後1〜59日)を使う。分割と置換ラベルは `stage43/` の `splits.npz`・`perms.npy` のまま**(件と並び順は同じ)。生の値 R は `stage58/` に無い。`stage43/X_R.npy` は旧の開花日のものなので、使うときは作り直す
+  - **段階57までの結果は旧の開花日(`field_year_labeled.csv`・`flowering_pred_64.csv`)によるもので、計算し直さない。旧ファイルは変更も削除もしない**。主ラベルの120件で開花日が違うのは O8・2016(field_id 571)と O10・2017(552)の2件だけ
+  - **注意: `flower_source` は `obs` / `obs_excel` / `dekad` / `pred` の4種類**(304件で 240 / 1 / 53 / 10、主ラベルの120件で 92 / 0 / 20 / 8)。**旧の「予測の28件」に当たるのは `dekad` + `pred`。`pred` だけで絞ると8件になる**
+  - 段階57までのスクリプトの読み込み関数(段階50・52・55・57 の `load` など)は `stage43/` と旧の `field_year_labeled.csv` を読む。新しい段階で部品を再利用するときは、読み込み先に注意する。`src/windows.py` と `stage4/` の入力(EXP-006〜011)はさらに古い式 (ii) で開花日を補っている
 
 - 結合キーは `(field_id, year)`。`muniCd` は圃場ごとに1つなので `field_id` だけで結合する
 - CSV は `utf-8-sig`。`muniCd` は `dtype=str` で読む
@@ -208,6 +215,6 @@ rocket\venv_aeon\Scripts\python -m pip install -r rocket\requirements_aeon.txt -
 47. (済)段階55(EXP-064、`analysis/stage55/report.md`、D-035、探索。段階49〜54 は `docs/experiments.md` の EXP-058〜063): チャットの試算を再現した(事前登録ではない)。longstretch1 は N 0.522(p 0.385)・NP 0.632(p 0.003)で、**N で差が小さくなるのは雨の直後3日以外の大きな減少566日が期間を途切れさせるため**。ただし、しきい値を NP の共通値にすると N でも 0.601(p 0.038)。**N の補正も、降水量(APCPRA ≥ 5 mm)で雨の日を補う版も元の NP を上回らず、主の入力は NP のまま**。雨の無い日の大きな減少426日は急な落下が0日で84.5%が日中に進み、急な誤作動の形ではなく蒸発散と合う形(断定しない)。次の候補: θ が上がった雨と上がらなかった雨に分けて、その後の減少を比べる
 48. (済)段階56(EXP-065、`analysis/stage56/report.md`、D-036、探索): チャットの試算を再現した(事前登録ではない)。longstretch1 のしきい値を21通りに変えても、**N で当たるとは確かめられない(選択込みの p 0.262)**。NP は選択込みでも共通 0.011・倍率 0.039 で、共通のしきい値11通りすべてで N より高い → 雨の直後という時期で絞ることが効いている向き。雨の無い日の減少量は、前日の湿り具合(+0.45)と最後の上昇からの日数(−0.40)に関係し、日射量などの気象とは弱い(記述、原因は分けられない)。次の候補: 雨の無い日の減少を日中と夜間に分けて湿り具合との関係を見る、NP の「3日」を変えた比較
 49. (済)段階57(EXP-066、`analysis/stage57/report.md`、D-037、探索): v2 の1時間データを6時間平均にして(この段階の特徴量だけに使用)、longstretch1 と雨の後の減少を調べた。**6時間単位でも longstretch1 で識別できる(0.607、p 0.018)が、日単位(0.632)と区別できない**。夜の減少は、ラベルを使わない確認にすべて合格し「主に排水を反映すると考えられる指標」とした(ただし雨からの日数との関係は昼にもある)。**雨の後の最初の2夜の減少は多収で大きい(0.609、p 0.019)が、上昇量と雨の前の湿り具合を除くと確かめられず(p 0.198)、落ち着くまでの時間も p 0.406 で向きは仮説と逆 →「平衡状態に移る速さ」の解釈は支えられなかった**。次の候補: 同じ大きさの上昇どうしで夜の減少を比べる、減衰の時定数で速さを測る
-50. (済)段階58(EXP-067、`analysis/stage58/report.md`、D-038、データの整備と確認): 実測の開花日が無い64件のうち54件には、元Excel に「8月中旬」などの記載があった(`docs/data_issues.md` の6)。予測日を記載の範囲に収め、予測式を N1・N3(2015年)を除く461件で作り直した表を新しいファイル `data/processed/field_year_labeled_v2.csv`・`flowering_dates_v2.csv` に作った(`scripts/build_flowering_v2.py`)。主ラベルの120件は変わらず、開花日が動いたのは O8・2016 と O10・2017 の2件だけ。**NP 0.652 → 0.653、N 0.620 → 0.622、D 0.590 → 0.592、longstretch1 0.632 のままで、主な結果は変わらない**。次の候補: 旬の記載の件で、開花日を範囲の両端に置いたときの NP の動き
+50. (済)段階58(EXP-067、`analysis/stage58/report.md`、D-038、データの整備と確認): 実測の開花日が無い64件のうち54件には、元Excel に「8月中旬」などの記載があった(`docs/data_issues.md` の6)。予測日を記載の範囲に収め、予測式を N1・N3(2015年)を除く461件で作り直した表を新しいファイル `data/processed/field_year_labeled_v2.csv`・`flowering_dates_v2.csv` に作った(`scripts/build_flowering_v2.py`)。主ラベルの120件は変わらず、開花日が動いたのは O8・2016 と O10・2017 の2件だけ。**NP 0.652 → 0.653、N 0.620 → 0.622、D 0.590 → 0.592、longstretch1 0.632 のままで、主な結果は変わらない**。これを受けて、標準の開花日を v2 に切り替えた(2026-12-26)。次の候補: 旬の記載の件で、開花日を範囲の両端に置いたときの NP の動き
 51. 段階6〜48のレポートにある追加実験の提案(詰めた系列の長さをそろえた比較・0/1と詰めた系列の2チャンネル・Catch22・NP で詰めた系列と0/1の系列が同じ情報を拾っているかの確認・MiniRocket・NP の詰めて下がった分と後半 W3 の対応・DTW を日付を残して値だけ並べ替えた入力で比べる・0/1の系列で alpha が張り付く理由・確認用の105件で今の系列と詰めた系列のどちらが再現するか(段階48)、確認用のペアを収量の差の大きさで分けて同じ検定を行う・MiniRocket の H3 の検出力の見積もり・120件 + 確認用105件での段階45の選択を含めた選択込みの置換検定・確認用の年ごとの OR の向き(段階47)、固定したしきい値の大きな減少の間隔で longstretch1 と同じ関連が出るか、FirstMin_ac が雨の周期か減少の続き方かを分ける、MiniRocket の NP のスコアと2特徴の相関、NP_mag と RISE_mag の逆向きの形の確認(段階46)、Catch22 で1特徴だけ当たった2個(減少の無い日が続く長さ・自己相関の極小)だけの LR と大きさの特徴のまとまり単位の1つ抜き、DTW の対応づけのずれの日数を開花日の予測の件と実測の件で比べる・開花日にそろえない入力での窓の曲線、DrCIF・N の区間の位置を帰無と比べる・TSF の区間を W1〜W3 に固定した版(段階45)、D が畳み込み系でしか当たらない理由、MiniRocket での区間重要度(段階43)、alpha が張り付いても順位が付く仕組みの確認と、中盤だけの入力の AUC が0.5を下回る理由の見直し(段階42)、後半 W3 だけの入力の判定を D・N・NP で事前に決めて別の乱数・置換回数で確かめる、2016年だけで D_A_W3 を確かめる、前半の扱いが NP と N・D で違う理由(段階41)、前半と後半だけを残した入力の事前の判定付きの比較、窓の外を0でなく並べ替え・他圃場の値で置き換える、2016年だけでの時期の確認(段階40)、減少と上昇量の非線形な関係のモデル化(上昇量の階級ごと・切片つき・順位の残差)、分類器が NP のどの情報を使っているかの確認、120件と108件で NP_resid が分かれた理由(段階39)、上昇量を共変量にする(段階38。上昇量だけの入力と2チャンネルは段階39で実施)、層や年で強さが違う場合の検出力(半分の層だけに信号、年で向きが逆)、データが増える見込み(2019年以降・ほかの地域)の確認、上昇量 P を共変量にした層内の偏順位相関で N_post を見る、label_muniyear の1対1 の集団でも寄与する統計量(ペアの差の符号検定など)、2016年と2017年で結果が違う理由の記述、分類の AUC が何を拾っていたかの確認(スコアとセンサーの水準・反応の大きさとの関係)、パネル図で気になった圃場(20202_2018・2209_2017 の段差)の確認、分類器が N_post のどの情報を使っているかの確認、検定A・B の検出力の見積もり、Dy_Npost(新しいデータの日平均)の判定を固定した再確認・年をまたぐ確認、1時間データから日単位の特徴を作る(1日ごとの夜間の減少量など、排水に近い指標。D-009)、雨の後の減少率の基準線、雨の日を APCPRA で定義した版、除いた9集団で当たりにくい理由、median の地域間が地域内より高い理由、雨への反応の大きさを比や尺度合わせで扱う、特徴量を減らして alpha の張り付きを見る、MPV が地域の違いを拾っているかの確認、値の分布の情報、しきい値、年ごとに地域内の関係が変わるかを集団・年ごとの順位相関で見る、LOYRO の W が LOYO より高い理由、年をまたいだ評価を M_diff の主の設定に当てる、分類のまま2〜3圃場の件を学習に加えて件数と目的変数の効果を分ける、開花直後の動きが後半と組み合わさって効くかの確認、開花後30〜59日に絞った入力)から、ユーザーと次の実験を決める
 52. (優先度低)`scripts/rocket_demo.py` を公式分割に直す。公式分割での値(0.806、論文値 0.8143)は EXP-002 の基準ですでに確認済み
