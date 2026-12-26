@@ -1,0 +1,94 @@
+A142(trial)  並列数 28  2026-12-26 14:03:32  設定は plan_queue.md の Q-164
+
+===== 主の評価(120件) =====
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (a) 120件・多収61: True
+  確認 (b) 件ごとの12個が2つの実装で一致: True。列 ['mean_rise', 'mean_d1', 'mean_d2', 'mean_d3', 'mean_n_post', 'mean_t_end', 'mean_rain_len', 'mean_gap_prev', 'mean_gap_next', 'mean_dsum_prev', 'mean_dsum_next', 'n_events']。イベントの無い件 0、イベントの数 6〜16
+  確認 (iii) [主 分割 0〜19] 学習とテストで重なる市町村: 0
+  確認 (iv) [主] 置換は市町村×年の中だけ(全 20 回): True。一度でも動く件 119 / 120
+    main_PW12: 15 秒(0 は途中結果の読み込み)
+    main_PT12: 0 秒(0 は途中結果の読み込み)
+  確認 (e) [main] ペアは同じ集団・多収 × 低収・テストを含まない: True。学習 fold のペアの数 88〜136(中央値 116)
+  [PW12] 全体 AUC 0.4757  bacc 0.4663  fold の AUC の SD 0.1090
+  [PW12] 帰無: 平均 0.4813、95%点 0.5760、p 0.4286(Wilson [0.241, 0.639])
+  [PT12] 全体 AUC 0.5209  bacc 0.4916  fold の AUC の SD 0.1171
+  [PT12] 帰無: 平均 0.4790、95%点 0.5780、p 0.3333(Wilson [0.169, 0.551])
+  差
+   set     comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件    PW12 − PT12          -0.0452             -0.0377    -0.0761     0.0044           0.07     100
+主 120件      PW12 − NP          -0.1766             -0.1640    -0.2842    -0.0531           0.00     100
+主 120件 PW12 − MIL_GBC          -0.1779             -0.1789    -0.2929    -0.0602           0.00     100
+主 120件      PT12 − NP          -0.1314             -0.1262    -0.2307    -0.0308           0.00     100
+  W・B の差(PW12 − PT12、記述)
+   set part   PW12   PT12    diff  boot_q025  boot_q975  n_boot
+主 120件    W 0.4590 0.4896 -0.0306    -0.0844     0.0310     100
+主 120件    B 0.4885 0.5454 -0.0569    -0.1151    -0.0052     100
+  OOF スコアの相関(Spearman)
+          PW12   PT12     NP  MIL_GBC
+PW12     1.000  0.785 -0.079    0.076
+PT12     0.785  1.000  0.062    0.212
+NP      -0.079  0.062  1.000    0.727
+MIL_GBC  0.076  0.212  0.727    1.000
+  記述: 全120件の係数(ペア 144 組)
+       feature  coef_PW12_all120  coef_PT12_all120
+     mean_rise             0.315             0.060
+       mean_d1             0.797             0.442
+       mean_d2            -0.366            -0.694
+       mean_d3             0.715             0.688
+   mean_n_post             0.376             0.132
+    mean_t_end            -0.358            -0.275
+ mean_rain_len            -0.376            -0.133
+ mean_gap_prev             0.071            -0.104
+ mean_gap_next            -0.745            -0.344
+mean_dsum_prev            -0.314            -0.058
+mean_dsum_next            -0.017            -0.060
+      n_events            -1.101            -0.611
+
+===== 拡張の評価(225件) =====
+  確認 (a) 225件・多収114・形 (225, 1, 59)・120件 → 105件の順: True(多収 114)
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 105件の窓の切り出しが段階47 の holdout_meta と同じ順・件数 True(105 件)、theta_ext の一致 True
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (c) 120件の順が段階39 と同じ True、theta True、イベント・袋・NP が A108 と一致 True、105件の順・NP が A092 と一致 True、t_start / t_end が A108 と一致 True、文脈の4列が2つの実装・A120 と一致 True
+  イベント 120件側 1257 個・105件側 1106 個、イベント0個の件 0
+  [TDA_NP 225件] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP 225件] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+  確認 (a) 225件・多収114: True
+  確認 (b) [拡張] 2つの実装で一致: True。イベントの無い件 0
+  確認 (iii) [拡張 分割 0〜19] 学習とテストで重なる市町村: 0
+  確認 (iv) [拡張] 置換は市町村×年の中だけ(全 20 回): True。一度でも動く件 217 / 225
+    ext_PW12: 1 秒(0 は途中結果の読み込み)
+    ext_PT12: 1 秒(0 は途中結果の読み込み)
+  確認 (e) [ext] ペアは同じ集団・多収 × 低収・テストを含まない: True。学習 fold のペアの数 115〜186(中央値 154)
+  [PW12_x] 全体 AUC 0.4972  bacc 0.4880  fold の AUC の SD 0.0667
+  [PW12_x] 帰無: 平均 0.5010、95%点 0.5341、p 0.6190(Wilson [0.404, 0.796])
+  [PT12_x] 全体 AUC 0.5023  bacc 0.5046  fold の AUC の SD 0.0708
+  [PT12_x] 帰無: 平均 0.4957、95%点 0.5370、p 0.4286(Wilson [0.241, 0.639])
+  差
+    set     comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+拡張 225件    PW12 − PT12          -0.0052              -0.003    -0.0503     0.0406           0.46     100
+拡張 225件 PW12 − MIL_GBC          -0.0889              -0.096    -0.1834    -0.0289           0.00     100
+  W・B の差(PW12_x − PT12_x、記述)
+    set part   PW12   PT12   diff  boot_q025  boot_q975  n_boot
+拡張 225件    W 0.4943 0.4819 0.0124    -0.0548     0.0723     100
+拡張 225件    B 0.4942 0.4924 0.0018    -0.0502     0.0440     100
+
+[まとめ]
+   eval config    auc   bacc  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  p_lt_005  W_pooled  B_pooled  test_main120_side  test_hold105_side
+ 主 120件   PW12 0.4757 0.4663      20     0.4813        0.5760 0.4286     0.2411     0.6391     False    0.4590    0.4885                NaN                NaN
+ 主 120件   PT12 0.5209 0.4916      20     0.4790        0.5780 0.3333     0.1691     0.5513     False    0.4896    0.5454                NaN                NaN
+拡張 225件 PW12_x 0.4972 0.4880      20     0.5010        0.5341 0.6190     0.4040     0.7957     False    0.4943    0.4942             0.5152             0.4915
+拡張 225件 PT12_x 0.5023 0.5046      20     0.4957        0.5370 0.4286     0.2411     0.6391     False    0.4819    0.4924             0.5433             0.4627
+  PW12 − PT12 -0.0377 [-0.0761, +0.0044]、PW12 p 0.4286、PT12 p 0.3333
+
+[判定] 読み方4: どちらも p ≥ 0.05
+
+全体 28 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A142\trial
