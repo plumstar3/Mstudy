@@ -1,0 +1,76 @@
+A145(trial)  並列数 28  2026-12-26 15:06:36  設定は plan_queue.md の Q-167
+
+===== 主の評価(120件) =====
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (a) 120件・多収61: True
+  袋のイベントの数(ラベルなし): 最小 6、中央値 10、最大 16
+  確認 (iii) [主 分割 0〜19] 学習とテストで重なる市町村: 0
+  確認 (iv) [主] 置換は市町村×年の中だけ(全 20 回): True。一度でも動く件 119 / 120
+    MIL_MI3: 45 秒(0 は途中結果の読み込み)
+  確認 [MIL_MI3] 上位 3 の集約の2つの実装の差の最大 4.44e-16
+  確認 (e) [MIL_MI3] 各回の多収の袋の正のイベントは3個、低収の袋は全イベント: True(違えば fold の中で停止)
+  確認 (b) [MIL_MI3] 0回目の平均の集約 0.653526(保存値 0.653526、一致 True)、0回目の上位3 0.611832(保存値 0.611832、一致 True)
+  [MIL_MI3] 1回目と2回目で入れ替わった正のイベントの割合(観測のラベル、fold の平均) 0.123
+  [MIL_MI3] 記述: 2回目のモデルで平均の集約にした AUC 0.6511(p なし)
+  [MIL_MI3] 全体 AUC 0.6177  bacc 0.5723  fold の AUC の SD 0.1141
+  [MIL_MI3] 帰無: 平均 0.4949、95%点 0.5543、p 0.0476(Wilson [0.008, 0.233])
+  差
+   set    comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件    MI3 − top3           0.0059             -0.0013    -0.0424     0.0353           0.46     100
+主 120件 MI3 − MIL_GBC          -0.0358             -0.0441    -0.0909     0.0137           0.05     100
+主 120件      MI3 − NP          -0.0345             -0.0291    -0.0903     0.0187           0.13     100
+  OOF スコアの相関(Spearman)
+            NP  MIL_GBC   top3    MI3
+NP       1.000    0.727  0.692  0.663
+MIL_GBC  0.727    1.000  0.846  0.765
+top3     0.692    0.846  1.000  0.868
+MI3      0.663    0.765  0.868  1.000
+
+===== 拡張の評価(225件) =====
+  確認 (a) 225件・多収114・形 (225, 1, 59)・120件 → 105件の順: True(多収 114)
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 105件の窓の切り出しが段階47 の holdout_meta と同じ順・件数 True(105 件)、theta_ext の一致 True
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (c) 120件の順が段階39 と同じ True、theta True、イベント・袋・NP が A108 と一致 True、105件の順・NP が A092 と一致 True、t_start / t_end が A108 と一致 True、文脈の4列が2つの実装・A120 と一致 True
+  イベント 120件側 1257 個・105件側 1106 個、イベント0個の件 0
+  [TDA_NP 225件] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP 225件] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+  確認 (a) 225件・多収114: True
+  確認 (iii) [拡張 分割 0〜19] 学習とテストで重なる市町村: 0
+  確認 (iv) [拡張] 置換は市町村×年の中だけ(全 20 回): True。一度でも動く件 217 / 225
+    MIL_MI3_x: 35 秒(0 は途中結果の読み込み)
+  確認 [MIL_MI3_x] 上位 3 の集約の2つの実装の差の最大 4.44e-16
+  確認 (e) [MIL_MI3_x] 各回の多収の袋の正のイベントは3個、低収の袋は全イベント: True(違えば fold の中で停止)
+  確認 (b) [MIL_MI3_x] 0回目の平均の集約 0.586043(保存値 0.586043、一致 True)、0回目の上位3 0.564607(保存値 0.564607、一致 True)
+  [MIL_MI3_x] 1回目と2回目で入れ替わった正のイベントの割合(観測のラベル、fold の平均) 0.159
+  [MIL_MI3_x] 記述: 2回目のモデルで平均の集約にした AUC 0.5757(p なし)
+  [MIL_MI3_x] 全体 AUC 0.5632  bacc 0.5133  fold の AUC の SD 0.0751
+  [MIL_MI3_x] 帰無: 平均 0.4815、95%点 0.5245、p 0.0476(Wilson [0.008, 0.233])
+  差
+    set    comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+拡張 225件    MI3 − top3          -0.0014              0.0000    -0.0266     0.0311           0.42     100
+拡張 225件 MI3 − MIL_GBC          -0.0229             -0.0235    -0.0569     0.0084           0.07     100
+拡張 225件      MI3 − NP           0.0062              0.0111    -0.0468     0.0631           0.69     100
+  OOF スコアの相関(Spearman)
+            NP  MIL_GBC   top3    MI3
+NP       1.000    0.600  0.591  0.573
+MIL_GBC  0.600    1.000  0.875  0.841
+top3     0.591    0.875  1.000  0.900
+MI3      0.573    0.841  0.900  1.000
+
+[まとめ]
+   eval    config    auc   bacc  n_perm  null_mean  auc_null_q95      p  wilson_lo  wilson_hi  p_lt_005  W_pooled  B_pooled  auc_mean_agg_final_model  switch_frac  test_main120_side  test_hold105_side
+ 主 120件   MIL_MI3 0.6177 0.5723      20     0.4949        0.5543 0.0476     0.0082     0.2328      True    0.6066    0.6398                    0.6511       0.1227                NaN                NaN
+拡張 225件 MIL_MI3_x 0.5632 0.5133      20     0.4815        0.5245 0.0476     0.0082     0.2328      True    0.5995    0.5652                    0.5757       0.1591             0.6387             0.4749
+
+[判定] 読み方2: 主の p < 0.05 だが MI3 − MIL_GBC_top3 の区間は0を含む
+
+全体 87 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A145\trial
