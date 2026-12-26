@@ -1,0 +1,62 @@
+A143(main)  並列数 28  2026-12-26 14:14:18  設定は plan_queue.md の Q-165
+  使う列(10): ['d1', 'd2', 'd3', 'n_post', 't_end', 'rain_len', 'gap_prev', 'gap_next', 'dsum_prev', 'dsum_next']
+
+===== 主の評価(120件) =====
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (ii) 120件・多収61: True
+  確認 (iii) [主 分割 20〜39] 学習とテストで重なる市町村: 0
+  確認 (i) 分割 0〜19・rs 0 の観測 0.664266、A138 の drop_RISE 0.664266、一致 True
+  (a) random_state 0〜9 の平均 0.664266、10〜19 の平均 0.664266、差 +0.000000、20個の範囲 0.664266〜0.664266(28 秒)
+  確認 (iv) [主] 置換は市町村×年の中だけ(全 1000 回): True。一度でも動く件 119 / 120
+    drop_RISE_sp20: 432 秒(0 は途中結果の読み込み)
+  [drop_RISE_sp20] 全体 AUC 0.6728  bacc 0.6232  fold の AUC の SD 0.1207
+  [drop_RISE_sp20] 帰無: 平均 0.4973、95%点 0.5958、p 0.0030(Wilson [0.001, 0.009])
+  (a) 分割 20〜39 の rs 1 の観測 0.672785(rs 0 との差 +0.000000)
+  確認 (v) A100 の NP: tag True、AUC 0.6526(summary 0.6526)。A130 の MIL_GBC_sp20 の保存スコアから 0.656925(summary 0.656925)
+  差
+             set          comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+主 120件(分割 20〜39) drop_RISE − MIL_GBC           0.0159              0.0114    -0.0006      0.028         0.9635    2000
+主 120件(分割 20〜39)      drop_RISE − NP           0.0202              0.0319    -0.0268      0.083         0.8650    2000
+
+===== 拡張の評価(225件) =====
+  確認 (a) 225件・多収114・形 (225, 1, 59)・120件 → 105件の順: True(多収 114)
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 105件の窓の切り出しが段階47 の holdout_meta と同じ順・件数 True(105 件)、theta_ext の一致 True
+  確認 段階38の theta_ext: θ(−1)・窓の60日が theta.npy と一致 True
+  確認 イベント(区間・日数・上昇量)が段階38の rain_events.csv と一致 True、NP が段階38の NP_X.npy と一致 True、日の表から NP を組み立て直すと一致 True、RISE が段階38の P と一致し0でない日 = 雨の日 True
+  確認 (b) 特徴量 d1〜d3 を日に戻すと NP と一致: True
+  確認 (c) 2つの実装の4列が一致 True、gap ≥ 0 True、gap_next(k) = gap_prev(k+1) True
+  確認 (c) 120件の順が段階39 と同じ True、theta True、イベント・袋・NP が A108 と一致 True、105件の順・NP が A092 と一致 True、t_start / t_end が A108 と一致 True、文脈の4列が2つの実装・A120 と一致 True
+  イベント 120件側 1257 個・105件側 1106 個、イベント0個の件 0
+  [TDA_NP 225件] 確認 (b) 自作の持続図(誕生の添字・死)が独立な式と全件・両方向で一致: True
+  [TDA_NP 225件] 確認 (c) 寿命 > 0 の対の個数 = 極小(同じ値のかたまりは1つ)の個数 − 1: True
+  確認 (ii) 225件・多収114: True
+  確認 (i) 225件・分割 0〜19・rs 0 の観測 0.591819、A138 の drop_RISE_x 0.591819、一致 True
+  確認 (iii) [拡張 分割 20〜39] 学習とテストで重なる市町村: 0
+  確認 (iv) [拡張] 置換は市町村×年の中だけ(全 1000 回): True。一度でも動く件 217 / 225
+    drop_RISE_x_sp20: 517 秒(0 は途中結果の読み込み)
+  [drop_RISE_x_sp20] 全体 AUC 0.5962  bacc 0.5640  fold の AUC の SD 0.0661
+  [drop_RISE_x_sp20] 帰無: 平均 0.4980、95%点 0.5642、p 0.0080(Wilson [0.004, 0.016])
+  確認 (v) A130 の MIL_GBC_x_sp20 0.596033(summary 0.596033)、NP_x_sp20 0.560290(summary 0.560290)
+  差
+              set          comparison  point_fold_mean  point_pooled_pairs  boot_q025  boot_q975  boot_frac_pos  n_boot
+拡張 225件(分割 20〜39) drop_RISE − MIL_GBC           0.0002              0.0020    -0.0068     0.0118          0.682    2000
+拡張 225件(分割 20〜39)      drop_RISE − NP           0.0359              0.0416    -0.0085     0.0900          0.948    2000
+
+[まとめ]
+   eval               config    auc   bacc  n_perm  null_mean  auc_null_q95     p  wilson_lo  wilson_hi p_lt_005  W_pooled  B_pooled  test_main120_side  test_hold105_side
+ 主 120件       drop_RISE_sp20 0.6728 0.6232  1000.0     0.4973        0.5958 0.003     0.0010     0.0088     True    0.6469    0.6706                NaN                NaN
+ 主 120件   MIL_GBC_sp20(A130) 0.6569    NaN     NaN        NaN           NaN   NaN        NaN        NaN      NaN    0.6288    0.6546                NaN                NaN
+ 主 120件        NP_sp20(A100) 0.6526    NaN     NaN        NaN           NaN   NaN        NaN        NaN      NaN    0.6182    0.6578                NaN                NaN
+拡張 225件     drop_RISE_x_sp20 0.5962 0.5640  1000.0     0.4980        0.5642 0.008     0.0041     0.0157     True    0.6280    0.5927             0.6694             0.5190
+拡張 225件 MIL_GBC_x_sp20(A130) 0.5960    NaN     NaN        NaN           NaN   NaN        NaN        NaN      NaN    0.6272    0.5886             0.6670             0.5212
+拡張 225件      NP_x_sp20(A130) 0.5603    NaN     NaN        NaN           NaN   NaN        NaN        NaN      NaN    0.5619    0.5698             0.6183             0.4919
+
+[判定] 読み方2: 主 p < 0.05、drop_RISE − MIL_GBC の区間は0を含む → MIL_GBC より上とは言えない(drop − MIL_GBC +0.0114 [-0.0006, +0.0280]、乱数の差 0.000000)
+
+全体 1152 秒。出力: C:\Users\amilu\Projects\vsCodeFile\Mstudy\rocket\auto\outputs\A143
