@@ -351,10 +351,6 @@ def plot_panel(k, role, sel, f, B, NP, R, post, rain):
                                     hatch='///' if cc == C_EXCL else None))
         ax2.add_patch(Rectangle((s - 0.5, -0.08), e - s + 1, 1.16, fill=False, edgecolor=INK, lw=1.6, zorder=5))
         lab = f'longstretch1 = {r.longstretch1_aeon:g}日'
-        if r.longstretch1_aeon != r.run_len_ones:
-            lab += f'(1が続く {r.run_len_ones}日 + 閉じる0の日 1日、aeon の数え方)'
-        else:
-            lab += f'(1が続く {r.run_len_ones}日)'
         ax2.text(1, -0.25, lab, fontsize=9.5, color=INK, va='top', ha='left', transform=ax2.transData)
         ax2.set_ylim(-0.9, 1.15)
         ax2.set_yticks([])
